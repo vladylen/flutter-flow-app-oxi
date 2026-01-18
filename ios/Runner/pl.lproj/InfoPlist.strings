@@ -1,0 +1,3 @@
+NSFaceIDUsageDescription = "Zezwól na logowanie za pomocą odcisku palca lub Face ID, aby uzyskać szybki dostęp do konta.";
+NSLocationWhenInUseUsageDescription = "Dostęp do lokalizacji jest wymagany w celu wykrycia nazwy sieci Wi-Fi podczas konfiguracji urządzenia.";
+MulticastNetworkingEntitlement = "Do komunikacji z kontrolerem OXI podczas konfiguracji wymagane jest zezwolenie na dostęp do sieci lokalnej. Dzięki temu aplikacja będzie mogła wysyłać dane uwierzytelniające Wi-Fi bezpośrednio do urządzenia.";

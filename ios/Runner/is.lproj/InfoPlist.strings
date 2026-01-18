@@ -1,0 +1,3 @@
+NSFaceIDUsageDescription = "Leyfa innskráningu með fingrafaragreiningu eða andlitsauðkenni til að fá skjótan aðgang að reikningnum.";
+NSLocationWhenInUseUsageDescription = "Aðgangur að staðsetningu er nauðsynlegur til að greina nafn Wi-Fi netsins þíns við uppsetningu tækisins.";
+MulticastNetworkingEntitlement = "Aðgangur að staðarnetinu er nauðsynlegur til að eiga samskipti við OXI stjórnandann þinn meðan á uppsetningu stendur. Þetta gerir forritinu kleift að senda Wi-Fi innskráningarupplýsingar beint í tækið.";

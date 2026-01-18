@@ -1,0 +1,3 @@
+NSFaceIDUsageDescription = "Leiskite prisijungti piršto atspaudu arba „Face ID“, kad galėtumėte greitai pasiekti paskyrą.";
+NSLocationWhenInUseUsageDescription = "Įrenginio sąrankos metu norint aptikti jūsų „Wi-Fi“ tinklo pavadinimą, reikalinga prieiga prie vietos nustatymo.";
+MulticastNetworkingEntitlement = "Norint susisiekti su OXI valdikliu sąrankos metu, reikalingas leidimas prisijungti prie vietinio tinklo. Tai leidžia programai siųsti „Wi-Fi“ prisijungimo duomenis tiesiai į įrenginį.";

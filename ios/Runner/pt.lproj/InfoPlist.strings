@@ -1,0 +1,3 @@
+NSFaceIDUsageDescription = "Permita o login por impressão digital ou reconhecimento facial para acesso rápido à conta.";
+NSLocationWhenInUseUsageDescription = "O acesso à localização é necessário para detectar o nome da sua rede Wi-Fi durante o processo de configuração do dispositivo.";
+MulticastNetworkingEntitlement = "É necessário conceder permissão de acesso à rede local para que o controlador OXI se comunique com você durante a configuração. Isso permite que o aplicativo envie as credenciais de Wi-Fi diretamente para o dispositivo.";

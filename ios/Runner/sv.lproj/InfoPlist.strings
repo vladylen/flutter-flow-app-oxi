@@ -1,0 +1,3 @@
+NSFaceIDUsageDescription = "Tillåt inloggning via fingeravtryck eller Face ID för snabb kontoåtkomst.";
+NSLocationWhenInUseUsageDescription = "Platsåtkomst krävs för att identifiera ditt Wi-Fi-nätverksnamn under enhetens installationsprocess.";
+MulticastNetworkingEntitlement = "Åtkomsttillstånd till det lokala nätverket krävs för att kommunicera med din OXI-kontroller under installationen. Detta gör att appen kan skicka Wi-Fi-uppgifter direkt till enheten.";

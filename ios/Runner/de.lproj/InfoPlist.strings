@@ -1,0 +1,3 @@
+NSFaceIDUsageDescription = "Ermöglichen Sie die Anmeldung per Fingerabdruck oder Face ID für einen schnellen Kontozugriff.";
+NSLocationWhenInUseUsageDescription = "Für die Erkennung Ihres WLAN-Netzwerknamens während der Geräteeinrichtung ist der Zugriff auf Ihren Standort erforderlich.";
+MulticastNetworkingEntitlement = "Für die Kommunikation mit Ihrem OXI-Controller während der Einrichtung ist die Berechtigung zum Zugriff auf das lokale Netzwerk erforderlich. Dadurch kann die App die WLAN-Zugangsdaten direkt an das Gerät senden.";
