@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>RC OXI</string>
+	<string>OXI RC</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -13,7 +13,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>RC OXI</string>
+	<string>OXI RC</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleLocalizations</key>
@@ -56,10 +56,10 @@
         <key>CFBundleTypeRole</key>
         <string>Editor</string>
         <key>CFBundleURLName</key>
-        <string>rcoxi.com</string>
+        <string>app.oxi.ua</string>
         <key>CFBundleURLSchemes</key>
         <array>
-        <string>rcoxi</string>
+        <string>http</string>
         </array>
         </dict>
     </array>
@@ -74,10 +74,18 @@
 
 	<key>NSFaceIDUsageDescription</key>
     <string>Enable biometric authentication for quick and secure access to your account.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+    <string>We need access to your photo library to allow you to upload a profile picture or device photos.</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+    <string>App needs Bluetooth access to scan for, connect to, and configure your OXI controller.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-    <string>Location access is required to detect your Wi-Fi network name during the device setup process.</string>
-	<key>MulticastNetworkingEntitlement</key>
+    <string>Location access is required to read the current Wi-Fi network name (SSID) for SmartConfig setup. Please enable Precise Location.</string>
+	<key>NSLocalNetworkUsageDescription</key>
     <string>Permission to access the local network is required to communicate with your OXI controller during the setup. This allows the app to send Wi-Fi credentials directly to the device.</string>
+	<key>NSCameraUsageDescription</key>
+    <string>We need camera access to scan device QR codes for setup.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+    <string>Location access is required to detect Wi-Fi network name (SSID) for SmartConfig setup. Please enable Precise Location.</string>
 
 
 

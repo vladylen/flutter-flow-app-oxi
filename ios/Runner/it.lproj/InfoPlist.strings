@@ -1,3 +1,1 @@
 NSFaceIDUsageDescription = "Consenti l'accesso tramite impronta digitale o Face ID per un rapido accesso all'account.";
-NSLocationWhenInUseUsageDescription = "L'accesso alla posizione è necessario per rilevare il nome della rete Wi-Fi durante il processo di configurazione del dispositivo.";
-MulticastNetworkingEntitlement = "Per comunicare con il controller OXI durante la configurazione, è necessaria l'autorizzazione ad accedere alla rete locale. Ciò consente all'app di inviare le credenziali Wi-Fi direttamente al dispositivo.";

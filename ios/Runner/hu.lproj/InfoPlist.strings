@@ -1,3 +1,1 @@
 NSFaceIDUsageDescription = "Engedélyezze az ujjlenyomattal vagy Face ID-vel történő bejelentkezést a fiók gyors eléréséhez.";
-NSLocationWhenInUseUsageDescription = "A Wi-Fi hálózat nevének észleléséhez a készülék beállítása során helyhozzáférés szükséges.";
-MulticastNetworkingEntitlement = "A beállítás során az OXI vezérlővel való kommunikációhoz engedély szükséges a helyi hálózathoz való hozzáféréshez. Ez lehetővé teszi az alkalmazás számára, hogy Wi-Fi hitelesítő adatokat küldjön közvetlenül az eszköznek.";

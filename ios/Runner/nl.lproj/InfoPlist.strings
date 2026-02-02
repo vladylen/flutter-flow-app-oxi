@@ -1,3 +1,1 @@
 NSFaceIDUsageDescription = "Sta inloggen via vingerafdruk of Face ID toe voor snelle toegang tot uw account.";
-NSLocationWhenInUseUsageDescription = "Locatietoegang is vereist om de naam van uw wifi-netwerk te detecteren tijdens het installatieproces van het apparaat.";
-MulticastNetworkingEntitlement = "Om tijdens de installatie met uw OXI-controller te communiceren, heeft u toestemming nodig om toegang te krijgen tot het lokale netwerk. Hierdoor kan de app de wifi-gegevens rechtstreeks naar het apparaat verzenden.";

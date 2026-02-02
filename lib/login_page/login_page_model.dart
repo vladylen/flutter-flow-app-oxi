@@ -57,6 +57,10 @@ class LoginPageModel extends FlutterFlowModel<LoginPageWidget> {
   // Stores action output result for [Backend Call - API (Get User Info)] action in Button widget.
   ApiCallResponse? userInfoResult;
   bool bioResult = false;
+  // Stores action output result for [Backend Call - API (Login)] action in IconButton widget.
+  ApiCallResponse? apiResultmxu1;
+  // Stores action output result for [Backend Call - API (Get User Info)] action in IconButton widget.
+  ApiCallResponse? userInfoResultBio;
 
   @override
   void initState(BuildContext context) {

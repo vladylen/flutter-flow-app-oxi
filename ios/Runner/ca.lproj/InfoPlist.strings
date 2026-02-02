@@ -1,3 +1,1 @@
 NSFaceIDUsageDescription = "Permet l'inici de sessió mitjançant empremta digital o Face ID per a un accés ràpid al compte.";
-NSLocationWhenInUseUsageDescription = "Cal accedir a la ubicació per detectar el nom de la xarxa Wi-Fi durant el procés de configuració del dispositiu.";
-MulticastNetworkingEntitlement = "Cal permís per accedir a la xarxa local per comunicar-se amb el controlador OXI durant la configuració. Això permet que l'aplicació enviï credencials Wi-Fi directament al dispositiu.";

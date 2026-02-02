@@ -1,3 +1,1 @@
 NSFaceIDUsageDescription = "Permiteți autentificarea prin amprentă sau Face ID pentru acces rapid la cont.";
-NSLocationWhenInUseUsageDescription = "Accesul la locație este necesar pentru a detecta numele rețelei Wi-Fi în timpul procesului de configurare a dispozitivului.";
-MulticastNetworkingEntitlement = "Permisiunea de accesare a rețelei locale este necesară pentru a comunica cu controlerul OXI în timpul configurării. Acest lucru permite aplicației să trimită acreditări Wi-Fi direct către dispozitiv.";

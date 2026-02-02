@@ -10,8 +10,6 @@ import 'package:flutter/material.dart';
 // Begin custom action code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
-import '../../main.dart';
-
 import '../../main.dart'; // <--- ВАЖЛИВО: Цей імпорт дає доступ до setAppLanguage
 
 Future setLanguageByCode(

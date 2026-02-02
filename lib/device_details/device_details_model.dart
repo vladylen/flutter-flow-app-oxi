@@ -51,11 +51,11 @@ class DeviceDetailsModel extends FlutterFlowModel<DeviceDetailsWidget> {
 
   int omState = 1;
 
-  String? pwrLvl;
+  String? cPwrLvl;
 
-  String? priority;
+  String? cPriority;
 
-  String? fuel;
+  String? cFuel;
 
   List<dynamic> pwrLvlFuelPriority = [];
   void addToPwrLvlFuelPriority(dynamic item) => pwrLvlFuelPriority.add(item);
@@ -70,6 +70,38 @@ class DeviceDetailsModel extends FlutterFlowModel<DeviceDetailsWidget> {
 
   bool isSettingsComponentVisible = true;
 
+  String? cDhwHyst = '';
+
+  String? cDhwDesinfection;
+
+  String? iFeeder = '--';
+
+  String? iStocker = '--';
+
+  String? iClean = '--';
+
+  String? iIgnitor = '--';
+
+  String? iOutdoortemp = '--';
+
+  String? iBoilerpump = '--';
+
+  String? iOutput2 = '--';
+
+  String? iProcversion = '--';
+
+  String? iWifiversion = '--';
+
+  String? iPanelversion = '--';
+
+  String? iThermostatRt = '--';
+
+  String? iThermostatCo2 = '--';
+
+  String? targetProcVersion;
+
+  String? targetWiFiVersion;
+
   ///  State fields for stateful widgets in this page.
 
   // Stores action output result for [Backend Call - API (RpcGetConfig)] action in DeviceDetails widget.
@@ -77,8 +109,6 @@ class DeviceDetailsModel extends FlutterFlowModel<DeviceDetailsWidget> {
   InstantTimer? instantTimer;
   // Stores action output result for [Backend Call - API (Get Latest Telemetry)] action in DeviceDetails widget.
   ApiCallResponse? tlelemetry;
-  // Stores action output result for [Backend Call - API (getPwrLvlPriorityFuel)] action in DeviceDetails widget.
-  ApiCallResponse? pwrLvlPriorityFuelResult;
   // Stores action output result for [Custom Action - prepareJsonFile] action in IconButton widget.
   FFUploadedFile? readyToDownload;
   bool isDataUploading_uploadedConfigBar = false;
@@ -110,31 +140,45 @@ class DeviceDetailsModel extends FlutterFlowModel<DeviceDetailsWidget> {
   ApiCallResponse? apiResulDHW;
   // Stores action output result for [Backend Call - API (StartStopBoiler)] action in Button widget.
   ApiCallResponse? apiResult7gu;
-  // State field(s) for CountController widget.
-  int? countControllerValue1;
-  // Stores action output result for [Backend Call - API (SetPowerLevel)] action in CountController widget.
+  // Stores action output result for [Backend Call - API (RebootDevice)] action in IconButton widget.
+  ApiCallResponse? apiResult8sm;
+  // State field(s) for pwrlwlController widget.
+  int? pwrlwlControllerValue;
+  // Stores action output result for [Backend Call - API (UpdateCustomerSettings)] action in pwrlwlController widget.
   ApiCallResponse? apiResulto3d;
-  // State field(s) for CountController widget.
-  int? countControllerValue2;
-  // Stores action output result for [Backend Call - API (SetDHWHyst)] action in CountController widget.
+  // State field(s) for dhwHystController widget.
+  int? dhwHystControllerValue;
+  // Stores action output result for [Backend Call - API (UpdateCustomerSettings)] action in dhwHystController widget.
   ApiCallResponse? apiResult17g;
-  // Stores action output result for [Backend Call - API (SetPriority)] action in Button widget.
+  // Stores action output result for [Backend Call - API (UpdateCustomerSettings)] action in Button widget.
   ApiCallResponse? apiResult18g;
-  // Stores action output result for [Backend Call - API (SetPriority)] action in Button widget.
+  // Stores action output result for [Backend Call - API (UpdateCustomerSettings)] action in Button widget.
   ApiCallResponse? apiResult19g;
-  // Stores action output result for [Backend Call - API (SetDisinfection)] action in Button widget.
+  // Stores action output result for [Backend Call - API (UpdateCustomerSettings)] action in Button widget.
   ApiCallResponse? apiResult20g;
-  // Stores action output result for [Backend Call - API (SetDisinfection)] action in Button widget.
+  // Stores action output result for [Backend Call - API (UpdateCustomerSettings)] action in Button widget.
   ApiCallResponse? apiResult21g;
-  // Stores action output result for [Backend Call - API (SetFuel)] action in Button widget.
+  // Stores action output result for [Backend Call - API (UpdateCustomerSettings)] action in Button widget.
   ApiCallResponse? apiResult22g;
-  // Stores action output result for [Backend Call - API (SetFuel)] action in Button widget.
+  // Stores action output result for [Backend Call - API (UpdateCustomerSettings)] action in Button widget.
   ApiCallResponse? apiResult23g;
-  // Stores action output result for [Backend Call - API (SetFuel)] action in Button widget.
+  // Stores action output result for [Backend Call - API (UpdateCustomerSettings)] action in Button widget.
   ApiCallResponse? apiResult24g;
   // State field(s) for Expandable widget.
-  late ExpandableController expandableExpandableController;
+  late ExpandableController expandableExpandableController1;
 
+  // State field(s) for Expandable widget.
+  late ExpandableController expandableExpandableController2;
+
+  // State field(s) for Expandable widget.
+  late ExpandableController expandableExpandableController3;
+
+  // Stores action output result for [Backend Call - API (UpdateWiFiModule)] action in Button widget.
+  ApiCallResponse? apiResultcx6;
+  // Stores action output result for [Backend Call - API (UpdateSTMModule)] action in Button widget.
+  ApiCallResponse? apiResultcx7;
+  // Stores action output result for [Backend Call - API (RebootDevice)] action in Button widget.
+  ApiCallResponse? apiResultcx8;
   // Model for ServiceSettings component.
   late ServiceSettingsModel serviceSettingsModel;
   // Stores action output result for [Backend Call - API (RpcSaveConfig)] action in FloatingActionButton widget.
@@ -149,7 +193,9 @@ class DeviceDetailsModel extends FlutterFlowModel<DeviceDetailsWidget> {
   void dispose() {
     instantTimer?.cancel();
     tabBarController?.dispose();
-    expandableExpandableController.dispose();
+    expandableExpandableController1.dispose();
+    expandableExpandableController2.dispose();
+    expandableExpandableController3.dispose();
     serviceSettingsModel.dispose();
   }
 }

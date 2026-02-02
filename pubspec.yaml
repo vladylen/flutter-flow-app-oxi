@@ -1,4 +1,4 @@
-name: rc_oxi
+name: oxi_rc
 description: A new Flutter project.
 
 # The following line prevents the package from being accidentally published to
@@ -176,13 +176,6 @@ flutter:
     - assets/jsons/
 
   fonts:
-    - family: 'GothamPRO Narrow'
-      fonts:
-        - asset: assets/fonts/GothamProNarrow-Medium.ttf
-          weight: 500
-        - asset: assets/fonts/GothamProNarrow-Bold.ttf
-          weight: 700
-
     - family: RcOxi
       fonts:
         - asset: assets/fonts/Rc_oxi.ttf

@@ -1,3 +1,1 @@
 NSFaceIDUsageDescription = "Autoriser la connexion par empreinte digitale ou reconnaissance faciale pour un accès rapide au compte.";
-NSLocationWhenInUseUsageDescription = "L'accès à la localisation est nécessaire pour détecter le nom de votre réseau Wi-Fi lors de la configuration de l'appareil.";
-MulticastNetworkingEntitlement = "L'autorisation d'accéder au réseau local est requise pour communiquer avec votre contrôleur OXI lors de la configuration. Cela permet à l'application d'envoyer directement les identifiants Wi-Fi à l'appareil.";

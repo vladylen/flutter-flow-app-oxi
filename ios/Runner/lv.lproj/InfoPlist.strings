@@ -1,3 +1,1 @@
 NSFaceIDUsageDescription = "Atļaujiet pieteikšanos, izmantojot pirkstu nospiedumu vai sejas atpazīšanu, lai ātri piekļūtu kontam.";
-NSLocationWhenInUseUsageDescription = "Lai ierīces iestatīšanas procesā noteiktu jūsu Wi-Fi tīkla nosaukumu, ir nepieciešama piekļuve atrašanās vietas datiem.";
-MulticastNetworkingEntitlement = "Lai iestatīšanas laikā sazinātos ar jūsu OXI kontrolieri, ir nepieciešama atļauja piekļūt lokālajam tīklam. Tas ļauj lietotnei nosūtīt Wi-Fi akreditācijas datus tieši uz ierīci.";

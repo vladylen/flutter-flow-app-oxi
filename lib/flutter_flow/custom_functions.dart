@@ -2959,3 +2959,7 @@ String getSettingsSavedMessage(String langCode) {
       return "Settings saved successfully!";
   }
 }
+
+String cleanVersion(String input) {
+  return input.replaceAll(RegExp(r'[^\d.]'), '');
+}

@@ -28,13 +28,13 @@ class CustomAuthManager {
     uid = null;
 
     // Update the current user.
-    rcOxiAuthUserSubject.add(
-      RcOxiAuthUser(loggedIn: false),
+    oxiRcAuthUserSubject.add(
+      OxiRcAuthUser(loggedIn: false),
     );
     persistAuthData();
   }
 
-  Future<RcOxiAuthUser?> signIn({
+  Future<OxiRcAuthUser?> signIn({
     String? authenticationToken,
     String? refreshToken,
     DateTime? tokenExpiration,
@@ -66,7 +66,7 @@ class CustomAuthManager {
     );
   }
 
-  RcOxiAuthUser? _updateCurrentUser({
+  OxiRcAuthUser? _updateCurrentUser({
     String? authenticationToken,
     String? refreshToken,
     DateTime? tokenExpiration,
@@ -78,11 +78,11 @@ class CustomAuthManager {
     this.uid = authUid;
 
     // Update the current user stream.
-    final updatedUser = RcOxiAuthUser(
+    final updatedUser = OxiRcAuthUser(
       loggedIn: true,
       uid: authUid,
     );
-    rcOxiAuthUserSubject.add(updatedUser);
+    oxiRcAuthUserSubject.add(updatedUser);
     persistAuthData();
     return updatedUser;
   }
@@ -109,11 +109,11 @@ class CustomAuthManager {
     final authTokenExists = authenticationToken != null;
     final tokenExpired =
         tokenExpiration != null && tokenExpiration!.isBefore(DateTime.now());
-    final updatedUser = RcOxiAuthUser(
+    final updatedUser = OxiRcAuthUser(
       loggedIn: authTokenExists && !tokenExpired,
       uid: uid,
     );
-    rcOxiAuthUserSubject.add(updatedUser);
+    oxiRcAuthUserSubject.add(updatedUser);
   }
 
   void persistAuthData() {
@@ -131,5 +131,5 @@ class CustomAuthManager {
   }
 }
 
-RcOxiAuthUser? currentUser;
+OxiRcAuthUser? currentUser;
 bool get loggedIn => currentUser?.loggedIn ?? false;

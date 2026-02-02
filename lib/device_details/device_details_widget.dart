@@ -31,12 +31,14 @@ class DeviceDetailsWidget extends StatefulWidget {
     required this.deviceLabel,
     required this.customerTitle,
     required this.isActive,
+    this.uid,
   });
 
   final String? deviceId;
   final String? deviceLabel;
   final String? customerTitle;
   final bool? isActive;
+  final String? uid;
 
   static String routeName = 'DeviceDetails';
   static String routePath = '/deviceDetails';
@@ -83,37 +85,37 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                 ThingsBoardGroup.getLatestTelemetryCall.boilerTemp(
                   (_model.tlelemetry?.jsonBody ?? ''),
                 ),
-                '--',
+                '20',
               );
               _model.currentDHWtemp = valueOrDefault<String>(
                 ThingsBoardGroup.getLatestTelemetryCall.dhwTemp(
                   (_model.tlelemetry?.jsonBody ?? ''),
                 ),
-                '--',
+                '20',
               );
               _model.setBoilerTemp = valueOrDefault<String>(
                 ThingsBoardGroup.getLatestTelemetryCall.setBoilerTemp(
                   (_model.tlelemetry?.jsonBody ?? ''),
                 ),
-                '--',
+                '20',
               );
               _model.setDHWTemp = valueOrDefault<String>(
                 ThingsBoardGroup.getLatestTelemetryCall.setDhwTemp(
                   (_model.tlelemetry?.jsonBody ?? ''),
                 ),
-                '--',
+                '20',
               );
               _model.stokerTemp = valueOrDefault<String>(
                 ThingsBoardGroup.getLatestTelemetryCall.iStokerTemp(
                   (_model.tlelemetry?.jsonBody ?? ''),
                 ),
-                '--',
+                '20',
               );
               _model.photoSensor = valueOrDefault<String>(
                 ThingsBoardGroup.getLatestTelemetryCall.iPhoto(
                   (_model.tlelemetry?.jsonBody ?? ''),
                 ),
-                '--',
+                '0',
               );
               _model.flueGasTemp = valueOrDefault<String>(
                 ThingsBoardGroup.getLatestTelemetryCall.iFlueGasTemp(
@@ -137,7 +139,7 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                 ThingsBoardGroup.getLatestTelemetryCall.iFuel(
                   (_model.tlelemetry?.jsonBody ?? ''),
                 ),
-                '--',
+                '1',
               );
               _model.currentPower = valueOrDefault<String>(
                 ThingsBoardGroup.getLatestTelemetryCall.iPower(
@@ -163,24 +165,128 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                 ),
                 '--',
               );
-              _model.eMode = ThingsBoardGroup.getLatestTelemetryCall.eMode(
+              _model.eMode = valueOrDefault<String>(
+                ThingsBoardGroup.getLatestTelemetryCall.eMode(
+                  (_model.tlelemetry?.jsonBody ?? ''),
+                ),
+                '1',
+              );
+              _model.eAlarm = valueOrDefault<String>(
+                ThingsBoardGroup.getLatestTelemetryCall.eAlarm(
+                  (_model.tlelemetry?.jsonBody ?? ''),
+                ),
+                '0',
+              );
+              _model.cPwrLvl = valueOrDefault<String>(
+                ThingsBoardGroup.getLatestTelemetryCall.cPwrLvl(
+                  (_model.tlelemetry?.jsonBody ?? ''),
+                ),
+                '7',
+              );
+              _model.cPriority = valueOrDefault<String>(
+                ThingsBoardGroup.getLatestTelemetryCall.cPriority(
+                  (_model.tlelemetry?.jsonBody ?? ''),
+                ),
+                '1',
+              );
+              _model.cFuel = valueOrDefault<String>(
+                ThingsBoardGroup.getLatestTelemetryCall.cFuel(
+                  (_model.tlelemetry?.jsonBody ?? ''),
+                ),
+                '1',
+              );
+              _model.cDhwHyst = valueOrDefault<String>(
+                ThingsBoardGroup.getLatestTelemetryCall.cDhwHysteresys(
+                  (_model.tlelemetry?.jsonBody ?? ''),
+                ),
+                '5',
+              );
+              _model.cDhwDesinfection = valueOrDefault<String>(
+                ThingsBoardGroup.getLatestTelemetryCall.cDhwDesinfection(
+                  (_model.tlelemetry?.jsonBody ?? ''),
+                ),
+                '0',
+              );
+              _model.iFeeder = valueOrDefault<String>(
+                ThingsBoardGroup.getLatestTelemetryCall.iFeeder(
+                  (_model.tlelemetry?.jsonBody ?? ''),
+                ),
+                '0',
+              );
+              _model.iStocker = valueOrDefault<String>(
+                ThingsBoardGroup.getLatestTelemetryCall.iStoker(
+                  (_model.tlelemetry?.jsonBody ?? ''),
+                ),
+                '0',
+              );
+              _model.iClean = valueOrDefault<String>(
+                ThingsBoardGroup.getLatestTelemetryCall.iClean(
+                  (_model.tlelemetry?.jsonBody ?? ''),
+                ),
+                '0',
+              );
+              _model.iIgnitor = valueOrDefault<String>(
+                ThingsBoardGroup.getLatestTelemetryCall.iIgnitor(
+                  (_model.tlelemetry?.jsonBody ?? ''),
+                ),
+                '0',
+              );
+              _model.iOutdoortemp = valueOrDefault<String>(
+                ThingsBoardGroup.getLatestTelemetryCall.iOutdoorTemp(
+                  (_model.tlelemetry?.jsonBody ?? ''),
+                ),
+                '0',
+              );
+              _model.iBoilerpump = valueOrDefault<String>(
+                ThingsBoardGroup.getLatestTelemetryCall.iBoilerpump(
+                  (_model.tlelemetry?.jsonBody ?? ''),
+                ),
+                '0',
+              );
+              _model.iOutput2 = valueOrDefault<String>(
+                ThingsBoardGroup.getLatestTelemetryCall.iOutput2(
+                  (_model.tlelemetry?.jsonBody ?? ''),
+                ),
+                '0',
+              );
+              _model.iProcversion = valueOrDefault<String>(
+                ThingsBoardGroup.getLatestTelemetryCall.iProcVersion(
+                  (_model.tlelemetry?.jsonBody ?? ''),
+                ),
+                '--',
+              );
+              _model.iWifiversion = valueOrDefault<String>(
+                ThingsBoardGroup.getLatestTelemetryCall.iWiFiVersion(
+                  (_model.tlelemetry?.jsonBody ?? ''),
+                ),
+                '--',
+              );
+              _model.iPanelversion = valueOrDefault<String>(
+                ThingsBoardGroup.getLatestTelemetryCall.iPanelVersion(
+                  (_model.tlelemetry?.jsonBody ?? ''),
+                ),
+                '--',
+              );
+              _model.iThermostatRt = valueOrDefault<String>(
+                ThingsBoardGroup.getLatestTelemetryCall.iThermostatRt(
+                  (_model.tlelemetry?.jsonBody ?? ''),
+                ),
+                '0',
+              );
+              _model.iThermostatCo2 = valueOrDefault<String>(
+                ThingsBoardGroup.getLatestTelemetryCall.iThermostatCo2(
+                  (_model.tlelemetry?.jsonBody ?? ''),
+                ),
+                '0',
+              );
+              _model.targetProcVersion =
+                  ThingsBoardGroup.getLatestTelemetryCall.targetProcVersion(
                 (_model.tlelemetry?.jsonBody ?? ''),
               );
-              _model.eAlarm = ThingsBoardGroup.getLatestTelemetryCall.eAlarm(
+              _model.targetWiFiVersion =
+                  ThingsBoardGroup.getLatestTelemetryCall.targetWiFiversion(
                 (_model.tlelemetry?.jsonBody ?? ''),
               );
-              safeSetState(() {});
-              _model.pwrLvlPriorityFuelResult =
-                  await HomeScreenGroup.getPwrLvlPriorityFuelCall.call(
-                deviceId: widget.deviceId,
-                token: FFAppState().userToken,
-              );
-
-              _model.pwrLvlFuelPriority =
-                  (_model.pwrLvlPriorityFuelResult?.jsonBody ?? '')
-                      .toList()
-                      .cast<dynamic>();
-              safeSetState(() {});
               safeSetState(() {});
             } else {
               return;
@@ -215,7 +321,11 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
           5),
     )..addListener(() => safeSetState(() {}));
 
-    _model.expandableExpandableController =
+    _model.expandableExpandableController1 =
+        ExpandableController(initialExpanded: true);
+    _model.expandableExpandableController2 =
+        ExpandableController(initialExpanded: true);
+    _model.expandableExpandableController3 =
         ExpandableController(initialExpanded: true);
     WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
@@ -248,6 +358,14 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
               child: WebViewAware(
                 child: FloatingActionButton(
                   onPressed: () async {
+                    await actions.forceCloseKeyboard(
+                      context,
+                    );
+                    await Future.delayed(
+                      Duration(
+                        milliseconds: 300,
+                      ),
+                    );
                     _model.apiConfigResulthbh =
                         await ThingsBoardGroup.rpcSaveConfigCall.call(
                       configJsonJson: _model.serviceSettingsModel.configJson,
@@ -331,9 +449,9 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                     'Name',
                   ),
                   maxLines: 1,
-                  minFontSize: 8.0,
+                  minFontSize: 10.0,
                   style: FlutterFlowTheme.of(context).headlineMedium.override(
-                        font: GoogleFonts.outfit(
+                        font: GoogleFonts.montserrat(
                           fontWeight: FontWeight.normal,
                           fontStyle: FlutterFlowTheme.of(context)
                               .headlineMedium
@@ -356,8 +474,18 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                   maxLines: 1,
                   minFontSize: 8.0,
                   style: FlutterFlowTheme.of(context).bodyMedium.override(
-                        fontFamily: 'GothamPRO Narrow',
+                        font: GoogleFonts.montserrat(
+                          fontWeight: FlutterFlowTheme.of(context)
+                              .bodyMedium
+                              .fontWeight,
+                          fontStyle:
+                              FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                        ),
                         letterSpacing: 0.0,
+                        fontWeight:
+                            FlutterFlowTheme.of(context).bodyMedium.fontWeight,
+                        fontStyle:
+                            FlutterFlowTheme.of(context).bodyMedium.fontStyle,
                       ),
                 ),
               ],
@@ -549,112 +677,123 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                   ),
                 ),
               ),
-              Padding(
-                padding: EdgeInsetsDirectional.fromSTEB(2.0, 0.0, 2.0, 0.0),
-                child: FlutterFlowIconButton(
-                  borderRadius: 8.0,
-                  buttonSize: 50.0,
-                  fillColor: FlutterFlowTheme.of(context).primary,
-                  icon: Icon(
-                    Icons.person_outline_sharp,
-                    color: FlutterFlowTheme.of(context).primaryText,
-                    size: 30.0,
-                  ),
-                  onPressed: () async {
-                    _model.customerInfoResult =
-                        await ThingsBoardGroup.getCustomerInfoCall.call(
-                      customerId: FFAppState().customerId,
-                      token: FFAppState().userToken,
-                    );
+              Visibility(
+                visible: FFAppState().CustomerAuthority != 'TENANT_ADMIN',
+                child: Padding(
+                  padding: EdgeInsetsDirectional.fromSTEB(2.0, 0.0, 2.0, 0.0),
+                  child: FlutterFlowIconButton(
+                    borderRadius: 8.0,
+                    buttonSize: 50.0,
+                    fillColor: FlutterFlowTheme.of(context).primary,
+                    icon: Icon(
+                      Icons.person_outline_sharp,
+                      color: FlutterFlowTheme.of(context).primaryText,
+                      size: 30.0,
+                    ),
+                    onPressed: () async {
+                      _model.customerInfoResult =
+                          await ThingsBoardGroup.getCustomerInfoCall.call(
+                        customerId: FFAppState().customerId,
+                        token: FFAppState().userToken,
+                      );
 
-                    FFAppState().customerEmail =
-                        ThingsBoardGroup.getCustomerInfoCall.customerEmail(
-                      (_model.customerInfoResult?.jsonBody ?? ''),
-                    )!;
-                    safeSetState(() {});
-                    _model.notificatioResultDD =
-                        await HomeScreenGroup.getNotificationSettingsCall.call(
-                      token: FFAppState().userToken,
-                    );
+                      FFAppState().customerEmail =
+                          ThingsBoardGroup.getCustomerInfoCall.customerEmail(
+                        (_model.customerInfoResult?.jsonBody ?? ''),
+                      )!;
+                      safeSetState(() {});
+                      _model.notificatioResultDD = await HomeScreenGroup
+                          .getNotificationSettingsCall
+                          .call(
+                        token: FFAppState().userToken,
+                      );
 
-                    await showModalBottomSheet(
-                      isScrollControlled: true,
-                      backgroundColor: Colors.transparent,
-                      context: context,
-                      builder: (context) {
-                        return WebViewAware(
-                          child: GestureDetector(
-                            onTap: () {
-                              FocusScope.of(context).unfocus();
-                              FocusManager.instance.primaryFocus?.unfocus();
-                            },
-                            child: Padding(
-                              padding: MediaQuery.viewInsetsOf(context),
-                              child: CustomerProfileWidget(
-                                currentName: valueOrDefault<String>(
-                                  ThingsBoardGroup.getCustomerInfoCall
-                                      .customerName(
+                      await showModalBottomSheet(
+                        isScrollControlled: true,
+                        backgroundColor: Colors.transparent,
+                        context: context,
+                        builder: (context) {
+                          return WebViewAware(
+                            child: GestureDetector(
+                              onTap: () {
+                                FocusScope.of(context).unfocus();
+                                FocusManager.instance.primaryFocus?.unfocus();
+                              },
+                              child: Padding(
+                                padding: MediaQuery.viewInsetsOf(context),
+                                child: CustomerProfileWidget(
+                                  currentName: valueOrDefault<String>(
+                                    ThingsBoardGroup.getCustomerInfoCall
+                                        .customerName(
+                                      (_model.customerInfoResult?.jsonBody ??
+                                          ''),
+                                    ),
+                                    '--',
+                                  ),
+                                  currentPhone: valueOrDefault<String>(
+                                    ThingsBoardGroup.getCustomerInfoCall
+                                        .customerPhone(
+                                      (_model.customerInfoResult?.jsonBody ??
+                                          ''),
+                                    ),
+                                    '--',
+                                  ),
+                                  currentCountry: valueOrDefault<String>(
+                                    ThingsBoardGroup.getCustomerInfoCall
+                                        .customeCountry(
+                                      (_model.customerInfoResult?.jsonBody ??
+                                          ''),
+                                    ),
+                                    '--',
+                                  ),
+                                  currentCity: valueOrDefault<String>(
+                                    ThingsBoardGroup.getCustomerInfoCall
+                                        .customerCity(
+                                      (_model.customerInfoResult?.jsonBody ??
+                                          ''),
+                                    ),
+                                    '--',
+                                  ),
+                                  currentAddress: valueOrDefault<String>(
+                                    ThingsBoardGroup.getCustomerInfoCall
+                                        .customerAddress(
+                                      (_model.customerInfoResult?.jsonBody ??
+                                          ''),
+                                    ),
+                                    '--',
+                                  ),
+                                  currentService: FFAppState().serviceRights,
+                                  currentEmail: ThingsBoardGroup
+                                      .getCustomerInfoCall
+                                      .customerEmail(
                                     (_model.customerInfoResult?.jsonBody ?? ''),
                                   ),
-                                  '--',
-                                ),
-                                currentPhone: valueOrDefault<String>(
-                                  ThingsBoardGroup.getCustomerInfoCall
-                                      .customerPhone(
-                                    (_model.customerInfoResult?.jsonBody ?? ''),
+                                  waNotification: HomeScreenGroup
+                                      .getNotificationSettingsCall
+                                      .waNotifStatus(
+                                    (_model.notificatioResultDD?.jsonBody ??
+                                        ''),
                                   ),
-                                  '--',
-                                ),
-                                currentCountry: valueOrDefault<String>(
-                                  ThingsBoardGroup.getCustomerInfoCall
-                                      .customeCountry(
-                                    (_model.customerInfoResult?.jsonBody ?? ''),
+                                  emailNotification: HomeScreenGroup
+                                      .getNotificationSettingsCall
+                                      .emailNotifStatus(
+                                    (_model.notificatioResultDD?.jsonBody ??
+                                        ''),
                                   ),
-                                  '--',
+                                  onLogoutAction: () async {
+                                    _model.pwrLvlFuelPriority = [];
+                                    safeSetState(() {});
+                                  },
                                 ),
-                                currentCity: valueOrDefault<String>(
-                                  ThingsBoardGroup.getCustomerInfoCall
-                                      .customerCity(
-                                    (_model.customerInfoResult?.jsonBody ?? ''),
-                                  ),
-                                  '--',
-                                ),
-                                currentAddress: valueOrDefault<String>(
-                                  ThingsBoardGroup.getCustomerInfoCall
-                                      .customerAddress(
-                                    (_model.customerInfoResult?.jsonBody ?? ''),
-                                  ),
-                                  '--',
-                                ),
-                                currentService: FFAppState().serviceRights,
-                                currentEmail: ThingsBoardGroup
-                                    .getCustomerInfoCall
-                                    .customerEmail(
-                                  (_model.customerInfoResult?.jsonBody ?? ''),
-                                ),
-                                waNotification: HomeScreenGroup
-                                    .getNotificationSettingsCall
-                                    .waNotifStatus(
-                                  (_model.notificatioResultDD?.jsonBody ?? ''),
-                                ),
-                                emailNotification: HomeScreenGroup
-                                    .getNotificationSettingsCall
-                                    .emailNotifStatus(
-                                  (_model.notificatioResultDD?.jsonBody ?? ''),
-                                ),
-                                onLogoutAction: () async {
-                                  _model.pwrLvlFuelPriority = [];
-                                  safeSetState(() {});
-                                },
                               ),
                             ),
-                          ),
-                        );
-                      },
-                    ).then((value) => safeSetState(() {}));
+                          );
+                        },
+                      ).then((value) => safeSetState(() {}));
 
-                    safeSetState(() {});
-                  },
+                      safeSetState(() {});
+                    },
+                  ),
                 ),
               ),
             ],
@@ -717,84 +856,141 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                 children: [
                                                   FaIcon(
                                                     FontAwesomeIcons.playCircle,
-                                                    color: FlutterFlowTheme.of(
-                                                            context)
-                                                        .primaryBackground,
+                                                    color: _model.iBoilerpump ==
+                                                            '1'
+                                                        ? FlutterFlowTheme.of(
+                                                                context)
+                                                            .secondaryText
+                                                        : FlutterFlowTheme.of(
+                                                                context)
+                                                            .primaryBackground,
                                                     size: 30.0,
                                                   ),
                                                   Stack(
                                                     children: [
-                                                      if ('${getJsonField(
-                                                            FFAppState()
-                                                                .masterConfigJson,
-                                                            r'''$.equipment.inputs_outputs.output_2.status''',
-                                                          ).toString()}' ==
-                                                          'dhw')
+                                                      if (valueOrDefault<bool>(
+                                                        '${getJsonField(
+                                                              FFAppState()
+                                                                  .masterConfigJson,
+                                                              r'''$.equipment.inputs_outputs.output_2.status''',
+                                                            ).toString()}' ==
+                                                            'dhw',
+                                                        false,
+                                                      ))
                                                         Icon(
                                                           Icons
                                                               .water_drop_sharp,
-                                                          color: FlutterFlowTheme
-                                                                  .of(context)
-                                                              .primaryBackground,
+                                                          color: _model
+                                                                      .iOutput2 ==
+                                                                  '1'
+                                                              ? FlutterFlowTheme
+                                                                      .of(
+                                                                          context)
+                                                                  .secondaryText
+                                                              : FlutterFlowTheme
+                                                                      .of(context)
+                                                                  .primaryBackground,
                                                           size: 30.0,
                                                         ),
-                                                      if ('${getJsonField(
-                                                            FFAppState()
-                                                                .masterConfigJson,
-                                                            r'''$.equipment.inputs_outputs.output_2.status''',
-                                                          ).toString()}' ==
-                                                          'recirculation_pump')
+                                                      if (valueOrDefault<bool>(
+                                                        '${getJsonField(
+                                                              FFAppState()
+                                                                  .masterConfigJson,
+                                                              r'''$.equipment.inputs_outputs.output_2.status''',
+                                                            ).toString()}' ==
+                                                            'recirculation_pump',
+                                                        true,
+                                                      ))
                                                         FaIcon(
                                                           FontAwesomeIcons
                                                               .playCircle,
-                                                          color: FlutterFlowTheme
-                                                                  .of(context)
-                                                              .primaryBackground,
+                                                          color: _model
+                                                                      .iOutput2 ==
+                                                                  '1'
+                                                              ? FlutterFlowTheme
+                                                                      .of(
+                                                                          context)
+                                                                  .secondaryText
+                                                              : FlutterFlowTheme
+                                                                      .of(context)
+                                                                  .primaryBackground,
                                                           size: 30.0,
                                                         ),
-                                                      if ('${getJsonField(
-                                                            FFAppState()
-                                                                .masterConfigJson,
-                                                            r'''$.equipment.inputs_outputs.output_2.status''',
-                                                          ).toString()}' ==
-                                                          'exhaust_fan')
+                                                      if (valueOrDefault<bool>(
+                                                        '${getJsonField(
+                                                              FFAppState()
+                                                                  .masterConfigJson,
+                                                              r'''$.equipment.inputs_outputs.output_2.status''',
+                                                            ).toString()}' ==
+                                                            'exhaust_fan',
+                                                        false,
+                                                      ))
                                                         FaIcon(
                                                           FontAwesomeIcons.fan,
-                                                          color: FlutterFlowTheme
-                                                                  .of(context)
-                                                              .primaryBackground,
+                                                          color: _model
+                                                                      .iOutput2 ==
+                                                                  '1'
+                                                              ? FlutterFlowTheme
+                                                                      .of(
+                                                                          context)
+                                                                  .secondaryText
+                                                              : FlutterFlowTheme
+                                                                      .of(context)
+                                                                  .primaryBackground,
                                                           size: 30.0,
                                                         ),
                                                     ],
                                                   ),
                                                   Stack(
                                                     children: [
-                                                      FaIcon(
-                                                        FontAwesomeIcons
-                                                            .temperatureLow,
-                                                        color: FlutterFlowTheme
-                                                                .of(context)
-                                                            .primaryBackground,
-                                                        size: 30.0,
-                                                      ),
-                                                      FaIcon(
-                                                        FontAwesomeIcons
-                                                            .temperatureHigh,
-                                                        color: FlutterFlowTheme
-                                                                .of(context)
-                                                            .primaryBackground,
-                                                        size: 30.0,
-                                                      ),
+                                                      if (valueOrDefault<bool>(
+                                                        _model.iThermostatRt ==
+                                                            '0',
+                                                        true,
+                                                      ))
+                                                        FaIcon(
+                                                          FontAwesomeIcons
+                                                              .temperatureLow,
+                                                          color: _model
+                                                                      .iThermostatRt ==
+                                                                  '0'
+                                                              ? FlutterFlowTheme
+                                                                      .of(
+                                                                          context)
+                                                                  .secondaryText
+                                                              : FlutterFlowTheme
+                                                                      .of(context)
+                                                                  .primaryBackground,
+                                                          size: 30.0,
+                                                        ),
+                                                      if (valueOrDefault<bool>(
+                                                        _model.iThermostatRt ==
+                                                            '1',
+                                                        false,
+                                                      ))
+                                                        FaIcon(
+                                                          FontAwesomeIcons
+                                                              .temperatureHigh,
+                                                          color: _model
+                                                                      .iThermostatRt ==
+                                                                  '1'
+                                                              ? FlutterFlowTheme
+                                                                      .of(
+                                                                          context)
+                                                                  .secondaryText
+                                                              : FlutterFlowTheme
+                                                                      .of(context)
+                                                                  .primaryBackground,
+                                                          size: 30.0,
+                                                        ),
                                                     ],
                                                   ),
                                                   Stack(
                                                     children: [
-                                                      if (functions.getPwrLvlPriorityFuelValue(
-                                                              _model
-                                                                  .pwrLvlFuelPriority
-                                                                  .toList(),
-                                                              'c_priority') ==
-                                                          'winter')
+                                                      if (valueOrDefault<bool>(
+                                                        _model.cPriority == '1',
+                                                        true,
+                                                      ))
                                                         FaIcon(
                                                           FontAwesomeIcons
                                                               .snowflake,
@@ -803,12 +999,10 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                               .secondaryText,
                                                           size: 30.0,
                                                         ),
-                                                      if (functions.getPwrLvlPriorityFuelValue(
-                                                              _model
-                                                                  .pwrLvlFuelPriority
-                                                                  .toList(),
-                                                              'c_priority') ==
-                                                          'summer')
+                                                      if (valueOrDefault<bool>(
+                                                        _model.cPriority == '2',
+                                                        false,
+                                                      ))
                                                         Icon(
                                                           Icons.wb_sunny,
                                                           color: FlutterFlowTheme
@@ -896,8 +1090,17 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                   context)
                                                               .titleSmall
                                                               .override(
-                                                                fontFamily:
-                                                                    'GothamPRO Narrow',
+                                                                font: GoogleFonts
+                                                                    .montserrat(
+                                                                  fontWeight: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .titleSmall
+                                                                      .fontWeight,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .titleSmall
+                                                                      .fontStyle,
+                                                                ),
                                                                 color: _model
                                                                             .selectedTab ==
                                                                         1
@@ -909,6 +1112,14 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                         .secondaryText,
                                                                 letterSpacing:
                                                                     0.0,
+                                                                fontWeight: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .titleSmall
+                                                                    .fontWeight,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .titleSmall
+                                                                    .fontStyle,
                                                               ),
                                                       elevation: 3.0,
                                                       borderRadius:
@@ -961,8 +1172,17 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                   context)
                                                               .titleSmall
                                                               .override(
-                                                                fontFamily:
-                                                                    'GothamPRO Narrow',
+                                                                font: GoogleFonts
+                                                                    .montserrat(
+                                                                  fontWeight: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .titleSmall
+                                                                      .fontWeight,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .titleSmall
+                                                                      .fontStyle,
+                                                                ),
                                                                 color: _model
                                                                             .selectedTab ==
                                                                         2
@@ -974,6 +1194,14 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                         .secondaryText,
                                                                 letterSpacing:
                                                                     0.0,
+                                                                fontWeight: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .titleSmall
+                                                                    .fontWeight,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .titleSmall
+                                                                    .fontStyle,
                                                               ),
                                                       elevation: 3.0,
                                                       borderRadius:
@@ -1010,7 +1238,7 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                               MediaQuery.sizeOf(
                                                                           context)
                                                                       .width *
-                                                                  0.25,
+                                                                  0.4,
                                                           child: Stack(
                                                             alignment:
                                                                 AlignmentDirectional(
@@ -1029,20 +1257,29 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                           context)
                                                                       .bodyMedium
                                                                       .override(
-                                                                        fontFamily:
-                                                                            'GothamPRO Narrow',
+                                                                        font: GoogleFonts
+                                                                            .montserrat(
+                                                                          fontWeight:
+                                                                              FontWeight.w500,
+                                                                          fontStyle: FlutterFlowTheme.of(context)
+                                                                              .bodyMedium
+                                                                              .fontStyle,
+                                                                        ),
                                                                         fontSize:
                                                                             18.0,
                                                                         letterSpacing:
                                                                             0.0,
                                                                         fontWeight:
                                                                             FontWeight.w500,
+                                                                        fontStyle: FlutterFlowTheme.of(context)
+                                                                            .bodyMedium
+                                                                            .fontStyle,
                                                                       ),
                                                                 ),
                                                               if (_model
                                                                       .selectedTab ==
                                                                   2)
-                                                                Text(
+                                                                AutoSizeText(
                                                                   FFLocalizations.of(
                                                                           context)
                                                                       .getText(
@@ -1051,18 +1288,30 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                   textAlign:
                                                                       TextAlign
                                                                           .center,
+                                                                  maxLines: 1,
+                                                                  minFontSize:
+                                                                      14.0,
                                                                   style: FlutterFlowTheme.of(
                                                                           context)
                                                                       .bodyMedium
                                                                       .override(
-                                                                        fontFamily:
-                                                                            'GothamPRO Narrow',
+                                                                        font: GoogleFonts
+                                                                            .montserrat(
+                                                                          fontWeight:
+                                                                              FontWeight.w500,
+                                                                          fontStyle: FlutterFlowTheme.of(context)
+                                                                              .bodyMedium
+                                                                              .fontStyle,
+                                                                        ),
                                                                         fontSize:
                                                                             18.0,
                                                                         letterSpacing:
                                                                             0.0,
                                                                         fontWeight:
                                                                             FontWeight.w500,
+                                                                        fontStyle: FlutterFlowTheme.of(context)
+                                                                            .bodyMedium
+                                                                            .fontStyle,
                                                                       ),
                                                                 ),
                                                             ],
@@ -1137,12 +1386,23 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                             context)
                                                                         .titleLarge
                                                                         .override(
-                                                                          fontFamily:
-                                                                              'GothamPRO Narrow',
+                                                                          font:
+                                                                              GoogleFonts.montserrat(
+                                                                            fontWeight:
+                                                                                FlutterFlowTheme.of(context).titleLarge.fontWeight,
+                                                                            fontStyle:
+                                                                                FlutterFlowTheme.of(context).titleLarge.fontStyle,
+                                                                          ),
                                                                           fontSize:
                                                                               30.0,
                                                                           letterSpacing:
                                                                               0.0,
+                                                                          fontWeight: FlutterFlowTheme.of(context)
+                                                                              .titleLarge
+                                                                              .fontWeight,
+                                                                          fontStyle: FlutterFlowTheme.of(context)
+                                                                              .titleLarge
+                                                                              .fontStyle,
                                                                         ),
                                                                   ),
                                                                   count: _model
@@ -1324,12 +1584,19 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                               context)
                                                                           .titleLarge
                                                                           .override(
-                                                                            fontFamily:
-                                                                                'GothamPRO Narrow',
+                                                                            font:
+                                                                                GoogleFonts.montserrat(
+                                                                              fontWeight: FlutterFlowTheme.of(context).titleLarge.fontWeight,
+                                                                              fontStyle: FlutterFlowTheme.of(context).titleLarge.fontStyle,
+                                                                            ),
                                                                             fontSize:
                                                                                 30.0,
                                                                             letterSpacing:
                                                                                 0.0,
+                                                                            fontWeight:
+                                                                                FlutterFlowTheme.of(context).titleLarge.fontWeight,
+                                                                            fontStyle:
+                                                                                FlutterFlowTheme.of(context).titleLarge.fontStyle,
                                                                           ),
                                                                     ),
                                                                     count: _model
@@ -1446,22 +1713,37 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                           5.0,
                                                                           0.0),
                                                                   child: Text(
-                                                                    '${valueOrDefault<String>(
-                                                                      getJsonField(
-                                                                        FFAppState()
-                                                                            .masterConfigJson,
-                                                                        r'''$.operating_modes.minimum_boiler_temperature''',
-                                                                      )?.toString(),
-                                                                      '0',
-                                                                    )} °C',
+                                                                    valueOrDefault<
+                                                                        String>(
+                                                                      '${valueOrDefault<String>(
+                                                                        getJsonField(
+                                                                          FFAppState()
+                                                                              .masterConfigJson,
+                                                                          r'''$.operating_modes.minimum_boiler_temperature''',
+                                                                        )?.toString(),
+                                                                        '0',
+                                                                      )} °C',
+                                                                      '--',
+                                                                    ),
                                                                     style: FlutterFlowTheme.of(
                                                                             context)
                                                                         .bodyMedium
                                                                         .override(
-                                                                          fontFamily:
-                                                                              'GothamPRO Narrow',
+                                                                          font:
+                                                                              GoogleFonts.montserrat(
+                                                                            fontWeight:
+                                                                                FlutterFlowTheme.of(context).bodyMedium.fontWeight,
+                                                                            fontStyle:
+                                                                                FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                          ),
                                                                           letterSpacing:
                                                                               0.0,
+                                                                          fontWeight: FlutterFlowTheme.of(context)
+                                                                              .bodyMedium
+                                                                              .fontWeight,
+                                                                          fontStyle: FlutterFlowTheme.of(context)
+                                                                              .bodyMedium
+                                                                              .fontStyle,
                                                                         ),
                                                                   ),
                                                                 ),
@@ -1520,10 +1802,17 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                               context)
                                                                           .headlineSmall
                                                                           .override(
-                                                                            fontFamily:
-                                                                                'GothamPRO Narrow',
+                                                                            font:
+                                                                                GoogleFonts.montserrat(
+                                                                              fontWeight: FlutterFlowTheme.of(context).headlineSmall.fontWeight,
+                                                                              fontStyle: FlutterFlowTheme.of(context).headlineSmall.fontStyle,
+                                                                            ),
                                                                             letterSpacing:
                                                                                 0.0,
+                                                                            fontWeight:
+                                                                                FlutterFlowTheme.of(context).headlineSmall.fontWeight,
+                                                                            fontStyle:
+                                                                                FlutterFlowTheme.of(context).headlineSmall.fontStyle,
                                                                           ),
                                                                     ),
                                                                     barRadius: Radius
@@ -1545,22 +1834,37 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                           0.0,
                                                                           0.0),
                                                                   child: Text(
-                                                                    '${valueOrDefault<String>(
-                                                                      getJsonField(
-                                                                        FFAppState()
-                                                                            .masterConfigJson,
-                                                                        r'''$.operating_modes.maximum_boiler_temperature''',
-                                                                      )?.toString(),
-                                                                      '0',
-                                                                    )} °C',
+                                                                    valueOrDefault<
+                                                                        String>(
+                                                                      '${valueOrDefault<String>(
+                                                                        getJsonField(
+                                                                          FFAppState()
+                                                                              .masterConfigJson,
+                                                                          r'''$.operating_modes.maximum_boiler_temperature''',
+                                                                        )?.toString(),
+                                                                        '0',
+                                                                      )} °C',
+                                                                      '--',
+                                                                    ),
                                                                     style: FlutterFlowTheme.of(
                                                                             context)
                                                                         .bodyMedium
                                                                         .override(
-                                                                          fontFamily:
-                                                                              'GothamPRO Narrow',
+                                                                          font:
+                                                                              GoogleFonts.montserrat(
+                                                                            fontWeight:
+                                                                                FlutterFlowTheme.of(context).bodyMedium.fontWeight,
+                                                                            fontStyle:
+                                                                                FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                          ),
                                                                           letterSpacing:
                                                                               0.0,
+                                                                          fontWeight: FlutterFlowTheme.of(context)
+                                                                              .bodyMedium
+                                                                              .fontWeight,
+                                                                          fontStyle: FlutterFlowTheme.of(context)
+                                                                              .bodyMedium
+                                                                              .fontStyle,
                                                                         ),
                                                                   ),
                                                                 ),
@@ -1590,10 +1894,21 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                             context)
                                                                         .bodyMedium
                                                                         .override(
-                                                                          fontFamily:
-                                                                              'GothamPRO Narrow',
+                                                                          font:
+                                                                              GoogleFonts.montserrat(
+                                                                            fontWeight:
+                                                                                FlutterFlowTheme.of(context).bodyMedium.fontWeight,
+                                                                            fontStyle:
+                                                                                FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                          ),
                                                                           letterSpacing:
                                                                               0.0,
+                                                                          fontWeight: FlutterFlowTheme.of(context)
+                                                                              .bodyMedium
+                                                                              .fontWeight,
+                                                                          fontStyle: FlutterFlowTheme.of(context)
+                                                                              .bodyMedium
+                                                                              .fontStyle,
                                                                         ),
                                                                   ),
                                                                 ),
@@ -1659,10 +1974,17 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                               context)
                                                                           .headlineSmall
                                                                           .override(
-                                                                            fontFamily:
-                                                                                'GothamPRO Narrow',
+                                                                            font:
+                                                                                GoogleFonts.montserrat(
+                                                                              fontWeight: FlutterFlowTheme.of(context).headlineSmall.fontWeight,
+                                                                              fontStyle: FlutterFlowTheme.of(context).headlineSmall.fontStyle,
+                                                                            ),
                                                                             letterSpacing:
                                                                                 0.0,
+                                                                            fontWeight:
+                                                                                FlutterFlowTheme.of(context).headlineSmall.fontWeight,
+                                                                            fontStyle:
+                                                                                FlutterFlowTheme.of(context).headlineSmall.fontStyle,
                                                                           ),
                                                                     ),
                                                                     barRadius: Radius
@@ -1689,10 +2011,21 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                             context)
                                                                         .bodyMedium
                                                                         .override(
-                                                                          fontFamily:
-                                                                              'GothamPRO Narrow',
+                                                                          font:
+                                                                              GoogleFonts.montserrat(
+                                                                            fontWeight:
+                                                                                FlutterFlowTheme.of(context).bodyMedium.fontWeight,
+                                                                            fontStyle:
+                                                                                FlutterFlowTheme.of(context).bodyMedium.fontStyle,
+                                                                          ),
                                                                           letterSpacing:
                                                                               0.0,
+                                                                          fontWeight: FlutterFlowTheme.of(context)
+                                                                              .bodyMedium
+                                                                              .fontWeight,
+                                                                          fontStyle: FlutterFlowTheme.of(context)
+                                                                              .bodyMedium
+                                                                              .fontStyle,
                                                                         ),
                                                                   ),
                                                                 ),
@@ -1727,10 +2060,27 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                   .of(context)
                                                               .bodyMedium
                                                               .override(
-                                                                fontFamily:
-                                                                    'GothamPRO Narrow',
+                                                                font: GoogleFonts
+                                                                    .montserrat(
+                                                                  fontWeight: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontWeight,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontStyle,
+                                                                ),
                                                                 letterSpacing:
                                                                     0.0,
+                                                                fontWeight: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
                                                               ),
                                                         ),
                                                       ),
@@ -1745,11 +2095,14 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                   5.0),
                                                       child: FFButtonWidget(
                                                         onPressed: () async {
-                                                          if (functions
-                                                                  .stringToInt(
+                                                          if (!((functions.stringToInt(
                                                                       _model
-                                                                          .eMode) >
-                                                              1) {
+                                                                          .eMode) ==
+                                                                  1) ||
+                                                              (functions.stringToInt(
+                                                                      _model
+                                                                          .eMode) ==
+                                                                  4))) {
                                                             _model.boilerState =
                                                                 1;
                                                             safeSetState(() {});
@@ -1824,10 +2177,14 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
 
                                                           safeSetState(() {});
                                                         },
-                                                        text: functions.stringToInt(
-                                                                    _model
-                                                                        .eMode) >
-                                                                1
+                                                        text: !((functions.stringToInt(
+                                                                        _model
+                                                                            .eMode) ==
+                                                                    1) ||
+                                                                (functions.stringToInt(
+                                                                        _model
+                                                                            .eMode) ==
+                                                                    4))
                                                             ? 'STOP'
                                                             : 'START',
                                                         icon: FaIcon(
@@ -1854,10 +2211,12 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                       0.0),
                                                           color: valueOrDefault<
                                                               Color>(
-                                                            functions.stringToInt(
-                                                                        _model
-                                                                            .eMode) >
-                                                                    1
+                                                            !((functions.stringToInt(_model
+                                                                            .eMode) ==
+                                                                        1) ||
+                                                                    (functions.stringToInt(_model
+                                                                            .eMode) ==
+                                                                        4))
                                                                 ? FlutterFlowTheme.of(
                                                                         context)
                                                                     .error
@@ -1872,12 +2231,29 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                       context)
                                                                   .titleSmall
                                                                   .override(
-                                                                    fontFamily:
-                                                                        'GothamPRO Narrow',
+                                                                    font: GoogleFonts
+                                                                        .montserrat(
+                                                                      fontWeight: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .titleSmall
+                                                                          .fontWeight,
+                                                                      fontStyle: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .titleSmall
+                                                                          .fontStyle,
+                                                                    ),
                                                                     color: Colors
                                                                         .white,
                                                                     letterSpacing:
                                                                         0.0,
+                                                                    fontWeight: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .titleSmall
+                                                                        .fontWeight,
+                                                                    fontStyle: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .titleSmall
+                                                                        .fontStyle,
                                                                   ),
                                                           elevation: 5.0,
                                                           borderRadius:
@@ -1897,19 +2273,34 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                           Text(
                                                             valueOrDefault<
                                                                 String>(
-                                                              functions.getAlarmName(
-                                                                  _model.eAlarm,
-                                                                  FFLocalizations.of(
-                                                                          context)
-                                                                      .languageCode),
-                                                              '0',
+                                                              functions
+                                                                  .getAlarmName(
+                                                                      valueOrDefault<
+                                                                          String>(
+                                                                        functions
+                                                                            .stringToInt(_model.eAlarm)
+                                                                            .toString(),
+                                                                        '0',
+                                                                      ),
+                                                                      FFLocalizations.of(
+                                                                              context)
+                                                                          .languageCode),
+                                                              '--',
                                                             ),
                                                             style: FlutterFlowTheme
                                                                     .of(context)
                                                                 .bodyMedium
                                                                 .override(
-                                                                  fontFamily:
-                                                                      'GothamPRO Narrow',
+                                                                  font: GoogleFonts
+                                                                      .montserrat(
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w500,
+                                                                    fontStyle: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodyMedium
+                                                                        .fontStyle,
+                                                                  ),
                                                                   color: FlutterFlowTheme.of(
                                                                           context)
                                                                       .error,
@@ -1920,6 +2311,10 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                   fontWeight:
                                                                       FontWeight
                                                                           .w500,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontStyle,
                                                                 ),
                                                           ),
                                                           FlutterFlowIconButton(
@@ -1933,9 +2328,71 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                   .secondaryText,
                                                               size: 24.0,
                                                             ),
-                                                            onPressed: () {
-                                                              print(
-                                                                  'IconButton pressed ...');
+                                                            onPressed:
+                                                                () async {
+                                                              _model.apiResult8sm =
+                                                                  await HomeScreenGroup
+                                                                      .rebootDeviceCall
+                                                                      .call(
+                                                                deviceId: widget
+                                                                    .deviceId,
+                                                                token: FFAppState()
+                                                                    .userToken,
+                                                              );
+
+                                                              if ((_model
+                                                                      .apiResult8sm
+                                                                      ?.succeeded ??
+                                                                  true)) {
+                                                                ScaffoldMessenger.of(
+                                                                        context)
+                                                                    .showSnackBar(
+                                                                  SnackBar(
+                                                                    content:
+                                                                        Text(
+                                                                      'Success!',
+                                                                      style:
+                                                                          TextStyle(
+                                                                        color: FlutterFlowTheme.of(context)
+                                                                            .primaryText,
+                                                                      ),
+                                                                    ),
+                                                                    duration: Duration(
+                                                                        milliseconds:
+                                                                            2000),
+                                                                    backgroundColor:
+                                                                        FlutterFlowTheme.of(context)
+                                                                            .success,
+                                                                  ),
+                                                                );
+                                                              } else {
+                                                                ScaffoldMessenger.of(
+                                                                        context)
+                                                                    .showSnackBar(
+                                                                  SnackBar(
+                                                                    content:
+                                                                        Text(
+                                                                      (_model.apiResult8sm?.jsonBody ??
+                                                                              '')
+                                                                          .toString(),
+                                                                      style:
+                                                                          TextStyle(
+                                                                        color: FlutterFlowTheme.of(context)
+                                                                            .primaryText,
+                                                                      ),
+                                                                    ),
+                                                                    duration: Duration(
+                                                                        milliseconds:
+                                                                            2000),
+                                                                    backgroundColor:
+                                                                        FlutterFlowTheme.of(context)
+                                                                            .error,
+                                                                  ),
+                                                                );
+                                                              }
+
+                                                              safeSetState(
+                                                                  () {});
                                                             },
                                                           ),
                                                         ],
@@ -1981,7 +2438,7 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                       0.0,
                                                                       0.0,
                                                                       5.0),
-                                                          child: Text(
+                                                          child: AutoSizeText(
                                                             FFLocalizations.of(
                                                                     context)
                                                                 .getText(
@@ -1989,12 +2446,22 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                             ),
                                                             textAlign: TextAlign
                                                                 .center,
+                                                            maxLines: 2,
+                                                            minFontSize: 13.0,
                                                             style: FlutterFlowTheme
                                                                     .of(context)
                                                                 .bodyMedium
                                                                 .override(
-                                                                  fontFamily:
-                                                                      'GothamPRO Narrow',
+                                                                  font: GoogleFonts
+                                                                      .montserrat(
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w600,
+                                                                    fontStyle: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodyMedium
+                                                                        .fontStyle,
+                                                                  ),
                                                                   fontSize:
                                                                       16.0,
                                                                   letterSpacing:
@@ -2002,6 +2469,10 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                   fontWeight:
                                                                       FontWeight
                                                                           .w600,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontStyle,
                                                                 ),
                                                           ),
                                                         ),
@@ -2062,43 +2533,54 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                         context)
                                                                     .titleLarge
                                                                     .override(
-                                                                      fontFamily:
-                                                                          'GothamPRO Narrow',
+                                                                      font: GoogleFonts
+                                                                          .montserrat(
+                                                                        fontWeight: FlutterFlowTheme.of(context)
+                                                                            .titleLarge
+                                                                            .fontWeight,
+                                                                        fontStyle: FlutterFlowTheme.of(context)
+                                                                            .titleLarge
+                                                                            .fontStyle,
+                                                                      ),
                                                                       letterSpacing:
                                                                           0.0,
+                                                                      fontWeight: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .titleLarge
+                                                                          .fontWeight,
+                                                                      fontStyle: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .titleLarge
+                                                                          .fontStyle,
                                                                     ),
                                                               ),
                                                               count: _model
-                                                                      .countControllerValue1 ??=
+                                                                      .pwrlwlControllerValue ??=
                                                                   valueOrDefault<
                                                                       int>(
-                                                                int.parse(
-                                                                    valueOrDefault<
-                                                                        String>(
-                                                                  functions.getPwrLvlPriorityFuelValue(
-                                                                      _model
-                                                                          .pwrLvlFuelPriority
-                                                                          .toList(),
-                                                                      'c_pwr_lvl'),
-                                                                  '0',
-                                                                )),
-                                                                0,
+                                                                functions
+                                                                    .stringToInt(
+                                                                        _model
+                                                                            .cPwrLvl),
+                                                                7,
                                                               ),
                                                               updateCount:
                                                                   (count) async {
                                                                 safeSetState(() =>
-                                                                    _model.countControllerValue1 =
+                                                                    _model.pwrlwlControllerValue =
                                                                         count);
                                                                 _model.apiResulto3d =
                                                                     await HomeScreenGroup
-                                                                        .setPowerLevelCall
+                                                                        .updateCustomerSettingsCall
                                                                         .call(
                                                                   deviceId: widget
                                                                       .deviceId,
                                                                   token: FFAppState()
                                                                       .userToken,
-                                                                  level: _model
-                                                                      .countControllerValue1,
+                                                                  param:
+                                                                      'c_pwr_lvl',
+                                                                  value: _model
+                                                                      .pwrlwlControllerValue,
                                                                 );
 
                                                                 if ((_model
@@ -2179,7 +2661,7 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                                 r'''$.fuel.minimum_power''',
                                                                               ).toString())) /
                                                                           7 *
-                                                                          (_model.countControllerValue1!) +
+                                                                          (_model.pwrlwlControllerValue!) +
                                                                       functions.stringToInt(getJsonField(
                                                                         FFAppState()
                                                                             .masterConfigJson,
@@ -2194,10 +2676,27 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                   .of(context)
                                                               .bodyMedium
                                                               .override(
-                                                                fontFamily:
-                                                                    'GothamPRO Narrow',
+                                                                font: GoogleFonts
+                                                                    .montserrat(
+                                                                  fontWeight: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontWeight,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontStyle,
+                                                                ),
                                                                 letterSpacing:
                                                                     0.0,
+                                                                fontWeight: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
                                                               ),
                                                         ),
                                                       ],
@@ -2222,7 +2721,7 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                       0.0,
                                                                       0.0,
                                                                       5.0),
-                                                          child: Text(
+                                                          child: AutoSizeText(
                                                             FFLocalizations.of(
                                                                     context)
                                                                 .getText(
@@ -2230,12 +2729,22 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                             ),
                                                             textAlign: TextAlign
                                                                 .center,
+                                                            maxLines: 2,
+                                                            minFontSize: 13.0,
                                                             style: FlutterFlowTheme
                                                                     .of(context)
                                                                 .bodyMedium
                                                                 .override(
-                                                                  fontFamily:
-                                                                      'GothamPRO Narrow',
+                                                                  font: GoogleFonts
+                                                                      .montserrat(
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w600,
+                                                                    fontStyle: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodyMedium
+                                                                        .fontStyle,
+                                                                  ),
                                                                   fontSize:
                                                                       16.0,
                                                                   letterSpacing:
@@ -2243,6 +2752,10 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                   fontWeight:
                                                                       FontWeight
                                                                           .w600,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontStyle,
                                                                 ),
                                                           ),
                                                         ),
@@ -2303,43 +2816,54 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                         context)
                                                                     .titleLarge
                                                                     .override(
-                                                                      fontFamily:
-                                                                          'GothamPRO Narrow',
+                                                                      font: GoogleFonts
+                                                                          .montserrat(
+                                                                        fontWeight: FlutterFlowTheme.of(context)
+                                                                            .titleLarge
+                                                                            .fontWeight,
+                                                                        fontStyle: FlutterFlowTheme.of(context)
+                                                                            .titleLarge
+                                                                            .fontStyle,
+                                                                      ),
                                                                       letterSpacing:
                                                                           0.0,
+                                                                      fontWeight: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .titleLarge
+                                                                          .fontWeight,
+                                                                      fontStyle: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .titleLarge
+                                                                          .fontStyle,
                                                                     ),
                                                               ),
                                                               count: _model
-                                                                      .countControllerValue2 ??=
+                                                                      .dhwHystControllerValue ??=
                                                                   valueOrDefault<
                                                                       int>(
-                                                                int.parse(
-                                                                    valueOrDefault<
-                                                                        String>(
-                                                                  functions.getPwrLvlPriorityFuelValue(
-                                                                      _model
-                                                                          .pwrLvlFuelPriority
-                                                                          .toList(),
-                                                                      'c_dhw_hyst'),
-                                                                  '0',
-                                                                )),
-                                                                0,
+                                                                functions
+                                                                    .stringToInt(
+                                                                        _model
+                                                                            .cDhwHyst),
+                                                                7,
                                                               ),
                                                               updateCount:
                                                                   (count) async {
                                                                 safeSetState(() =>
-                                                                    _model.countControllerValue2 =
+                                                                    _model.dhwHystControllerValue =
                                                                         count);
                                                                 _model.apiResult17g =
                                                                     await HomeScreenGroup
-                                                                        .setDHWHystCall
+                                                                        .updateCustomerSettingsCall
                                                                         .call(
                                                                   deviceId: widget
                                                                       .deviceId,
                                                                   token: FFAppState()
                                                                       .userToken,
-                                                                  level: _model
-                                                                      .countControllerValue2,
+                                                                  value: _model
+                                                                      .dhwHystControllerValue,
+                                                                  param:
+                                                                      'c_dhw_hyst',
                                                                 );
 
                                                                 if ((_model
@@ -2419,10 +2943,27 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                     .of(context)
                                                                 .bodyMedium
                                                                 .override(
-                                                                  fontFamily:
-                                                                      'GothamPRO Narrow',
+                                                                  font: GoogleFonts
+                                                                      .montserrat(
+                                                                    fontWeight: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodyMedium
+                                                                        .fontWeight,
+                                                                    fontStyle: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodyMedium
+                                                                        .fontStyle,
+                                                                  ),
                                                                   letterSpacing:
                                                                       0.0,
+                                                                  fontWeight: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontWeight,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontStyle,
                                                                 ),
                                                           ),
                                                         ),
@@ -2441,12 +2982,13 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                             Row(
                                               mainAxisSize: MainAxisSize.min,
                                               mainAxisAlignment:
-                                                  MainAxisAlignment.spaceEvenly,
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
                                               children: [
                                                 Padding(
                                                   padding: EdgeInsetsDirectional
                                                       .fromSTEB(
-                                                          0.0, 0.0, 20.0, 0.0),
+                                                          0.0, 0.0, 5.0, 0.0),
                                                   child: Column(
                                                     mainAxisSize:
                                                         MainAxisSize.max,
@@ -2459,7 +3001,7 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                     0.0,
                                                                     0.0,
                                                                     5.0),
-                                                        child: Text(
+                                                        child: AutoSizeText(
                                                           FFLocalizations.of(
                                                                   context)
                                                               .getText(
@@ -2467,24 +3009,41 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                           ),
                                                           textAlign:
                                                               TextAlign.center,
+                                                          maxLines: 2,
+                                                          minFontSize: 13.0,
                                                           style: FlutterFlowTheme
                                                                   .of(context)
                                                               .bodyMedium
                                                               .override(
-                                                                fontFamily:
-                                                                    'GothamPRO Narrow',
+                                                                font: GoogleFonts
+                                                                    .montserrat(
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w600,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontStyle,
+                                                                ),
                                                                 fontSize: 16.0,
                                                                 letterSpacing:
                                                                     0.0,
                                                                 fontWeight:
                                                                     FontWeight
                                                                         .w600,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
                                                               ),
                                                         ),
                                                       ),
                                                       Row(
                                                         mainAxisSize:
                                                             MainAxisSize.max,
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .spaceAround,
                                                         children: [
                                                           Padding(
                                                             padding:
@@ -2504,14 +3063,16 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                     () {});
                                                                 _model.apiResult18g =
                                                                     await HomeScreenGroup
-                                                                        .setPriorityCall
+                                                                        .updateCustomerSettingsCall
                                                                         .call(
                                                                   deviceId: widget
                                                                       .deviceId,
                                                                   token: FFAppState()
                                                                       .userToken,
-                                                                  level:
-                                                                      'winter',
+                                                                  param:
+                                                                      'c_priority',
+                                                                  value: _model
+                                                                      .omState,
                                                                 );
 
                                                                 if ((_model
@@ -2576,9 +3137,9 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                 height: 30.0,
                                                                 padding: EdgeInsetsDirectional
                                                                     .fromSTEB(
-                                                                        16.0,
+                                                                        10.0,
                                                                         0.0,
-                                                                        16.0,
+                                                                        10.0,
                                                                         0.0),
                                                                 iconPadding:
                                                                     EdgeInsetsDirectional
@@ -2590,11 +3151,8 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                 color:
                                                                     valueOrDefault<
                                                                         Color>(
-                                                                  functions.getPwrLvlPriorityFuelValue(
-                                                                              _model.pwrLvlFuelPriority
-                                                                                  .toList(),
-                                                                              'c_priority') ==
-                                                                          'winter'
+                                                                  _model.cPriority ==
+                                                                          '1'
                                                                       ? FlutterFlowTheme.of(
                                                                               context)
                                                                           .primary
@@ -2603,18 +3161,25 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                           .secondaryBackground,
                                                                   FlutterFlowTheme.of(
                                                                           context)
-                                                                      .secondaryBackground,
+                                                                      .secondaryText,
                                                                 ),
                                                                 textStyle: FlutterFlowTheme.of(
                                                                         context)
                                                                     .titleSmall
                                                                     .override(
-                                                                      fontFamily:
-                                                                          'GothamPRO Narrow',
+                                                                      font: GoogleFonts
+                                                                          .montserrat(
+                                                                        fontWeight: FlutterFlowTheme.of(context)
+                                                                            .titleSmall
+                                                                            .fontWeight,
+                                                                        fontStyle: FlutterFlowTheme.of(context)
+                                                                            .titleSmall
+                                                                            .fontStyle,
+                                                                      ),
                                                                       color: valueOrDefault<
                                                                           Color>(
-                                                                        functions.getPwrLvlPriorityFuelValue(_model.pwrLvlFuelPriority.toList(), 'c_priority') ==
-                                                                                'winter'
+                                                                        _model.cPriority ==
+                                                                                '1'
                                                                             ? FlutterFlowTheme.of(context).primaryText
                                                                             : FlutterFlowTheme.of(context).secondaryText,
                                                                         FlutterFlowTheme.of(context)
@@ -2622,6 +3187,14 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                       ),
                                                                       letterSpacing:
                                                                           0.0,
+                                                                      fontWeight: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .titleSmall
+                                                                          .fontWeight,
+                                                                      fontStyle: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .titleSmall
+                                                                          .fontStyle,
                                                                     ),
                                                                 elevation: 3.0,
                                                                 borderRadius:
@@ -2649,14 +3222,16 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                     () {});
                                                                 _model.apiResult19g =
                                                                     await HomeScreenGroup
-                                                                        .setPriorityCall
+                                                                        .updateCustomerSettingsCall
                                                                         .call(
                                                                   deviceId: widget
                                                                       .deviceId,
                                                                   token: FFAppState()
                                                                       .userToken,
-                                                                  level:
-                                                                      'summer',
+                                                                  param:
+                                                                      'c_priority',
+                                                                  value: _model
+                                                                      .omState,
                                                                 );
 
                                                                 if ((_model
@@ -2721,9 +3296,9 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                 height: 30.0,
                                                                 padding: EdgeInsetsDirectional
                                                                     .fromSTEB(
-                                                                        16.0,
+                                                                        10.0,
                                                                         0.0,
-                                                                        16.0,
+                                                                        10.0,
                                                                         0.0),
                                                                 iconPadding:
                                                                     EdgeInsetsDirectional
@@ -2735,11 +3310,8 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                 color:
                                                                     valueOrDefault<
                                                                         Color>(
-                                                                  functions.getPwrLvlPriorityFuelValue(
-                                                                              _model.pwrLvlFuelPriority
-                                                                                  .toList(),
-                                                                              'c_priority') ==
-                                                                          'summer'
+                                                                  _model.cPriority ==
+                                                                          '2'
                                                                       ? FlutterFlowTheme.of(
                                                                               context)
                                                                           .primary
@@ -2748,25 +3320,40 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                           .secondaryBackground,
                                                                   FlutterFlowTheme.of(
                                                                           context)
-                                                                      .secondaryBackground,
+                                                                      .secondaryText,
                                                                 ),
                                                                 textStyle: FlutterFlowTheme.of(
                                                                         context)
                                                                     .titleSmall
                                                                     .override(
-                                                                      fontFamily:
-                                                                          'GothamPRO Narrow',
+                                                                      font: GoogleFonts
+                                                                          .montserrat(
+                                                                        fontWeight: FlutterFlowTheme.of(context)
+                                                                            .titleSmall
+                                                                            .fontWeight,
+                                                                        fontStyle: FlutterFlowTheme.of(context)
+                                                                            .titleSmall
+                                                                            .fontStyle,
+                                                                      ),
                                                                       color: valueOrDefault<
                                                                           Color>(
-                                                                        functions.getPwrLvlPriorityFuelValue(_model.pwrLvlFuelPriority.toList(), 'c_priority') ==
-                                                                                'summer'
+                                                                        _model.cPriority ==
+                                                                                '2'
                                                                             ? FlutterFlowTheme.of(context).primaryText
                                                                             : FlutterFlowTheme.of(context).secondaryText,
                                                                         FlutterFlowTheme.of(context)
-                                                                            .secondaryBackground,
+                                                                            .secondaryText,
                                                                       ),
                                                                       letterSpacing:
                                                                           0.0,
+                                                                      fontWeight: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .titleSmall
+                                                                          .fontWeight,
+                                                                      fontStyle: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .titleSmall
+                                                                          .fontStyle,
                                                                     ),
                                                                 elevation: 3.0,
                                                                 borderRadius:
@@ -2784,10 +3371,13 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                 Padding(
                                                   padding: EdgeInsetsDirectional
                                                       .fromSTEB(
-                                                          20.0, 0.0, 0.0, 0.0),
+                                                          5.0, 0.0, 0.0, 0.0),
                                                   child: Column(
                                                     mainAxisSize:
                                                         MainAxisSize.max,
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .center,
                                                     children: [
                                                       Padding(
                                                         padding:
@@ -2797,7 +3387,7 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                     0.0,
                                                                     0.0,
                                                                     5.0),
-                                                        child: Text(
+                                                        child: AutoSizeText(
                                                           FFLocalizations.of(
                                                                   context)
                                                               .getText(
@@ -2805,24 +3395,41 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                           ),
                                                           textAlign:
                                                               TextAlign.center,
+                                                          maxLines: 2,
+                                                          minFontSize: 13.0,
                                                           style: FlutterFlowTheme
                                                                   .of(context)
                                                               .bodyMedium
                                                               .override(
-                                                                fontFamily:
-                                                                    'GothamPRO Narrow',
+                                                                font: GoogleFonts
+                                                                    .montserrat(
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w600,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontStyle,
+                                                                ),
                                                                 fontSize: 16.0,
                                                                 letterSpacing:
                                                                     0.0,
                                                                 fontWeight:
                                                                     FontWeight
                                                                         .w600,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
                                                               ),
                                                         ),
                                                       ),
                                                       Row(
                                                         mainAxisSize:
                                                             MainAxisSize.max,
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .spaceAround,
                                                         children: [
                                                           Padding(
                                                             padding:
@@ -2838,13 +3445,15 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                   () async {
                                                                 _model.apiResult20g =
                                                                     await HomeScreenGroup
-                                                                        .setDisinfectionCall
+                                                                        .updateCustomerSettingsCall
                                                                         .call(
                                                                   deviceId: widget
                                                                       .deviceId,
+                                                                  param:
+                                                                      'c_dhw_desinfection',
+                                                                  value: 1,
                                                                   token: FFAppState()
                                                                       .userToken,
-                                                                  level: 1,
                                                                 );
 
                                                                 if ((_model
@@ -2909,9 +3518,9 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                 height: 30.0,
                                                                 padding: EdgeInsetsDirectional
                                                                     .fromSTEB(
-                                                                        16.0,
+                                                                        10.0,
                                                                         0.0,
-                                                                        16.0,
+                                                                        10.0,
                                                                         0.0),
                                                                 iconPadding:
                                                                     EdgeInsetsDirectional
@@ -2923,13 +3532,8 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                 color:
                                                                     valueOrDefault<
                                                                         Color>(
-                                                                  functions.stringToInt(valueOrDefault<
-                                                                              String>(
-                                                                            functions.getPwrLvlPriorityFuelValue(_model.pwrLvlFuelPriority.toList(),
-                                                                                'c_dhw_desinfection'),
-                                                                            '0',
-                                                                          )) ==
-                                                                          1
+                                                                  _model.cDhwDesinfection ==
+                                                                          '1'
                                                                       ? FlutterFlowTheme.of(
                                                                               context)
                                                                           .primary
@@ -2938,30 +3542,42 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                           .secondaryBackground,
                                                                   FlutterFlowTheme.of(
                                                                           context)
-                                                                      .primaryBackground,
+                                                                      .secondaryText,
                                                                 ),
                                                                 textStyle: FlutterFlowTheme.of(
                                                                         context)
                                                                     .titleSmall
                                                                     .override(
-                                                                      fontFamily:
-                                                                          'GothamPRO Narrow',
+                                                                      font: GoogleFonts
+                                                                          .montserrat(
+                                                                        fontWeight: FlutterFlowTheme.of(context)
+                                                                            .titleSmall
+                                                                            .fontWeight,
+                                                                        fontStyle: FlutterFlowTheme.of(context)
+                                                                            .titleSmall
+                                                                            .fontStyle,
+                                                                      ),
                                                                       color: valueOrDefault<
                                                                           Color>(
-                                                                        functions.stringToInt(valueOrDefault<String>(
-                                                                                  functions.getPwrLvlPriorityFuelValue(_model.pwrLvlFuelPriority.toList(), 'c_dhw_desinfection'),
-                                                                                  '0',
-                                                                                )) ==
-                                                                                1
+                                                                        _model.cDhwDesinfection ==
+                                                                                '1'
                                                                             ? FlutterFlowTheme.of(context).primaryText
                                                                             : FlutterFlowTheme.of(context).secondaryText,
                                                                         FlutterFlowTheme.of(context)
-                                                                            .primaryBackground,
+                                                                            .secondaryText,
                                                                       ),
                                                                       fontSize:
                                                                           14.0,
                                                                       letterSpacing:
                                                                           0.0,
+                                                                      fontWeight: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .titleSmall
+                                                                          .fontWeight,
+                                                                      fontStyle: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .titleSmall
+                                                                          .fontStyle,
                                                                     ),
                                                                 elevation: 3.0,
                                                                 borderRadius:
@@ -2985,13 +3601,15 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                   () async {
                                                                 _model.apiResult21g =
                                                                     await HomeScreenGroup
-                                                                        .setDisinfectionCall
+                                                                        .updateCustomerSettingsCall
                                                                         .call(
                                                                   deviceId: widget
                                                                       .deviceId,
+                                                                  param:
+                                                                      'c_dhw_desinfection',
+                                                                  value: 0,
                                                                   token: FFAppState()
                                                                       .userToken,
-                                                                  level: 0,
                                                                 );
 
                                                                 if ((_model
@@ -3056,9 +3674,9 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                 height: 30.0,
                                                                 padding: EdgeInsetsDirectional
                                                                     .fromSTEB(
-                                                                        16.0,
+                                                                        10.0,
                                                                         0.0,
-                                                                        16.0,
+                                                                        10.0,
                                                                         0.0),
                                                                 iconPadding:
                                                                     EdgeInsetsDirectional
@@ -3070,13 +3688,8 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                 color:
                                                                     valueOrDefault<
                                                                         Color>(
-                                                                  functions.stringToInt(valueOrDefault<
-                                                                              String>(
-                                                                            functions.getPwrLvlPriorityFuelValue(_model.pwrLvlFuelPriority.toList(),
-                                                                                'c_dhw_desinfection'),
-                                                                            '0',
-                                                                          )) ==
-                                                                          0
+                                                                  _model.cDhwDesinfection ==
+                                                                          '0'
                                                                       ? FlutterFlowTheme.of(
                                                                               context)
                                                                           .primary
@@ -3085,30 +3698,42 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                           .secondaryBackground,
                                                                   FlutterFlowTheme.of(
                                                                           context)
-                                                                      .primaryBackground,
+                                                                      .secondaryText,
                                                                 ),
                                                                 textStyle: FlutterFlowTheme.of(
                                                                         context)
                                                                     .titleSmall
                                                                     .override(
-                                                                      fontFamily:
-                                                                          'GothamPRO Narrow',
+                                                                      font: GoogleFonts
+                                                                          .montserrat(
+                                                                        fontWeight: FlutterFlowTheme.of(context)
+                                                                            .titleSmall
+                                                                            .fontWeight,
+                                                                        fontStyle: FlutterFlowTheme.of(context)
+                                                                            .titleSmall
+                                                                            .fontStyle,
+                                                                      ),
                                                                       color: valueOrDefault<
                                                                           Color>(
-                                                                        functions.stringToInt(valueOrDefault<String>(
-                                                                                  functions.getPwrLvlPriorityFuelValue(_model.pwrLvlFuelPriority.toList(), 'c_dhw_desinfection'),
-                                                                                  '0',
-                                                                                )) ==
-                                                                                0
+                                                                        _model.cDhwDesinfection ==
+                                                                                '0'
                                                                             ? FlutterFlowTheme.of(context).primaryText
                                                                             : FlutterFlowTheme.of(context).secondaryText,
                                                                         FlutterFlowTheme.of(context)
-                                                                            .primaryBackground,
+                                                                            .secondaryText,
                                                                       ),
                                                                       fontSize:
                                                                           14.0,
                                                                       letterSpacing:
                                                                           0.0,
+                                                                      fontWeight: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .titleSmall
+                                                                          .fontWeight,
+                                                                      fontStyle: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .titleSmall
+                                                                          .fontStyle,
                                                                     ),
                                                                 elevation: 3.0,
                                                                 borderRadius:
@@ -3164,20 +3789,35 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                   .of(context)
                                                               .bodyMedium
                                                               .override(
-                                                                fontFamily:
-                                                                    'GothamPRO Narrow',
+                                                                font: GoogleFonts
+                                                                    .montserrat(
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w600,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontStyle,
+                                                                ),
                                                                 fontSize: 16.0,
                                                                 letterSpacing:
                                                                     0.0,
                                                                 fontWeight:
                                                                     FontWeight
                                                                         .w600,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
                                                               ),
                                                         ),
                                                       ),
                                                       Row(
                                                         mainAxisSize:
                                                             MainAxisSize.max,
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .spaceAround,
                                                         children: [
                                                           Padding(
                                                             padding:
@@ -3193,14 +3833,15 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                   () async {
                                                                 _model.apiResult22g =
                                                                     await HomeScreenGroup
-                                                                        .setFuelCall
+                                                                        .updateCustomerSettingsCall
                                                                         .call(
                                                                   deviceId: widget
                                                                       .deviceId,
+                                                                  param:
+                                                                      'c_fuel',
+                                                                  value: 1,
                                                                   token: FFAppState()
                                                                       .userToken,
-                                                                  level:
-                                                                      'Pellet 1',
                                                                 );
 
                                                                 if ((_model
@@ -3279,11 +3920,8 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                 color:
                                                                     valueOrDefault<
                                                                         Color>(
-                                                                  functions.getPwrLvlPriorityFuelValue(
-                                                                              _model.pwrLvlFuelPriority
-                                                                                  .toList(),
-                                                                              'c_fuel') ==
-                                                                          'Pellet 1'
+                                                                  _model.cFuel ==
+                                                                          '1'
                                                                       ? FlutterFlowTheme.of(
                                                                               context)
                                                                           .primary
@@ -3292,25 +3930,40 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                           .secondaryBackground,
                                                                   FlutterFlowTheme.of(
                                                                           context)
-                                                                      .secondaryBackground,
+                                                                      .secondaryText,
                                                                 ),
                                                                 textStyle: FlutterFlowTheme.of(
                                                                         context)
                                                                     .titleSmall
                                                                     .override(
-                                                                      fontFamily:
-                                                                          'GothamPRO Narrow',
+                                                                      font: GoogleFonts
+                                                                          .montserrat(
+                                                                        fontWeight: FlutterFlowTheme.of(context)
+                                                                            .titleSmall
+                                                                            .fontWeight,
+                                                                        fontStyle: FlutterFlowTheme.of(context)
+                                                                            .titleSmall
+                                                                            .fontStyle,
+                                                                      ),
                                                                       color: valueOrDefault<
                                                                           Color>(
-                                                                        functions.getPwrLvlPriorityFuelValue(_model.pwrLvlFuelPriority.toList(), 'c_fuel') ==
-                                                                                'Pellet 1'
+                                                                        _model.cFuel ==
+                                                                                '1'
                                                                             ? FlutterFlowTheme.of(context).primaryText
                                                                             : FlutterFlowTheme.of(context).secondaryText,
                                                                         FlutterFlowTheme.of(context)
-                                                                            .secondaryBackground,
+                                                                            .secondaryText,
                                                                       ),
                                                                       letterSpacing:
                                                                           0.0,
+                                                                      fontWeight: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .titleSmall
+                                                                          .fontWeight,
+                                                                      fontStyle: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .titleSmall
+                                                                          .fontStyle,
                                                                     ),
                                                                 elevation: 3.0,
                                                                 borderRadius:
@@ -3334,14 +3987,15 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                   () async {
                                                                 _model.apiResult23g =
                                                                     await HomeScreenGroup
-                                                                        .setFuelCall
+                                                                        .updateCustomerSettingsCall
                                                                         .call(
                                                                   deviceId: widget
                                                                       .deviceId,
+                                                                  param:
+                                                                      'c_fuel',
+                                                                  value: 2,
                                                                   token: FFAppState()
                                                                       .userToken,
-                                                                  level:
-                                                                      'Pellet 2',
                                                                 );
 
                                                                 if ((_model
@@ -3420,11 +4074,8 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                 color:
                                                                     valueOrDefault<
                                                                         Color>(
-                                                                  functions.getPwrLvlPriorityFuelValue(
-                                                                              _model.pwrLvlFuelPriority
-                                                                                  .toList(),
-                                                                              'c_fuel') ==
-                                                                          'Pellet 2'
+                                                                  _model.cFuel ==
+                                                                          '2'
                                                                       ? FlutterFlowTheme.of(
                                                                               context)
                                                                           .primary
@@ -3439,19 +4090,34 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                         context)
                                                                     .titleSmall
                                                                     .override(
-                                                                      fontFamily:
-                                                                          'GothamPRO Narrow',
+                                                                      font: GoogleFonts
+                                                                          .montserrat(
+                                                                        fontWeight: FlutterFlowTheme.of(context)
+                                                                            .titleSmall
+                                                                            .fontWeight,
+                                                                        fontStyle: FlutterFlowTheme.of(context)
+                                                                            .titleSmall
+                                                                            .fontStyle,
+                                                                      ),
                                                                       color: valueOrDefault<
                                                                           Color>(
-                                                                        functions.getPwrLvlPriorityFuelValue(_model.pwrLvlFuelPriority.toList(), 'c_fuel') ==
-                                                                                'Pellet 2'
+                                                                        _model.cFuel ==
+                                                                                '2'
                                                                             ? FlutterFlowTheme.of(context).primaryText
                                                                             : FlutterFlowTheme.of(context).secondaryText,
                                                                         FlutterFlowTheme.of(context)
-                                                                            .secondaryBackground,
+                                                                            .secondaryText,
                                                                       ),
                                                                       letterSpacing:
                                                                           0.0,
+                                                                      fontWeight: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .titleSmall
+                                                                          .fontWeight,
+                                                                      fontStyle: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .titleSmall
+                                                                          .fontStyle,
                                                                     ),
                                                                 elevation: 3.0,
                                                                 borderRadius:
@@ -3475,13 +4141,15 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                   () async {
                                                                 _model.apiResult24g =
                                                                     await HomeScreenGroup
-                                                                        .setFuelCall
+                                                                        .updateCustomerSettingsCall
                                                                         .call(
                                                                   deviceId: widget
                                                                       .deviceId,
+                                                                  param:
+                                                                      'c_fuel',
+                                                                  value: 3,
                                                                   token: FFAppState()
                                                                       .userToken,
-                                                                  level: 'WOOD',
                                                                 );
 
                                                                 if ((_model
@@ -3560,11 +4228,8 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                 color:
                                                                     valueOrDefault<
                                                                         Color>(
-                                                                  functions.getPwrLvlPriorityFuelValue(
-                                                                              _model.pwrLvlFuelPriority
-                                                                                  .toList(),
-                                                                              'c_fuel') ==
-                                                                          'WOOD'
+                                                                  _model.cFuel ==
+                                                                          '3'
                                                                       ? FlutterFlowTheme.of(
                                                                               context)
                                                                           .primary
@@ -3579,19 +4244,34 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                                         context)
                                                                     .titleSmall
                                                                     .override(
-                                                                      fontFamily:
-                                                                          'GothamPRO Narrow',
+                                                                      font: GoogleFonts
+                                                                          .montserrat(
+                                                                        fontWeight: FlutterFlowTheme.of(context)
+                                                                            .titleSmall
+                                                                            .fontWeight,
+                                                                        fontStyle: FlutterFlowTheme.of(context)
+                                                                            .titleSmall
+                                                                            .fontStyle,
+                                                                      ),
                                                                       color: valueOrDefault<
                                                                           Color>(
-                                                                        functions.getPwrLvlPriorityFuelValue(_model.pwrLvlFuelPriority.toList(), 'c_fuel') ==
-                                                                                'WOOD'
+                                                                        _model.cFuel ==
+                                                                                '3'
                                                                             ? FlutterFlowTheme.of(context).primaryText
                                                                             : FlutterFlowTheme.of(context).secondaryText,
                                                                         FlutterFlowTheme.of(context)
-                                                                            .secondaryBackground,
+                                                                            .secondaryText,
                                                                       ),
                                                                       letterSpacing:
                                                                           0.0,
+                                                                      fontWeight: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .titleSmall
+                                                                          .fontWeight,
+                                                                      fontStyle: FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .titleSmall
+                                                                          .fontStyle,
                                                                     ),
                                                                 elevation: 3.0,
                                                                 borderRadius:
@@ -3644,8 +4324,25 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                       style: FlutterFlowTheme.of(context)
                                           .headlineSmall
                                           .override(
-                                            fontFamily: 'GothamPRO Narrow',
+                                            font: GoogleFonts.montserrat(
+                                              fontWeight:
+                                                  FlutterFlowTheme.of(context)
+                                                      .headlineSmall
+                                                      .fontWeight,
+                                              fontStyle:
+                                                  FlutterFlowTheme.of(context)
+                                                      .headlineSmall
+                                                      .fontStyle,
+                                            ),
                                             letterSpacing: 0.0,
+                                            fontWeight:
+                                                FlutterFlowTheme.of(context)
+                                                    .headlineSmall
+                                                    .fontWeight,
+                                            fontStyle:
+                                                FlutterFlowTheme.of(context)
+                                                    .headlineSmall
+                                                    .fontStyle,
                                           ),
                                     ),
                                   ),
@@ -3676,55 +4373,75 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                     Stack(
                       children: [
                         if (widget.isActive ?? true)
-                          Column(
-                            mainAxisSize: MainAxisSize.max,
-                            children: [
-                              Expanded(
-                                child: Container(
-                                  decoration: BoxDecoration(
-                                    image: DecorationImage(
-                                      fit: BoxFit.cover,
-                                      image: Image.asset(
-                                        'assets/images/120.jpg',
-                                      ).image,
-                                    ),
-                                  ),
-                                  child: Padding(
-                                    padding: EdgeInsetsDirectional.fromSTEB(
-                                        15.0, 25.0, 15.0, 0.0),
-                                    child: ExpandableNotifier(
-                                      controller:
-                                          _model.expandableExpandableController,
-                                      child: ExpandablePanel(
-                                        header: Padding(
-                                          padding:
-                                              EdgeInsetsDirectional.fromSTEB(
-                                                  0.0, 0.0, 0.0, 10.0),
-                                          child: Text(
-                                            FFLocalizations.of(context).getText(
-                                              'n8s1sbzr' /* General parameters */,
-                                            ),
-                                            style: FlutterFlowTheme.of(context)
-                                                .titleLarge
-                                                .override(
-                                                  fontFamily:
-                                                      'GothamPRO Narrow',
-                                                  color: Colors.black,
-                                                  letterSpacing: 0.0,
-                                                ),
+                          Container(
+                            width: MediaQuery.sizeOf(context).width * 1.0,
+                            height: MediaQuery.sizeOf(context).height * 1.0,
+                            decoration: BoxDecoration(
+                              image: DecorationImage(
+                                fit: BoxFit.cover,
+                                image: Image.asset(
+                                  'assets/images/120.jpg',
+                                ).image,
+                              ),
+                            ),
+                            child: ListView(
+                              padding: EdgeInsets.zero,
+                              shrinkWrap: true,
+                              scrollDirection: Axis.vertical,
+                              children: [
+                                Padding(
+                                  padding: EdgeInsetsDirectional.fromSTEB(
+                                      15.0, 25.0, 15.0, 0.0),
+                                  child: ExpandableNotifier(
+                                    controller:
+                                        _model.expandableExpandableController1,
+                                    child: ExpandablePanel(
+                                      header: Padding(
+                                        padding: EdgeInsetsDirectional.fromSTEB(
+                                            0.0, 0.0, 0.0, 10.0),
+                                        child: Text(
+                                          FFLocalizations.of(context).getText(
+                                            'n8s1sbzr' /* General parameters */,
                                           ),
+                                          style: FlutterFlowTheme.of(context)
+                                              .titleLarge
+                                              .override(
+                                                font: GoogleFonts.montserrat(
+                                                  fontWeight:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .titleLarge
+                                                          .fontWeight,
+                                                  fontStyle:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .titleLarge
+                                                          .fontStyle,
+                                                ),
+                                                color: Colors.black,
+                                                letterSpacing: 0.0,
+                                                fontWeight:
+                                                    FlutterFlowTheme.of(context)
+                                                        .titleLarge
+                                                        .fontWeight,
+                                                fontStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .titleLarge
+                                                        .fontStyle,
+                                              ),
                                         ),
-                                        collapsed: Container(),
-                                        expanded: Column(
-                                          mainAxisSize: MainAxisSize.max,
-                                          children: [
-                                            Row(
-                                              mainAxisSize: MainAxisSize.max,
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                Padding(
+                                      ),
+                                      collapsed: Container(),
+                                      expanded: Column(
+                                        mainAxisSize: MainAxisSize.max,
+                                        children: [
+                                          Row(
+                                            mainAxisSize: MainAxisSize.max,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Flexible(
+                                                child: Padding(
                                                   padding: EdgeInsetsDirectional
                                                       .fromSTEB(
                                                           0.0, 5.0, 0.0, 5.0),
@@ -3733,17 +4450,31 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                         .getText(
                                                       'cm0qm4ue' /* BOILER SET TEMPERATURE, °C */,
                                                     ),
+                                                    maxLines: 2,
                                                     style: FlutterFlowTheme.of(
                                                             context)
                                                         .bodyMedium
                                                         .override(
-                                                          fontFamily:
-                                                              'GothamPRO Narrow',
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FontWeight.bold,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
                                                           color:
                                                               Color(0x8A000000),
                                                           letterSpacing: 0.0,
                                                           fontWeight:
                                                               FontWeight.bold,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
                                                           decoration:
                                                               TextDecoration
                                                                   .underline,
@@ -3752,36 +4483,48 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                         TextOverflow.ellipsis,
                                                   ),
                                                 ),
-                                                Flexible(
-                                                  child: Text(
-                                                    valueOrDefault<String>(
-                                                      _model.setBoilerTemp,
-                                                      '--',
-                                                    ),
-                                                    style: FlutterFlowTheme.of(
-                                                            context)
+                                              ),
+                                              Text(
+                                                valueOrDefault<String>(
+                                                  _model.setBoilerTemp,
+                                                  '--',
+                                                ),
+                                                style:
+                                                    FlutterFlowTheme.of(context)
                                                         .bodyMedium
                                                         .override(
-                                                          fontFamily:
-                                                              'GothamPRO Narrow',
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FontWeight.bold,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
                                                           letterSpacing: 0.0,
                                                           fontWeight:
                                                               FontWeight.bold,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
                                                           decoration:
                                                               TextDecoration
                                                                   .underline,
                                                         ),
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                            Row(
-                                              mainAxisSize: MainAxisSize.max,
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                Padding(
+                                              ),
+                                            ],
+                                          ),
+                                          Row(
+                                            mainAxisSize: MainAxisSize.max,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Flexible(
+                                                child: Padding(
                                                   padding: EdgeInsetsDirectional
                                                       .fromSTEB(
                                                           0.0, 5.0, 0.0, 5.0),
@@ -3790,50 +4533,84 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                         .getText(
                                                       'cw0w7uhj' /* CURRENT BOILER TEMPERATURE, °C */,
                                                     ),
+                                                    maxLines: 2,
                                                     style: FlutterFlowTheme.of(
                                                             context)
                                                         .bodyMedium
                                                         .override(
-                                                          fontFamily:
-                                                              'GothamPRO Narrow',
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
                                                           color:
                                                               Color(0x8A000000),
                                                           letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
                                                         ),
                                                     overflow:
                                                         TextOverflow.ellipsis,
                                                   ),
                                                 ),
-                                                Flexible(
-                                                  child: Text(
-                                                    valueOrDefault<String>(
-                                                      functions.validateSensorData(
-                                                          _model
-                                                              .currentBoilerTemp),
-                                                      '--',
-                                                    ),
-                                                    style: FlutterFlowTheme.of(
-                                                            context)
+                                              ),
+                                              Text(
+                                                valueOrDefault<String>(
+                                                  functions.validateSensorData(
+                                                      _model.currentBoilerTemp),
+                                                  '--',
+                                                ),
+                                                style:
+                                                    FlutterFlowTheme.of(context)
                                                         .bodyLarge
                                                         .override(
-                                                          fontFamily:
-                                                              'GothamPRO Narrow',
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FontWeight
+                                                                    .normal,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyLarge
+                                                                    .fontStyle,
+                                                          ),
                                                           fontSize: 14.0,
                                                           letterSpacing: 0.0,
                                                           fontWeight:
                                                               FontWeight.normal,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyLarge
+                                                                  .fontStyle,
                                                         ),
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                            Row(
-                                              mainAxisSize: MainAxisSize.max,
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                Padding(
+                                              ),
+                                            ],
+                                          ),
+                                          Row(
+                                            mainAxisSize: MainAxisSize.max,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Flexible(
+                                                child: Padding(
                                                   padding: EdgeInsetsDirectional
                                                       .fromSTEB(
                                                           0.0, 5.0, 0.0, 5.0),
@@ -3842,17 +4619,31 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                         .getText(
                                                       '6xwqw9yz' /* DHW SET TEMPERATURE, °C */,
                                                     ),
+                                                    maxLines: 2,
                                                     style: FlutterFlowTheme.of(
                                                             context)
                                                         .bodyMedium
                                                         .override(
-                                                          fontFamily:
-                                                              'GothamPRO Narrow',
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FontWeight.bold,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
                                                           color:
                                                               Color(0x8A000000),
                                                           letterSpacing: 0.0,
                                                           fontWeight:
                                                               FontWeight.bold,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
                                                           decoration:
                                                               TextDecoration
                                                                   .underline,
@@ -3861,36 +4652,48 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                         TextOverflow.ellipsis,
                                                   ),
                                                 ),
-                                                Flexible(
-                                                  child: Text(
-                                                    valueOrDefault<String>(
-                                                      _model.setDHWTemp,
-                                                      '--',
-                                                    ),
-                                                    style: FlutterFlowTheme.of(
-                                                            context)
+                                              ),
+                                              Text(
+                                                valueOrDefault<String>(
+                                                  _model.setDHWTemp,
+                                                  '--',
+                                                ),
+                                                style:
+                                                    FlutterFlowTheme.of(context)
                                                         .bodyMedium
                                                         .override(
-                                                          fontFamily:
-                                                              'GothamPRO Narrow',
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FontWeight.bold,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
                                                           letterSpacing: 0.0,
                                                           fontWeight:
                                                               FontWeight.bold,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
                                                           decoration:
                                                               TextDecoration
                                                                   .underline,
                                                         ),
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                            Row(
-                                              mainAxisSize: MainAxisSize.max,
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                Padding(
+                                              ),
+                                            ],
+                                          ),
+                                          Row(
+                                            mainAxisSize: MainAxisSize.max,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Flexible(
+                                                child: Padding(
                                                   padding: EdgeInsetsDirectional
                                                       .fromSTEB(
                                                           0.0, 5.0, 0.0, 5.0),
@@ -3899,47 +4702,178 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                         .getText(
                                                       'rvwc5e6z' /* CURRENT DHW TEMPERATURE, °C */,
                                                     ),
+                                                    maxLines: 2,
                                                     style: FlutterFlowTheme.of(
                                                             context)
                                                         .bodyMedium
                                                         .override(
-                                                          fontFamily:
-                                                              'GothamPRO Narrow',
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
                                                           color:
                                                               Color(0x8A000000),
                                                           letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
                                                         ),
                                                     overflow:
                                                         TextOverflow.ellipsis,
                                                   ),
                                                 ),
-                                                Flexible(
+                                              ),
+                                              Text(
+                                                valueOrDefault<String>(
+                                                  functions.validateSensorData(
+                                                      _model.currentDHWtemp),
+                                                  '--',
+                                                ),
+                                                style:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .override(
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
+                                                          letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
+                                                        ),
+                                              ),
+                                            ],
+                                          ),
+                                          Row(
+                                            mainAxisSize: MainAxisSize.max,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Flexible(
+                                                child: Padding(
+                                                  padding: EdgeInsetsDirectional
+                                                      .fromSTEB(
+                                                          0.0, 5.0, 0.0, 5.0),
                                                   child: Text(
-                                                    valueOrDefault<String>(
-                                                      functions.validateSensorData(
-                                                          _model
-                                                              .currentDHWtemp),
-                                                      '--',
+                                                    FFLocalizations.of(context)
+                                                        .getText(
+                                                      'np74spcb' /* OUTDOOR TEMPERATURE, °C */,
                                                     ),
+                                                    maxLines: 2,
                                                     style: FlutterFlowTheme.of(
                                                             context)
                                                         .bodyMedium
                                                         .override(
-                                                          fontFamily:
-                                                              'GothamPRO Narrow',
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
+                                                          color:
+                                                              Color(0x8A000000),
                                                           letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
                                                         ),
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
                                                   ),
                                                 ),
-                                              ],
-                                            ),
-                                            Row(
-                                              mainAxisSize: MainAxisSize.max,
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                Padding(
+                                              ),
+                                              Text(
+                                                valueOrDefault<String>(
+                                                  functions.validateSensorData(
+                                                      _model.iOutdoortemp),
+                                                  '--',
+                                                ),
+                                                style:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .override(
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
+                                                          letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
+                                                        ),
+                                              ),
+                                            ],
+                                          ),
+                                          Row(
+                                            mainAxisSize: MainAxisSize.max,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Flexible(
+                                                child: Padding(
                                                   padding: EdgeInsetsDirectional
                                                       .fromSTEB(
                                                           0.0, 5.0, 0.0, 5.0),
@@ -3948,98 +4882,178 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                         .getText(
                                                       '3xjktegw' /* STOKER TEMPERATURE, °C */,
                                                     ),
+                                                    maxLines: 2,
                                                     style: FlutterFlowTheme.of(
                                                             context)
                                                         .bodyMedium
                                                         .override(
-                                                          fontFamily:
-                                                              'GothamPRO Narrow',
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
                                                           color:
                                                               Color(0x8A000000),
                                                           letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
                                                         ),
                                                     overflow:
                                                         TextOverflow.ellipsis,
                                                   ),
                                                 ),
-                                                Flexible(
-                                                  child: Text(
-                                                    valueOrDefault<String>(
-                                                      functions
-                                                          .validateSensorData(
-                                                              _model
-                                                                  .stokerTemp),
-                                                      '--',
-                                                    ),
-                                                    style: FlutterFlowTheme.of(
-                                                            context)
+                                              ),
+                                              Text(
+                                                valueOrDefault<String>(
+                                                  functions.validateSensorData(
+                                                      _model.stokerTemp),
+                                                  '--',
+                                                ),
+                                                style:
+                                                    FlutterFlowTheme.of(context)
                                                         .bodyMedium
                                                         .override(
-                                                          fontFamily:
-                                                              'GothamPRO Narrow',
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
                                                           letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
                                                         ),
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                            Row(
-                                              mainAxisSize: MainAxisSize.max,
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                Padding(
+                                              ),
+                                            ],
+                                          ),
+                                          Row(
+                                            mainAxisSize: MainAxisSize.max,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Flexible(
+                                                child: Padding(
                                                   padding: EdgeInsetsDirectional
                                                       .fromSTEB(
                                                           0.0, 5.0, 0.0, 5.0),
                                                   child: Text(
                                                     FFLocalizations.of(context)
                                                         .getText(
-                                                      'i2j35bnr' /* PHOTO SENSOR */,
+                                                      'i2j35bnr' /* PHOTO SENSOR, % */,
                                                     ),
+                                                    maxLines: 2,
                                                     style: FlutterFlowTheme.of(
                                                             context)
                                                         .bodyMedium
                                                         .override(
-                                                          fontFamily:
-                                                              'GothamPRO Narrow',
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
                                                           color:
                                                               Color(0x8A000000),
                                                           letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
                                                         ),
                                                     overflow:
                                                         TextOverflow.ellipsis,
                                                   ),
                                                 ),
-                                                Flexible(
-                                                  child: Text(
-                                                    valueOrDefault<String>(
-                                                      functions
-                                                          .validateSensorData(
-                                                              _model
-                                                                  .photoSensor),
-                                                      '--',
-                                                    ),
-                                                    style: FlutterFlowTheme.of(
-                                                            context)
+                                              ),
+                                              Text(
+                                                valueOrDefault<String>(
+                                                  functions.validateSensorData(
+                                                      _model.photoSensor),
+                                                  '--',
+                                                ),
+                                                style:
+                                                    FlutterFlowTheme.of(context)
                                                         .bodyMedium
                                                         .override(
-                                                          fontFamily:
-                                                              'GothamPRO Narrow',
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
                                                           letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
                                                         ),
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                            Row(
-                                              mainAxisSize: MainAxisSize.max,
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                Padding(
+                                              ),
+                                            ],
+                                          ),
+                                          Row(
+                                            mainAxisSize: MainAxisSize.max,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Flexible(
+                                                child: Padding(
                                                   padding: EdgeInsetsDirectional
                                                       .fromSTEB(
                                                           0.0, 5.0, 0.0, 5.0),
@@ -4048,54 +5062,93 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                         .getText(
                                                       '3ol2kled' /* FLUE GAS TEMPERATURE, °C */,
                                                     ),
+                                                    maxLines: 2,
                                                     style: FlutterFlowTheme.of(
                                                             context)
                                                         .bodyMedium
                                                         .override(
-                                                          fontFamily:
-                                                              'GothamPRO Narrow',
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
                                                           color:
                                                               Color(0x8A000000),
                                                           letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
                                                         ),
                                                     overflow:
                                                         TextOverflow.ellipsis,
                                                   ),
                                                 ),
-                                                Flexible(
-                                                  child: Text(
-                                                    valueOrDefault<String>(
-                                                      functions
-                                                          .validateSensorData(
-                                                              valueOrDefault<
-                                                                  String>(
-                                                        functions
-                                                            .validateSensorData(
-                                                                _model
-                                                                    .flueGasTemp),
-                                                        '--',
-                                                      )),
-                                                      '--',
-                                                    ),
-                                                    style: FlutterFlowTheme.of(
-                                                            context)
+                                              ),
+                                              Text(
+                                                valueOrDefault<String>(
+                                                  functions.validateSensorData(
+                                                      valueOrDefault<String>(
+                                                    functions
+                                                        .validateSensorData(
+                                                            _model.flueGasTemp),
+                                                    '--',
+                                                  )),
+                                                  '--',
+                                                ),
+                                                style:
+                                                    FlutterFlowTheme.of(context)
                                                         .bodyMedium
                                                         .override(
-                                                          fontFamily:
-                                                              'GothamPRO Narrow',
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
                                                           letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
                                                         ),
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                            Row(
-                                              mainAxisSize: MainAxisSize.max,
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                Padding(
+                                              ),
+                                            ],
+                                          ),
+                                          Row(
+                                            mainAxisSize: MainAxisSize.max,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Flexible(
+                                                child: Padding(
                                                   padding: EdgeInsetsDirectional
                                                       .fromSTEB(
                                                           0.0, 5.0, 0.0, 5.0),
@@ -4104,45 +5157,87 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                         .getText(
                                                       '9kb6sccz' /* FAN 1, % */,
                                                     ),
+                                                    maxLines: 2,
                                                     style: FlutterFlowTheme.of(
                                                             context)
                                                         .bodyMedium
                                                         .override(
-                                                          fontFamily:
-                                                              'GothamPRO Narrow',
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
                                                           color:
                                                               Color(0x8A000000),
                                                           letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
                                                         ),
                                                     overflow:
                                                         TextOverflow.ellipsis,
                                                   ),
                                                 ),
-                                                Flexible(
-                                                  child: Text(
-                                                    valueOrDefault<String>(
-                                                      _model.fan1,
-                                                      '--',
-                                                    ),
-                                                    style: FlutterFlowTheme.of(
-                                                            context)
+                                              ),
+                                              Text(
+                                                valueOrDefault<String>(
+                                                  _model.fan1,
+                                                  '--',
+                                                ),
+                                                style:
+                                                    FlutterFlowTheme.of(context)
                                                         .bodyMedium
                                                         .override(
-                                                          fontFamily:
-                                                              'GothamPRO Narrow',
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
                                                           letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
                                                         ),
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                            Row(
-                                              mainAxisSize: MainAxisSize.max,
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                Padding(
+                                              ),
+                                            ],
+                                          ),
+                                          Row(
+                                            mainAxisSize: MainAxisSize.max,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Flexible(
+                                                child: Padding(
                                                   padding: EdgeInsetsDirectional
                                                       .fromSTEB(
                                                           0.0, 5.0, 0.0, 5.0),
@@ -4151,45 +5246,87 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                         .getText(
                                                       'qfozgoxj' /* FAN 2, % */,
                                                     ),
+                                                    maxLines: 2,
                                                     style: FlutterFlowTheme.of(
                                                             context)
                                                         .bodyMedium
                                                         .override(
-                                                          fontFamily:
-                                                              'GothamPRO Narrow',
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
                                                           color:
                                                               Color(0x8A000000),
                                                           letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
                                                         ),
                                                     overflow:
                                                         TextOverflow.ellipsis,
                                                   ),
                                                 ),
-                                                Flexible(
-                                                  child: Text(
-                                                    valueOrDefault<String>(
-                                                      _model.fan2,
-                                                      '--',
-                                                    ),
-                                                    style: FlutterFlowTheme.of(
-                                                            context)
+                                              ),
+                                              Text(
+                                                valueOrDefault<String>(
+                                                  _model.fan2,
+                                                  '--',
+                                                ),
+                                                style:
+                                                    FlutterFlowTheme.of(context)
                                                         .bodyMedium
                                                         .override(
-                                                          fontFamily:
-                                                              'GothamPRO Narrow',
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
                                                           letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
                                                         ),
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                            Row(
-                                              mainAxisSize: MainAxisSize.max,
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                Padding(
+                                              ),
+                                            ],
+                                          ),
+                                          Row(
+                                            mainAxisSize: MainAxisSize.max,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Flexible(
+                                                child: Padding(
                                                   padding: EdgeInsetsDirectional
                                                       .fromSTEB(
                                                           0.0, 5.0, 0.0, 5.0),
@@ -4198,45 +5335,87 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                         .getText(
                                                       'dts0jqpi' /* FUEL CONSUMPTION, kg/h */,
                                                     ),
+                                                    maxLines: 2,
                                                     style: FlutterFlowTheme.of(
                                                             context)
                                                         .bodyMedium
                                                         .override(
-                                                          fontFamily:
-                                                              'GothamPRO Narrow',
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
                                                           color:
                                                               Color(0x8A000000),
                                                           letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
                                                         ),
                                                     overflow:
                                                         TextOverflow.ellipsis,
                                                   ),
                                                 ),
-                                                Flexible(
-                                                  child: Text(
-                                                    valueOrDefault<String>(
-                                                      _model.consumption,
-                                                      '--',
-                                                    ),
-                                                    style: FlutterFlowTheme.of(
-                                                            context)
+                                              ),
+                                              Text(
+                                                valueOrDefault<String>(
+                                                  _model.consumption,
+                                                  '--',
+                                                ),
+                                                style:
+                                                    FlutterFlowTheme.of(context)
                                                         .bodyMedium
                                                         .override(
-                                                          fontFamily:
-                                                              'GothamPRO Narrow',
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
                                                           letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
                                                         ),
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                            Row(
-                                              mainAxisSize: MainAxisSize.max,
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                Padding(
+                                              ),
+                                            ],
+                                          ),
+                                          Row(
+                                            mainAxisSize: MainAxisSize.max,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Flexible(
+                                                child: Padding(
                                                   padding: EdgeInsetsDirectional
                                                       .fromSTEB(
                                                           0.0, 5.0, 0.0, 5.0),
@@ -4245,45 +5424,972 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                         .getText(
                                                       'tifeohw2' /* CURRENT POWER, kW */,
                                                     ),
+                                                    maxLines: 2,
                                                     style: FlutterFlowTheme.of(
                                                             context)
                                                         .bodyMedium
                                                         .override(
-                                                          fontFamily:
-                                                              'GothamPRO Narrow',
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
                                                           color:
                                                               Color(0x8A000000),
                                                           letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
                                                         ),
                                                     overflow:
                                                         TextOverflow.ellipsis,
                                                   ),
                                                 ),
-                                                Flexible(
+                                              ),
+                                              Text(
+                                                valueOrDefault<String>(
+                                                  _model.currentPower,
+                                                  '--',
+                                                ),
+                                                style:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .override(
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
+                                                          letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
+                                                        ),
+                                              ),
+                                            ],
+                                          ),
+                                        ],
+                                      ),
+                                      theme: ExpandableThemeData(
+                                        tapHeaderToExpand: true,
+                                        tapBodyToExpand: false,
+                                        tapBodyToCollapse: false,
+                                        headerAlignment:
+                                            ExpandablePanelHeaderAlignment
+                                                .center,
+                                        hasIcon: false,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                Padding(
+                                  padding: EdgeInsetsDirectional.fromSTEB(
+                                      15.0, 5.0, 15.0, 0.0),
+                                  child: ExpandableNotifier(
+                                    controller:
+                                        _model.expandableExpandableController2,
+                                    child: ExpandablePanel(
+                                      header: Padding(
+                                        padding: EdgeInsetsDirectional.fromSTEB(
+                                            0.0, 0.0, 0.0, 10.0),
+                                        child: Text(
+                                          FFLocalizations.of(context).getText(
+                                            'l0qn3g70' /* Outputs */,
+                                          ),
+                                          style: FlutterFlowTheme.of(context)
+                                              .titleLarge
+                                              .override(
+                                                font: GoogleFonts.montserrat(
+                                                  fontWeight:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .titleLarge
+                                                          .fontWeight,
+                                                  fontStyle:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .titleLarge
+                                                          .fontStyle,
+                                                ),
+                                                color: Colors.black,
+                                                letterSpacing: 0.0,
+                                                fontWeight:
+                                                    FlutterFlowTheme.of(context)
+                                                        .titleLarge
+                                                        .fontWeight,
+                                                fontStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .titleLarge
+                                                        .fontStyle,
+                                              ),
+                                        ),
+                                      ),
+                                      collapsed: Container(),
+                                      expanded: Column(
+                                        mainAxisSize: MainAxisSize.max,
+                                        children: [
+                                          Row(
+                                            mainAxisSize: MainAxisSize.max,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Flexible(
+                                                child: Padding(
+                                                  padding: EdgeInsetsDirectional
+                                                      .fromSTEB(
+                                                          0.0, 5.0, 0.0, 5.0),
                                                   child: Text(
-                                                    valueOrDefault<String>(
-                                                      _model.currentPower,
-                                                      '--',
+                                                    FFLocalizations.of(context)
+                                                        .getText(
+                                                      '37tcyhvy' /* AUGER */,
                                                     ),
+                                                    maxLines: 2,
                                                     style: FlutterFlowTheme.of(
                                                             context)
                                                         .bodyMedium
                                                         .override(
-                                                          fontFamily:
-                                                              'GothamPRO Narrow',
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FontWeight
+                                                                    .normal,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
+                                                          color:
+                                                              Color(0x8A000000),
                                                           letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FontWeight.normal,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
                                                         ),
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
                                                   ),
                                                 ),
-                                              ],
-                                            ),
-                                            Row(
-                                              mainAxisSize: MainAxisSize.max,
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                Padding(
+                                              ),
+                                              Text(
+                                                _model.iFeeder == '1'
+                                                    ? 'ON'
+                                                    : 'OFF',
+                                                style:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .override(
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FontWeight
+                                                                    .normal,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
+                                                          letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FontWeight.normal,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
+                                                        ),
+                                              ),
+                                            ],
+                                          ),
+                                          Row(
+                                            mainAxisSize: MainAxisSize.max,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Flexible(
+                                                child: Padding(
+                                                  padding: EdgeInsetsDirectional
+                                                      .fromSTEB(
+                                                          0.0, 5.0, 0.0, 5.0),
+                                                  child: Text(
+                                                    FFLocalizations.of(context)
+                                                        .getText(
+                                                      'yze4ae9k' /* STOKER */,
+                                                    ),
+                                                    maxLines: 2,
+                                                    style: FlutterFlowTheme.of(
+                                                            context)
+                                                        .bodyMedium
+                                                        .override(
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
+                                                          color:
+                                                              Color(0x8A000000),
+                                                          letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
+                                                        ),
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
+                                                  ),
+                                                ),
+                                              ),
+                                              Text(
+                                                _model.iStocker == '1'
+                                                    ? 'ON'
+                                                    : 'OFF',
+                                                style:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyLarge
+                                                        .override(
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FontWeight
+                                                                    .normal,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyLarge
+                                                                    .fontStyle,
+                                                          ),
+                                                          fontSize: 14.0,
+                                                          letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FontWeight.normal,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyLarge
+                                                                  .fontStyle,
+                                                        ),
+                                              ),
+                                            ],
+                                          ),
+                                          Row(
+                                            mainAxisSize: MainAxisSize.max,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Flexible(
+                                                child: Padding(
+                                                  padding: EdgeInsetsDirectional
+                                                      .fromSTEB(
+                                                          0.0, 5.0, 0.0, 5.0),
+                                                  child: Text(
+                                                    FFLocalizations.of(context)
+                                                        .getText(
+                                                      'js37hv82' /* CLEANING SYSTEM */,
+                                                    ),
+                                                    maxLines: 2,
+                                                    style: FlutterFlowTheme.of(
+                                                            context)
+                                                        .bodyMedium
+                                                        .override(
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FontWeight
+                                                                    .normal,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
+                                                          color:
+                                                              Color(0x8A000000),
+                                                          letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FontWeight.normal,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
+                                                        ),
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
+                                                  ),
+                                                ),
+                                              ),
+                                              Text(
+                                                _model.iClean == '1'
+                                                    ? 'MOVE'
+                                                    : 'PAUSE',
+                                                style:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .override(
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FontWeight
+                                                                    .normal,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
+                                                          letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FontWeight.normal,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
+                                                        ),
+                                              ),
+                                            ],
+                                          ),
+                                          Row(
+                                            mainAxisSize: MainAxisSize.max,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Flexible(
+                                                child: Padding(
+                                                  padding: EdgeInsetsDirectional
+                                                      .fromSTEB(
+                                                          0.0, 5.0, 0.0, 5.0),
+                                                  child: Text(
+                                                    FFLocalizations.of(context)
+                                                        .getText(
+                                                      'lc2appjp' /* IGNITOR */,
+                                                    ),
+                                                    maxLines: 2,
+                                                    style: FlutterFlowTheme.of(
+                                                            context)
+                                                        .bodyMedium
+                                                        .override(
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
+                                                          color:
+                                                              Color(0x8A000000),
+                                                          letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
+                                                        ),
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
+                                                  ),
+                                                ),
+                                              ),
+                                              Text(
+                                                _model.iIgnitor == '1'
+                                                    ? 'ON'
+                                                    : 'OFF',
+                                                style:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .override(
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
+                                                          letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
+                                                        ),
+                                              ),
+                                            ],
+                                          ),
+                                          Row(
+                                            mainAxisSize: MainAxisSize.max,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Flexible(
+                                                child: Padding(
+                                                  padding: EdgeInsetsDirectional
+                                                      .fromSTEB(
+                                                          0.0, 5.0, 0.0, 5.0),
+                                                  child: Text(
+                                                    FFLocalizations.of(context)
+                                                        .getText(
+                                                      '8f1sw0cg' /* BOILER PUMP */,
+                                                    ),
+                                                    maxLines: 2,
+                                                    style: FlutterFlowTheme.of(
+                                                            context)
+                                                        .bodyMedium
+                                                        .override(
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
+                                                          color:
+                                                              Color(0x8A000000),
+                                                          letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
+                                                        ),
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
+                                                  ),
+                                                ),
+                                              ),
+                                              Text(
+                                                _model.iBoilerpump == '1'
+                                                    ? 'ON'
+                                                    : 'OFF',
+                                                style:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .override(
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
+                                                          letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
+                                                        ),
+                                              ),
+                                            ],
+                                          ),
+                                          Row(
+                                            mainAxisSize: MainAxisSize.max,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Flexible(
+                                                child: Padding(
+                                                  padding: EdgeInsetsDirectional
+                                                      .fromSTEB(
+                                                          0.0, 5.0, 0.0, 5.0),
+                                                  child: Text(
+                                                    FFLocalizations.of(context)
+                                                        .getText(
+                                                      '8yzugntq' /* OUTPUT 2 */,
+                                                    ),
+                                                    maxLines: 2,
+                                                    style: FlutterFlowTheme.of(
+                                                            context)
+                                                        .bodyMedium
+                                                        .override(
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
+                                                          color:
+                                                              Color(0x8A000000),
+                                                          letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
+                                                        ),
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
+                                                  ),
+                                                ),
+                                              ),
+                                              Text(
+                                                _model.iOutput2 == '1'
+                                                    ? 'ON'
+                                                    : 'OFF',
+                                                style:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .override(
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
+                                                          letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
+                                                        ),
+                                              ),
+                                            ],
+                                          ),
+                                          Row(
+                                            mainAxisSize: MainAxisSize.max,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Flexible(
+                                                child: Padding(
+                                                  padding: EdgeInsetsDirectional
+                                                      .fromSTEB(
+                                                          0.0, 5.0, 0.0, 5.0),
+                                                  child: Text(
+                                                    FFLocalizations.of(context)
+                                                        .getText(
+                                                      'rm3b23qo' /* Room thermostat */,
+                                                    ),
+                                                    maxLines: 2,
+                                                    style: FlutterFlowTheme.of(
+                                                            context)
+                                                        .bodyMedium
+                                                        .override(
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
+                                                          color:
+                                                              Color(0x8A000000),
+                                                          letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
+                                                        ),
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
+                                                  ),
+                                                ),
+                                              ),
+                                              Text(
+                                                _model.iThermostatRt == '0'
+                                                    ? 'HEATING'
+                                                    : 'IDLE',
+                                                style:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .override(
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
+                                                          letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
+                                                        ),
+                                              ),
+                                            ],
+                                          ),
+                                          Row(
+                                            mainAxisSize: MainAxisSize.max,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Flexible(
+                                                child: Padding(
+                                                  padding: EdgeInsetsDirectional
+                                                      .fromSTEB(
+                                                          0.0, 5.0, 0.0, 5.0),
+                                                  child: Text(
+                                                    FFLocalizations.of(context)
+                                                        .getText(
+                                                      'x6vxplqj' /* STB */,
+                                                    ),
+                                                    maxLines: 2,
+                                                    style: FlutterFlowTheme.of(
+                                                            context)
+                                                        .bodyMedium
+                                                        .override(
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
+                                                          color:
+                                                              Color(0x8A000000),
+                                                          letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
+                                                        ),
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
+                                                  ),
+                                                ),
+                                              ),
+                                              Text(
+                                                _model.iThermostatCo2 == '0'
+                                                    ? 'HEATING'
+                                                    : 'IDLE',
+                                                style:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .override(
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
+                                                          letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
+                                                        ),
+                                              ),
+                                            ],
+                                          ),
+                                        ],
+                                      ),
+                                      theme: ExpandableThemeData(
+                                        tapHeaderToExpand: true,
+                                        tapBodyToExpand: false,
+                                        tapBodyToCollapse: false,
+                                        headerAlignment:
+                                            ExpandablePanelHeaderAlignment
+                                                .center,
+                                        hasIcon: false,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                Padding(
+                                  padding: EdgeInsetsDirectional.fromSTEB(
+                                      15.0, 5.0, 15.0, 10.0),
+                                  child: ExpandableNotifier(
+                                    controller:
+                                        _model.expandableExpandableController3,
+                                    child: ExpandablePanel(
+                                      header: Padding(
+                                        padding: EdgeInsetsDirectional.fromSTEB(
+                                            0.0, 0.0, 0.0, 10.0),
+                                        child: Text(
+                                          FFLocalizations.of(context).getText(
+                                            'v7wo3djj' /* Device details */,
+                                          ),
+                                          style: FlutterFlowTheme.of(context)
+                                              .titleLarge
+                                              .override(
+                                                font: GoogleFonts.montserrat(
+                                                  fontWeight:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .titleLarge
+                                                          .fontWeight,
+                                                  fontStyle:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .titleLarge
+                                                          .fontStyle,
+                                                ),
+                                                color: Colors.black,
+                                                letterSpacing: 0.0,
+                                                fontWeight:
+                                                    FlutterFlowTheme.of(context)
+                                                        .titleLarge
+                                                        .fontWeight,
+                                                fontStyle:
+                                                    FlutterFlowTheme.of(context)
+                                                        .titleLarge
+                                                        .fontStyle,
+                                              ),
+                                        ),
+                                      ),
+                                      collapsed: Container(),
+                                      expanded: Column(
+                                        mainAxisSize: MainAxisSize.max,
+                                        children: [
+                                          Row(
+                                            mainAxisSize: MainAxisSize.max,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Flexible(
+                                                child: Padding(
+                                                  padding: EdgeInsetsDirectional
+                                                      .fromSTEB(
+                                                          0.0, 5.0, 0.0, 5.0),
+                                                  child: Text(
+                                                    FFLocalizations.of(context)
+                                                        .getText(
+                                                      '6wr6j4oo' /* UID */,
+                                                    ),
+                                                    maxLines: 2,
+                                                    style: FlutterFlowTheme.of(
+                                                            context)
+                                                        .bodyMedium
+                                                        .override(
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
+                                                          color:
+                                                              Color(0x8A000000),
+                                                          letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
+                                                        ),
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
+                                                  ),
+                                                ),
+                                              ),
+                                              Text(
+                                                valueOrDefault<String>(
+                                                  widget.uid,
+                                                  '--',
+                                                ),
+                                                style:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyLarge
+                                                        .override(
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FontWeight
+                                                                    .normal,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyLarge
+                                                                    .fontStyle,
+                                                          ),
+                                                          fontSize: 14.0,
+                                                          letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FontWeight.normal,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyLarge
+                                                                  .fontStyle,
+                                                        ),
+                                              ),
+                                            ],
+                                          ),
+                                          Row(
+                                            mainAxisSize: MainAxisSize.max,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Flexible(
+                                                child: Padding(
                                                   padding: EdgeInsetsDirectional
                                                       .fromSTEB(
                                                           0.0, 5.0, 0.0, 5.0),
@@ -4292,45 +6398,87 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                         .getText(
                                                       'qgsi0cnd' /* WIFI SIGNAL */,
                                                     ),
+                                                    maxLines: 2,
                                                     style: FlutterFlowTheme.of(
                                                             context)
                                                         .bodyMedium
                                                         .override(
-                                                          fontFamily:
-                                                              'GothamPRO Narrow',
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
                                                           color:
                                                               Color(0x8A000000),
                                                           letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
                                                         ),
                                                     overflow:
                                                         TextOverflow.ellipsis,
                                                   ),
                                                 ),
-                                                Flexible(
-                                                  child: Text(
-                                                    valueOrDefault<String>(
-                                                      _model.wifi,
-                                                      '--',
-                                                    ),
-                                                    style: FlutterFlowTheme.of(
-                                                            context)
+                                              ),
+                                              Text(
+                                                valueOrDefault<String>(
+                                                  _model.wifi,
+                                                  '--',
+                                                ),
+                                                style:
+                                                    FlutterFlowTheme.of(context)
                                                         .bodyMedium
                                                         .override(
-                                                          fontFamily:
-                                                              'GothamPRO Narrow',
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
                                                           letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
                                                         ),
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                            Row(
-                                              mainAxisSize: MainAxisSize.max,
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                Padding(
+                                              ),
+                                            ],
+                                          ),
+                                          Row(
+                                            mainAxisSize: MainAxisSize.max,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Flexible(
+                                                child: Padding(
                                                   padding: EdgeInsetsDirectional
                                                       .fromSTEB(
                                                           0.0, 5.0, 0.0, 5.0),
@@ -4339,45 +6487,87 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                         .getText(
                                                       'omxgasv1' /* RUN TIME, hh */,
                                                     ),
+                                                    maxLines: 2,
                                                     style: FlutterFlowTheme.of(
                                                             context)
                                                         .bodyMedium
                                                         .override(
-                                                          fontFamily:
-                                                              'GothamPRO Narrow',
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
                                                           color:
                                                               Color(0x8A000000),
                                                           letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
                                                         ),
                                                     overflow:
                                                         TextOverflow.ellipsis,
                                                   ),
                                                 ),
-                                                Flexible(
-                                                  child: Text(
-                                                    valueOrDefault<String>(
-                                                      _model.runtime,
-                                                      '--',
-                                                    ),
-                                                    style: FlutterFlowTheme.of(
-                                                            context)
+                                              ),
+                                              Text(
+                                                valueOrDefault<String>(
+                                                  _model.runtime,
+                                                  '--',
+                                                ),
+                                                style:
+                                                    FlutterFlowTheme.of(context)
                                                         .bodyMedium
                                                         .override(
-                                                          fontFamily:
-                                                              'GothamPRO Narrow',
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
                                                           letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
                                                         ),
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                            Row(
-                                              mainAxisSize: MainAxisSize.max,
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                Padding(
+                                              ),
+                                            ],
+                                          ),
+                                          Row(
+                                            mainAxisSize: MainAxisSize.max,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Flexible(
+                                                child: Padding(
                                                   padding: EdgeInsetsDirectional
                                                       .fromSTEB(
                                                           0.0, 5.0, 0.0, 5.0),
@@ -4386,55 +6576,732 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                                         .getText(
                                                       'vaa5s7q9' /* NUMBER OF IGNITIONS */,
                                                     ),
+                                                    maxLines: 2,
                                                     style: FlutterFlowTheme.of(
                                                             context)
                                                         .bodyMedium
                                                         .override(
-                                                          fontFamily:
-                                                              'GothamPRO Narrow',
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
                                                           color:
                                                               Color(0x8A000000),
                                                           letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
                                                         ),
                                                     overflow:
                                                         TextOverflow.ellipsis,
                                                   ),
                                                 ),
-                                                Flexible(
+                                              ),
+                                              Text(
+                                                valueOrDefault<String>(
+                                                  _model.numberIgnitions,
+                                                  '--',
+                                                ),
+                                                style:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMedium
+                                                        .override(
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
+                                                          letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
+                                                        ),
+                                              ),
+                                            ],
+                                          ),
+                                          Row(
+                                            mainAxisSize: MainAxisSize.max,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Flexible(
+                                                child: Padding(
+                                                  padding: EdgeInsetsDirectional
+                                                      .fromSTEB(
+                                                          0.0, 5.0, 0.0, 5.0),
                                                   child: Text(
-                                                    valueOrDefault<String>(
-                                                      _model.numberIgnitions,
-                                                      '--',
+                                                    FFLocalizations.of(context)
+                                                        .getText(
+                                                      '5tu3qkxr' /* WIFI FIRMWARE VERSION */,
                                                     ),
+                                                    maxLines: 2,
                                                     style: FlutterFlowTheme.of(
                                                             context)
                                                         .bodyMedium
                                                         .override(
-                                                          fontFamily:
-                                                              'GothamPRO Narrow',
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
+                                                          color:
+                                                              Color(0x8A000000),
                                                           letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
                                                         ),
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
+                                                  ),
+                                                ),
+                                              ),
+                                              Column(
+                                                mainAxisSize: MainAxisSize.max,
+                                                children: [
+                                                  Text(
+                                                    'Current: ${functions.cleanVersion(_model.iWifiversion!)}',
+                                                    style: FlutterFlowTheme.of(
+                                                            context)
+                                                        .bodyMedium
+                                                        .override(
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
+                                                          letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
+                                                        ),
+                                                  ),
+                                                  if (functions.cleanVersion(
+                                                          valueOrDefault<
+                                                              String>(
+                                                        _model.iWifiversion,
+                                                        '--',
+                                                      )) !=
+                                                      _model.targetWiFiVersion)
+                                                    FFButtonWidget(
+                                                      onPressed: () async {
+                                                        _model.apiResultcx6 =
+                                                            await HomeScreenGroup
+                                                                .updateWiFiModuleCall
+                                                                .call(
+                                                          deviceId:
+                                                              widget.deviceId,
+                                                          token: FFAppState()
+                                                              .userToken,
+                                                        );
+
+                                                        if ((_model.apiResultcx6
+                                                                ?.succeeded ??
+                                                            true)) {
+                                                          ScaffoldMessenger.of(
+                                                                  context)
+                                                              .showSnackBar(
+                                                            SnackBar(
+                                                              content: Text(
+                                                                'Success!',
+                                                                style:
+                                                                    TextStyle(
+                                                                  color: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .primaryText,
+                                                                ),
+                                                              ),
+                                                              duration: Duration(
+                                                                  milliseconds:
+                                                                      4000),
+                                                              backgroundColor:
+                                                                  FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .success,
+                                                            ),
+                                                          );
+                                                        } else {
+                                                          ScaffoldMessenger.of(
+                                                                  context)
+                                                              .showSnackBar(
+                                                            SnackBar(
+                                                              content: Text(
+                                                                (_model.apiResultcx6
+                                                                            ?.jsonBody ??
+                                                                        '')
+                                                                    .toString(),
+                                                                style:
+                                                                    TextStyle(
+                                                                  color: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .primaryText,
+                                                                ),
+                                                              ),
+                                                              duration: Duration(
+                                                                  milliseconds:
+                                                                      4000),
+                                                              backgroundColor:
+                                                                  FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .error,
+                                                            ),
+                                                          );
+                                                        }
+
+                                                        safeSetState(() {});
+                                                      },
+                                                      text:
+                                                          'Update to: ${valueOrDefault<String>(
+                                                        _model
+                                                            .targetWiFiVersion,
+                                                        '--',
+                                                      )}',
+                                                      options: FFButtonOptions(
+                                                        height: 30.0,
+                                                        padding:
+                                                            EdgeInsetsDirectional
+                                                                .fromSTEB(
+                                                                    16.0,
+                                                                    0.0,
+                                                                    16.0,
+                                                                    0.0),
+                                                        iconPadding:
+                                                            EdgeInsetsDirectional
+                                                                .fromSTEB(
+                                                                    0.0,
+                                                                    0.0,
+                                                                    0.0,
+                                                                    0.0),
+                                                        color:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .primary,
+                                                        textStyle:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .titleSmall
+                                                                .override(
+                                                                  font: GoogleFonts
+                                                                      .montserrat(
+                                                                    fontWeight: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .titleSmall
+                                                                        .fontWeight,
+                                                                    fontStyle: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .titleSmall
+                                                                        .fontStyle,
+                                                                  ),
+                                                                  color: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .primaryText,
+                                                                  fontSize:
+                                                                      14.0,
+                                                                  letterSpacing:
+                                                                      0.0,
+                                                                  fontWeight: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .titleSmall
+                                                                      .fontWeight,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .titleSmall
+                                                                      .fontStyle,
+                                                                ),
+                                                        elevation: 0.0,
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(8.0),
+                                                      ),
+                                                    ),
+                                                ],
+                                              ),
+                                            ],
+                                          ),
+                                          Row(
+                                            mainAxisSize: MainAxisSize.max,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Flexible(
+                                                child: Padding(
+                                                  padding: EdgeInsetsDirectional
+                                                      .fromSTEB(
+                                                          0.0, 5.0, 0.0, 5.0),
+                                                  child: Text(
+                                                    FFLocalizations.of(context)
+                                                        .getText(
+                                                      '77e7vvja' /* SOFTWARE VERSION */,
+                                                    ),
+                                                    maxLines: 2,
+                                                    style: FlutterFlowTheme.of(
+                                                            context)
+                                                        .bodyMedium
+                                                        .override(
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
+                                                          color:
+                                                              Color(0x8A000000),
+                                                          letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
+                                                        ),
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
+                                                  ),
+                                                ),
+                                              ),
+                                              Column(
+                                                mainAxisSize: MainAxisSize.max,
+                                                children: [
+                                                  Text(
+                                                    'Current: ${functions.cleanVersion(_model.iProcversion!)}',
+                                                    style: FlutterFlowTheme.of(
+                                                            context)
+                                                        .bodyMedium
+                                                        .override(
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                          ),
+                                                          letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
+                                                        ),
+                                                  ),
+                                                  if (functions.cleanVersion(
+                                                          _model
+                                                              .iProcversion!) !=
+                                                      _model.targetProcVersion)
+                                                    FFButtonWidget(
+                                                      onPressed: () async {
+                                                        _model.apiResultcx7 =
+                                                            await HomeScreenGroup
+                                                                .updateSTMModuleCall
+                                                                .call(
+                                                          deviceId:
+                                                              widget.deviceId,
+                                                          token: FFAppState()
+                                                              .userToken,
+                                                        );
+
+                                                        if ((_model.apiResultcx7
+                                                                ?.succeeded ??
+                                                            true)) {
+                                                          ScaffoldMessenger.of(
+                                                                  context)
+                                                              .showSnackBar(
+                                                            SnackBar(
+                                                              content: Text(
+                                                                'Success!',
+                                                                style:
+                                                                    TextStyle(
+                                                                  color: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .primaryText,
+                                                                ),
+                                                              ),
+                                                              duration: Duration(
+                                                                  milliseconds:
+                                                                      4000),
+                                                              backgroundColor:
+                                                                  FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .success,
+                                                            ),
+                                                          );
+                                                        } else {
+                                                          ScaffoldMessenger.of(
+                                                                  context)
+                                                              .showSnackBar(
+                                                            SnackBar(
+                                                              content: Text(
+                                                                (_model.apiResultcx6
+                                                                            ?.jsonBody ??
+                                                                        '')
+                                                                    .toString(),
+                                                                style:
+                                                                    TextStyle(
+                                                                  color: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .primaryText,
+                                                                ),
+                                                              ),
+                                                              duration: Duration(
+                                                                  milliseconds:
+                                                                      4000),
+                                                              backgroundColor:
+                                                                  FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .error,
+                                                            ),
+                                                          );
+                                                        }
+
+                                                        safeSetState(() {});
+                                                      },
+                                                      text:
+                                                          'Update to: ${valueOrDefault<String>(
+                                                        _model
+                                                            .targetProcVersion,
+                                                        '--',
+                                                      )}',
+                                                      options: FFButtonOptions(
+                                                        height: 30.0,
+                                                        padding:
+                                                            EdgeInsetsDirectional
+                                                                .fromSTEB(
+                                                                    16.0,
+                                                                    0.0,
+                                                                    16.0,
+                                                                    0.0),
+                                                        iconPadding:
+                                                            EdgeInsetsDirectional
+                                                                .fromSTEB(
+                                                                    0.0,
+                                                                    0.0,
+                                                                    0.0,
+                                                                    0.0),
+                                                        color:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .primary,
+                                                        textStyle:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .titleSmall
+                                                                .override(
+                                                                  font: GoogleFonts
+                                                                      .montserrat(
+                                                                    fontWeight: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .titleSmall
+                                                                        .fontWeight,
+                                                                    fontStyle: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .titleSmall
+                                                                        .fontStyle,
+                                                                  ),
+                                                                  color: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .primaryText,
+                                                                  fontSize:
+                                                                      14.0,
+                                                                  letterSpacing:
+                                                                      0.0,
+                                                                  fontWeight: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .titleSmall
+                                                                      .fontWeight,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .titleSmall
+                                                                      .fontStyle,
+                                                                ),
+                                                        elevation: 0.0,
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(8.0),
+                                                      ),
+                                                    ),
+                                                ],
+                                              ),
+                                            ],
+                                          ),
+                                          Padding(
+                                            padding:
+                                                EdgeInsetsDirectional.fromSTEB(
+                                                    0.0, 10.0, 0.0, 0.0),
+                                            child: Row(
+                                              mainAxisSize: MainAxisSize.max,
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                              children: [
+                                                Flexible(
+                                                  child: Padding(
+                                                    padding:
+                                                        EdgeInsetsDirectional
+                                                            .fromSTEB(0.0, 5.0,
+                                                                0.0, 5.0),
+                                                    child: Text(
+                                                      FFLocalizations.of(
+                                                              context)
+                                                          .getText(
+                                                        '5zqbk07z' /* REBOOT DEVICE */,
+                                                      ),
+                                                      maxLines: 3,
+                                                      style:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .bodyMedium
+                                                              .override(
+                                                                font: GoogleFonts
+                                                                    .montserrat(
+                                                                  fontWeight: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontWeight,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontStyle,
+                                                                ),
+                                                                color: Color(
+                                                                    0x8A000000),
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                              ),
+                                                      overflow:
+                                                          TextOverflow.ellipsis,
+                                                    ),
+                                                  ),
+                                                ),
+                                                FFButtonWidget(
+                                                  onPressed: () async {
+                                                    _model.apiResultcx8 =
+                                                        await HomeScreenGroup
+                                                            .rebootDeviceCall
+                                                            .call(
+                                                      deviceId:
+                                                          widget.deviceId,
+                                                      token: FFAppState()
+                                                          .userToken,
+                                                    );
+
+                                                    if ((_model.apiResultcx8
+                                                            ?.succeeded ??
+                                                        true)) {
+                                                      ScaffoldMessenger.of(
+                                                              context)
+                                                          .showSnackBar(
+                                                        SnackBar(
+                                                          content: Text(
+                                                            'Success!',
+                                                            style: TextStyle(
+                                                              color: FlutterFlowTheme
+                                                                      .of(context)
+                                                                  .primaryText,
+                                                            ),
+                                                          ),
+                                                          duration: Duration(
+                                                              milliseconds:
+                                                                  4000),
+                                                          backgroundColor:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .success,
+                                                        ),
+                                                      );
+                                                    } else {
+                                                      ScaffoldMessenger.of(
+                                                              context)
+                                                          .showSnackBar(
+                                                        SnackBar(
+                                                          content: Text(
+                                                            (_model.apiResultcx6
+                                                                        ?.jsonBody ??
+                                                                    '')
+                                                                .toString(),
+                                                            style: TextStyle(
+                                                              color: FlutterFlowTheme
+                                                                      .of(context)
+                                                                  .primaryText,
+                                                            ),
+                                                          ),
+                                                          duration: Duration(
+                                                              milliseconds:
+                                                                  4000),
+                                                          backgroundColor:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .error,
+                                                        ),
+                                                      );
+                                                    }
+
+                                                    safeSetState(() {});
+                                                  },
+                                                  text: FFLocalizations.of(
+                                                          context)
+                                                      .getText(
+                                                    '1xuj1d43' /* REBOOT */,
+                                                  ),
+                                                  options: FFButtonOptions(
+                                                    height: 30.0,
+                                                    padding:
+                                                        EdgeInsetsDirectional
+                                                            .fromSTEB(16.0, 0.0,
+                                                                16.0, 0.0),
+                                                    iconPadding:
+                                                        EdgeInsetsDirectional
+                                                            .fromSTEB(0.0, 0.0,
+                                                                0.0, 0.0),
+                                                    color: FlutterFlowTheme.of(
+                                                            context)
+                                                        .primary,
+                                                    textStyle:
+                                                        FlutterFlowTheme.of(
+                                                                context)
+                                                            .titleSmall
+                                                            .override(
+                                                              font: GoogleFonts
+                                                                  .montserrat(
+                                                                fontWeight: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .titleSmall
+                                                                    .fontWeight,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .titleSmall
+                                                                    .fontStyle,
+                                                              ),
+                                                              color: FlutterFlowTheme
+                                                                      .of(context)
+                                                                  .primaryText,
+                                                              letterSpacing:
+                                                                  0.0,
+                                                              fontWeight:
+                                                                  FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .titleSmall
+                                                                      .fontWeight,
+                                                              fontStyle:
+                                                                  FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .titleSmall
+                                                                      .fontStyle,
+                                                            ),
+                                                    elevation: 0.0,
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            8.0),
                                                   ),
                                                 ),
                                               ],
                                             ),
-                                          ],
-                                        ),
-                                        theme: ExpandableThemeData(
-                                          tapHeaderToExpand: false,
-                                          tapBodyToExpand: false,
-                                          tapBodyToCollapse: false,
-                                          headerAlignment:
-                                              ExpandablePanelHeaderAlignment
-                                                  .center,
-                                          hasIcon: false,
-                                        ),
+                                          ),
+                                        ],
+                                      ),
+                                      theme: ExpandableThemeData(
+                                        tapHeaderToExpand: true,
+                                        tapBodyToExpand: false,
+                                        tapBodyToCollapse: false,
+                                        headerAlignment:
+                                            ExpandablePanelHeaderAlignment
+                                                .center,
+                                        hasIcon: false,
                                       ),
                                     ),
                                   ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                         if (!widget.isActive!)
                           Container(
@@ -4585,14 +7452,37 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                 child: FlutterFlowButtonTabBar(
                   useToggleButtonStyle: false,
                   labelStyle: FlutterFlowTheme.of(context).titleMedium.override(
-                        fontFamily: 'GothamPRO Narrow',
+                        font: GoogleFonts.montserrat(
+                          fontWeight: FlutterFlowTheme.of(context)
+                              .titleMedium
+                              .fontWeight,
+                          fontStyle: FlutterFlowTheme.of(context)
+                              .titleMedium
+                              .fontStyle,
+                        ),
                         letterSpacing: 0.0,
+                        fontWeight:
+                            FlutterFlowTheme.of(context).titleMedium.fontWeight,
+                        fontStyle:
+                            FlutterFlowTheme.of(context).titleMedium.fontStyle,
                       ),
-                  unselectedLabelStyle:
-                      FlutterFlowTheme.of(context).titleMedium.override(
-                            fontFamily: 'GothamPRO Narrow',
-                            letterSpacing: 0.0,
-                          ),
+                  unselectedLabelStyle: FlutterFlowTheme.of(context)
+                      .titleMedium
+                      .override(
+                        font: GoogleFonts.montserrat(
+                          fontWeight: FlutterFlowTheme.of(context)
+                              .titleMedium
+                              .fontWeight,
+                          fontStyle: FlutterFlowTheme.of(context)
+                              .titleMedium
+                              .fontStyle,
+                        ),
+                        letterSpacing: 0.0,
+                        fontWeight:
+                            FlutterFlowTheme.of(context).titleMedium.fontWeight,
+                        fontStyle:
+                            FlutterFlowTheme.of(context).titleMedium.fontStyle,
+                      ),
                   labelColor: FlutterFlowTheme.of(context).primaryText,
                   unselectedLabelColor:
                       FlutterFlowTheme.of(context).secondaryText,
@@ -4604,57 +7494,108 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                   buttonMargin:
                       EdgeInsetsDirectional.fromSTEB(2.0, 0.0, 2.0, 0.0),
                   tabs: [
-                    Tab(
-                      icon: Icon(
-                        Icons.local_fire_department,
-                        color: FlutterFlowTheme.of(context).secondaryText,
-                        size: 35.0,
-                      ),
-                      iconMargin:
-                          EdgeInsetsDirectional.fromSTEB(0.0, 20.0, 0.0, 15.0),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Padding(
+                          padding: EdgeInsets.all(5.0),
+                          child: Icon(
+                            Icons.local_fire_department,
+                            color: FlutterFlowTheme.of(context).secondaryText,
+                            size: 40.0,
+                          ),
+                        ),
+                        Tab(
+                          text: FFLocalizations.of(context).getText(
+                            'kr0f8h9l' /*  */,
+                          ),
+                        ),
+                      ],
                     ),
-                    Tab(
-                      icon: Icon(
-                        Icons.info_outline,
-                        size: 35.0,
-                      ),
-                      iconMargin:
-                          EdgeInsetsDirectional.fromSTEB(0.0, 20.0, 0.0, 15.0),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Padding(
+                          padding: EdgeInsets.all(5.0),
+                          child: Icon(
+                            Icons.info_outline,
+                            size: 40.0,
+                          ),
+                        ),
+                        Tab(
+                          text: FFLocalizations.of(context).getText(
+                            'gk36rsh6' /*  */,
+                          ),
+                        ),
+                      ],
                     ),
-                    Tab(
-                      icon: Icon(
-                        Icons.ssid_chart,
-                        size: 35.0,
-                      ),
-                      iconMargin:
-                          EdgeInsetsDirectional.fromSTEB(0.0, 20.0, 0.0, 15.0),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Padding(
+                          padding: EdgeInsets.all(5.0),
+                          child: Icon(
+                            Icons.ssid_chart,
+                            size: 40.0,
+                          ),
+                        ),
+                        Tab(
+                          text: FFLocalizations.of(context).getText(
+                            'yhl8owx7' /*  */,
+                          ),
+                        ),
+                      ],
                     ),
-                    Tab(
-                      icon: Icon(
-                        Icons.receipt,
-                        size: 35.0,
-                      ),
-                      iconMargin:
-                          EdgeInsetsDirectional.fromSTEB(0.0, 20.0, 0.0, 15.0),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Padding(
+                          padding: EdgeInsets.all(5.0),
+                          child: Icon(
+                            Icons.receipt,
+                            size: 40.0,
+                          ),
+                        ),
+                        Tab(
+                          text: FFLocalizations.of(context).getText(
+                            '7m8izemt' /*  */,
+                          ),
+                        ),
+                      ],
                     ),
-                    Tab(
-                      icon: Icon(
-                        Icons.bar_chart,
-                        size: 35.0,
-                      ),
-                      iconMargin:
-                          EdgeInsetsDirectional.fromSTEB(0.0, 20.0, 0.0, 15.0),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Padding(
+                          padding: EdgeInsets.all(5.0),
+                          child: Icon(
+                            Icons.bar_chart,
+                            size: 40.0,
+                          ),
+                        ),
+                        Tab(
+                          text: FFLocalizations.of(context).getText(
+                            'bynu7mna' /*  */,
+                          ),
+                        ),
+                      ],
                     ),
-                    Tab(
-                      text: FFLocalizations.of(context).getText(
-                        'nia23uvj' /*  */,
-                      ),
-                      icon: Icon(
-                        Icons.miscellaneous_services_sharp,
-                        size: 35.0,
-                      ),
-                      iconMargin:
-                          EdgeInsetsDirectional.fromSTEB(0.0, 20.0, 0.0, 15.0),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Padding(
+                          padding: EdgeInsets.all(5.0),
+                          child: Icon(
+                            Icons.miscellaneous_services_sharp,
+                            size: 40.0,
+                          ),
+                        ),
+                        Tab(
+                          text: FFLocalizations.of(context).getText(
+                            'nia23uvj' /*  */,
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                   controller: _model.tabBarController,

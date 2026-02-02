@@ -9,6 +9,8 @@ class ServiceSettingsModel extends FlutterFlowModel<ServiceSettingsWidget> {
 
   dynamic configJson;
 
+  int? mixTargetTemp = 0;
+
   ///  State fields for stateful widgets in this component.
 
   // State field(s) for EQUIPMENT widget.
@@ -119,6 +121,52 @@ class ServiceSettingsModel extends FlutterFlowModel<ServiceSettingsWidget> {
   FormFieldController<String>? stbTypeValueController;
   // Stores action output result for [Custom Action - updateJsonPath] action in stbType widget.
   dynamic updatedJson118;
+  // State field(s) for valveControl widget.
+  String? valveControlValue;
+  FormFieldController<String>? valveControlValueController;
+  // Stores action output result for [Custom Action - updateJsonPath] action in valveControl widget.
+  dynamic updatedJson120;
+  // State field(s) for valveType widget.
+  String? valveTypeValue;
+  FormFieldController<String>? valveTypeValueController;
+  // Stores action output result for [Custom Action - updateJsonPath] action in valveType widget.
+  dynamic updatedJson121;
+  // State field(s) for targetTemp widget.
+  FocusNode? targetTempFocusNode;
+  TextEditingController? targetTempTextController;
+  String? Function(BuildContext, String?)? targetTempTextControllerValidator;
+  // Stores action output result for [Custom Action - updateJsonPath] action in targetTemp widget.
+  dynamic updatedJson122;
+  // State field(s) for valveRunTime widget.
+  FocusNode? valveRunTimeFocusNode;
+  TextEditingController? valveRunTimeTextController;
+  String? Function(BuildContext, String?)? valveRunTimeTextControllerValidator;
+  // Stores action output result for [Custom Action - updateJsonPath] action in valveRunTime widget.
+  dynamic updatedJson123;
+  // State field(s) for valveBand widget.
+  FocusNode? valveBandFocusNode;
+  TextEditingController? valveBandTextController;
+  String? Function(BuildContext, String?)? valveBandTextControllerValidator;
+  // Stores action output result for [Custom Action - updateJsonPath] action in valveBand widget.
+  dynamic updatedJson124;
+  // State field(s) for valveInterval widget.
+  FocusNode? valveIntervalFocusNode;
+  TextEditingController? valveIntervalTextController;
+  String? Function(BuildContext, String?)? valveIntervalTextControllerValidator;
+  // Stores action output result for [Custom Action - updateJsonPath] action in valveInterval widget.
+  dynamic updatedJson125;
+  // State field(s) for valveHysteresis widget.
+  FocusNode? valveHysteresisFocusNode;
+  TextEditingController? valveHysteresisTextController;
+  String? Function(BuildContext, String?)?
+      valveHysteresisTextControllerValidator;
+  // Stores action output result for [Custom Action - updateJsonPath] action in valveHysteresis widget.
+  dynamic updatedJson126;
+  // State field(s) for valveInversion widget.
+  String? valveInversionValue;
+  FormFieldController<String>? valveInversionValueController;
+  // Stores action output result for [Custom Action - updateJsonPath] action in valveInversion widget.
+  dynamic updatedJson127;
   // State field(s) for OPERATINGMODE widget.
   late ExpandableController operatingmodeExpandableController;
 
@@ -498,6 +546,21 @@ class ServiceSettingsModel extends FlutterFlowModel<ServiceSettingsWidget> {
 
     pump2AntiTempFocusNode?.dispose();
     pump2AntiTempTextController?.dispose();
+
+    targetTempFocusNode?.dispose();
+    targetTempTextController?.dispose();
+
+    valveRunTimeFocusNode?.dispose();
+    valveRunTimeTextController?.dispose();
+
+    valveBandFocusNode?.dispose();
+    valveBandTextController?.dispose();
+
+    valveIntervalFocusNode?.dispose();
+    valveIntervalTextController?.dispose();
+
+    valveHysteresisFocusNode?.dispose();
+    valveHysteresisTextController?.dispose();
 
     operatingmodeExpandableController.dispose();
     minTempFocusNode?.dispose();

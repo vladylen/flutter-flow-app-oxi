@@ -25,8 +25,8 @@ class AppStateNotifier extends ChangeNotifier {
   static AppStateNotifier? _instance;
   static AppStateNotifier get instance => _instance ??= AppStateNotifier._();
 
-  RcOxiAuthUser? initialUser;
-  RcOxiAuthUser? user;
+  OxiRcAuthUser? initialUser;
+  OxiRcAuthUser? user;
   bool showSplashImage = true;
   String? _redirectLocation;
 
@@ -51,7 +51,7 @@ class AppStateNotifier extends ChangeNotifier {
   /// to perform subsequent actions (such as navigation) afterwards.
   void updateNotifyOnAuthChange(bool notify) => notifyOnAuthChange = notify;
 
-  void update(RcOxiAuthUser newUser) {
+  void update(OxiRcAuthUser newUser) {
     final shouldUpdate =
         user?.uid == null || newUser.uid == null || user?.uid != newUser.uid;
     initialUser ??= newUser;
@@ -116,6 +116,10 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
             isActive: params.getParam(
               'isActive',
               ParamType.bool,
+            ),
+            uid: params.getParam(
+              'uid',
+              ParamType.String,
             ),
           ),
         )

@@ -65,7 +65,7 @@ class _MyAppState extends State<MyApp> {
       _router.routerDelegate.currentConfiguration.matches
           .map((e) => getRoute(e))
           .toList();
-  late Stream<RcOxiAuthUser> userStream;
+  late Stream<OxiRcAuthUser> userStream;
 
   @override
   void initState() {
@@ -73,7 +73,7 @@ class _MyAppState extends State<MyApp> {
 
     _appStateNotifier = AppStateNotifier.instance;
     _router = createRouter(_appStateNotifier);
-    userStream = rcOxiAuthUserStream()
+    userStream = oxiRcAuthUserStream()
       ..listen((user) {
         _appStateNotifier.update(user);
       });
@@ -97,7 +97,7 @@ class _MyAppState extends State<MyApp> {
   Widget build(BuildContext context) {
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
-      title: 'RC OXI',
+      title: 'OXI RC',
       scrollBehavior: MyAppScrollBehavior(),
       localizationsDelegates: [
         FFLocalizationsDelegate(),

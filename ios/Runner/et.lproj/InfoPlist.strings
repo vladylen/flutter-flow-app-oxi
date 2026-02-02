@@ -1,3 +1,1 @@
 NSFaceIDUsageDescription = "Kiireks kontole juurdepääsuks lubage sisselogimine sõrmejälje või Face ID abil.";
-NSLocationWhenInUseUsageDescription = "Seadme seadistamise ajal on WiFi-võrgu nime tuvastamiseks vaja asukohateavet.";
-MulticastNetworkingEntitlement = "Seadistamise ajal OXI kontrolleriga suhtlemiseks on vaja luba kohalikule võrgule juurdepääsuks. See võimaldab rakendusel saata WiFi-mandaadi otse seadmesse.";

@@ -18,7 +18,7 @@ class EditDeviceModalModel extends FlutterFlowModel<EditDeviceModalWidget> {
   FocusNode? deviceUIDFocusNode;
   TextEditingController? deviceUIDTextController;
   String? Function(BuildContext, String?)? deviceUIDTextControllerValidator;
-  // Stores action output result for [Backend Call - API (UpdateDevice)] action in Button widget.
+  // Stores action output result for [Backend Call - API (Rename Device)] action in Button widget.
   ApiCallResponse? apiResultklh;
 
   @override

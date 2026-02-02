@@ -1,3 +1,1 @@
 NSFaceIDUsageDescription = "Permitir el inicio de sesión mediante huella digital o Face ID para un acceso rápido a la cuenta.";
-NSLocationWhenInUseUsageDescription = "Se requiere acceso a la ubicación para detectar el nombre de su red Wi-Fi durante el proceso de configuración del dispositivo.";
-MulticastNetworkingEntitlement = "Se requiere permiso de acceso a la red local para comunicarse con el controlador OXI durante la configuración. Esto permite que la aplicación envíe las credenciales de Wi-Fi directamente al dispositivo.";

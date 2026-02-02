@@ -11,3 +11,4 @@ export 'convert_bytes_to_json.dart' show convertBytesToJson;
 export 'fetch_all_partner_devices.dart' show fetchAllPartnerDevices;
 export 'fetch_unassigned_devices.dart' show fetchUnassignedDevices;
 export 'set_language_by_code.dart' show setLanguageByCode;
+export 'force_close_keyboard.dart' show forceCloseKeyboard;

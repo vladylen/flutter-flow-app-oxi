@@ -1,3 +1,1 @@
 NSFaceIDUsageDescription = "Hızlı hesap erişimi için parmak izi veya Face ID ile giriş yapılmasına izin verin.";
-NSLocationWhenInUseUsageDescription = "Cihaz kurulum işlemi sırasında Wi-Fi ağ adınızı tespit etmek için konum erişimine ihtiyaç duyulmaktadır.";
-MulticastNetworkingEntitlement = "Kurulum sırasında OXI kontrol cihazınızla iletişim kurabilmek için yerel ağa erişim izni gereklidir. Bu, uygulamanın Wi-Fi kimlik bilgilerini doğrudan cihaza göndermesine olanak tanır.";

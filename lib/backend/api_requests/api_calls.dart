@@ -37,6 +37,7 @@ class ThingsBoardGroup {
   static AssignDeviceToCustomerCall assignDeviceToCustomerCall =
       AssignDeviceToCustomerCall();
   static CreatePartnerCall createPartnerCall = CreatePartnerCall();
+  static RenameDeviceCall renameDeviceCall = RenameDeviceCall();
 }
 
 class LoginCall {
@@ -191,7 +192,7 @@ class GetLatestTelemetryCall {
       },
       params: {
         'keys':
-            "c_set_boiler_temp,c_set_dhw_temp,e_alarm,e_mode,fw_state,i_boilertemp,i_dhwtemp,i_exhauster,i_fan1,i_fan2,i_fluegastemp,i_fuel,i_ignition,i_photo,i_pwr,i_runtime,i_stokertemp,i_wifi",
+            "c_set_boiler_temp,c_set_dhw_temp,e_alarm,e_mode,fw_state,i_boilertemp,i_dhwtemp,i_exhauster,i_fan1,i_fan2,i_fluegastemp,i_fuel,i_ignition,i_photo,i_pwr,i_runtime,i_stokertemp,i_wifi,c_dhw_desinfection,c_dhw_hyst,c_fuel,c_priority,c_pwr_lvl,i_clean,i_ignitor,i_outdoortemp,i_output2,i_panelversion,i_procversion,i_stocker,i_thermostat_co2,i_thermostat_rt,i_wifiversion,target_sw_version,target_fw_version,i_feeder,i_boilerpump,",
       },
       returnBody: true,
       encodeBodyUtf8: false,
@@ -265,6 +266,88 @@ class GetLatestTelemetryCall {
   String? iWiFilvl(dynamic response) => castToType<String>(getJsonField(
         response,
         r'''$.i_wifi[:].value''',
+      ));
+  String? cDhwDesinfection(dynamic response) => castToType<String>(getJsonField(
+        response,
+        r'''$.c_dhw_desinfection[:].value''',
+      ));
+  String? cDhwHysteresys(dynamic response) => castToType<String>(getJsonField(
+        response,
+        r'''$.c_dhw_hyst[:].value''',
+      ));
+  String? cFuel(dynamic response) => castToType<String>(getJsonField(
+        response,
+        r'''$.c_fuel[:].value''',
+      ));
+  String? cPriority(dynamic response) => castToType<String>(getJsonField(
+        response,
+        r'''$.c_priority[:].value''',
+      ));
+  String? cPwrLvl(dynamic response) => castToType<String>(getJsonField(
+        response,
+        r'''$.c_pwr_lvl[:].value''',
+      ));
+  String? iClean(dynamic response) => castToType<String>(getJsonField(
+        response,
+        r'''$.i_clean[:].value''',
+      ));
+  String? iIgnitor(dynamic response) => castToType<String>(getJsonField(
+        response,
+        r'''$.i_ignitor[:].value''',
+      ));
+  String? iOutdoorTemp(dynamic response) => castToType<String>(getJsonField(
+        response,
+        r'''$.i_outdoortemp[:].value''',
+      ));
+  String? iOutput2(dynamic response) => castToType<String>(getJsonField(
+        response,
+        r'''$.i_output2[:].value''',
+      ));
+  String? iPanelVersion(dynamic response) => castToType<String>(getJsonField(
+        response,
+        r'''$.i_panelversion[:].value''',
+      ));
+  String? iProcVersion(dynamic response) => castToType<String>(getJsonField(
+        response,
+        r'''$.i_procversion[:].value''',
+      ));
+  String? iStoker(dynamic response) => castToType<String>(getJsonField(
+        response,
+        r'''$.i_stocker[:].value''',
+      ));
+  String? iThermostatCo2(dynamic response) => castToType<String>(getJsonField(
+        response,
+        r'''$.i_thermostat_co2[:].value''',
+      ));
+  String? iThermostatRt(dynamic response) => castToType<String>(getJsonField(
+        response,
+        r'''$.i_thermostat_rt[:].value''',
+      ));
+  String? iWiFiVersion(dynamic response) => castToType<String>(getJsonField(
+        response,
+        r'''$.i_wifiversion[:].value''',
+      ));
+  String? targetProcVersion(dynamic response) =>
+      castToType<String>(getJsonField(
+        response,
+        r'''$.target_sw_version[:].value''',
+      ));
+  String? targetWiFiversion(dynamic response) =>
+      castToType<String>(getJsonField(
+        response,
+        r'''$.target_fw_version[:].value''',
+      ));
+  String? iFeeder(dynamic response) => castToType<String>(getJsonField(
+        response,
+        r'''$.i_feeder[:].value''',
+      ));
+  String? iExhauster(dynamic response) => castToType<String>(getJsonField(
+        response,
+        r'''$.i_exhauster[:].value''',
+      ));
+  String? iBoilerpump(dynamic response) => castToType<String>(getJsonField(
+        response,
+        r'''$.i_boilerpump[:].value''',
       ));
 }
 
@@ -855,6 +938,57 @@ class CreatePartnerCall {
   }
 }
 
+class RenameDeviceCall {
+  Future<ApiCallResponse> call({
+    String? authToken = '',
+    String? deviceId = '',
+    String? customerId = '',
+    String? tenantId = '',
+    String? name = '',
+    String? label = '',
+    String? type = '',
+  }) async {
+    final baseUrl = ThingsBoardGroup.getBaseUrl();
+
+    final ffApiRequestBody = '''
+{
+  "id": {
+    "entityType": "DEVICE",
+    "id": "${escapeStringForJson(deviceId)}"
+  },
+  "customerId": {
+    "entityType": "CUSTOMER",
+    "id": "${escapeStringForJson(customerId)}"
+  },
+  "tenantId": {
+    "entityType": "TENANT",
+    "id": "${escapeStringForJson(tenantId)}"
+  },
+  "name": "${escapeStringForJson(name)}",
+  "label": "${escapeStringForJson(label)}",
+  "type": "${escapeStringForJson(type)}"
+}''';
+    return ApiManager.instance.makeApiCall(
+      callName: 'Rename Device',
+      apiUrl: '${baseUrl}/api/device',
+      callType: ApiCallType.POST,
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Authorization': 'Bearer ${authToken}',
+      },
+      params: {},
+      body: ffApiRequestBody,
+      bodyType: BodyType.JSON,
+      returnBody: true,
+      encodeBodyUtf8: false,
+      decodeUtf8: false,
+      cache: false,
+      isStreamingApi: false,
+      alwaysAllowBody: false,
+    );
+  }
+}
+
 /// End ThingsBoard Group Code
 
 /// Start HomeScreen Group Code
@@ -882,6 +1016,11 @@ class HomeScreenGroup {
       GetNotificationSettingsCall();
   static UpdateNotificationSettingsCall updateNotificationSettingsCall =
       UpdateNotificationSettingsCall();
+  static RebootDeviceCall rebootDeviceCall = RebootDeviceCall();
+  static UpdateWiFiModuleCall updateWiFiModuleCall = UpdateWiFiModuleCall();
+  static UpdateSTMModuleCall updateSTMModuleCall = UpdateSTMModuleCall();
+  static UpdateCustomerSettingsCall updateCustomerSettingsCall =
+      UpdateCustomerSettingsCall();
 }
 
 class SetBoilerTempCall {
@@ -1272,6 +1411,154 @@ class UpdateNotificationSettingsCall {
       callName: 'UpdateNotificationSettings',
       apiUrl: '${baseUrl}/api/oxi/notification/settings',
       callType: ApiCallType.PUT,
+      headers: {
+        'X-Authorization': 'Bearer ${token}',
+        'Content-Type': 'application/json',
+      },
+      params: {},
+      body: ffApiRequestBody,
+      bodyType: BodyType.JSON,
+      returnBody: true,
+      encodeBodyUtf8: false,
+      decodeUtf8: false,
+      cache: false,
+      isStreamingApi: false,
+      alwaysAllowBody: false,
+    );
+  }
+}
+
+class RebootDeviceCall {
+  Future<ApiCallResponse> call({
+    String? deviceId = '',
+    String? token = '',
+  }) async {
+    final baseUrl = HomeScreenGroup.getBaseUrl(
+      token: token,
+    );
+
+    final ffApiRequestBody = '''
+{
+  "method": "reboot",
+  "params": {},
+  "persistent": false,
+  "timeout": 5000
+}''';
+    return ApiManager.instance.makeApiCall(
+      callName: 'RebootDevice',
+      apiUrl: '${baseUrl}/api/rpc/twoway/${deviceId}',
+      callType: ApiCallType.POST,
+      headers: {
+        'X-Authorization': 'Bearer ${token}',
+        'Content-Type': 'application/json',
+      },
+      params: {},
+      body: ffApiRequestBody,
+      bodyType: BodyType.JSON,
+      returnBody: true,
+      encodeBodyUtf8: false,
+      decodeUtf8: false,
+      cache: false,
+      isStreamingApi: false,
+      alwaysAllowBody: false,
+    );
+  }
+}
+
+class UpdateWiFiModuleCall {
+  Future<ApiCallResponse> call({
+    String? deviceId = '',
+    String? token = '',
+  }) async {
+    final baseUrl = HomeScreenGroup.getBaseUrl(
+      token: token,
+    );
+
+    final ffApiRequestBody = '''
+{
+  "method": "updateCommModule",
+  "params": {},
+  "timeout": 5000
+}''';
+    return ApiManager.instance.makeApiCall(
+      callName: 'UpdateWiFiModule',
+      apiUrl: '${baseUrl}/api/rpc/oneway/${deviceId}',
+      callType: ApiCallType.POST,
+      headers: {
+        'X-Authorization': 'Bearer ${token}',
+        'Content-Type': 'application/json',
+      },
+      params: {},
+      body: ffApiRequestBody,
+      bodyType: BodyType.JSON,
+      returnBody: true,
+      encodeBodyUtf8: false,
+      decodeUtf8: false,
+      cache: false,
+      isStreamingApi: false,
+      alwaysAllowBody: false,
+    );
+  }
+}
+
+class UpdateSTMModuleCall {
+  Future<ApiCallResponse> call({
+    String? deviceId = '',
+    String? token = '',
+  }) async {
+    final baseUrl = HomeScreenGroup.getBaseUrl(
+      token: token,
+    );
+
+    final ffApiRequestBody = '''
+{
+"method":"stmUpdate",
+"params":{"action":"light"},
+"timeout":5000
+}''';
+    return ApiManager.instance.makeApiCall(
+      callName: 'UpdateSTMModule',
+      apiUrl: '${baseUrl}/api/rpc/oneway/${deviceId}',
+      callType: ApiCallType.POST,
+      headers: {
+        'X-Authorization': 'Bearer ${token}',
+        'Content-Type': 'application/json',
+      },
+      params: {},
+      body: ffApiRequestBody,
+      bodyType: BodyType.JSON,
+      returnBody: true,
+      encodeBodyUtf8: false,
+      decodeUtf8: false,
+      cache: false,
+      isStreamingApi: false,
+      alwaysAllowBody: false,
+    );
+  }
+}
+
+class UpdateCustomerSettingsCall {
+  Future<ApiCallResponse> call({
+    String? deviceId = '',
+    String? param = '',
+    int? value,
+    String? token = '',
+  }) async {
+    final baseUrl = HomeScreenGroup.getBaseUrl(
+      token: token,
+    );
+
+    final ffApiRequestBody = '''
+{
+  "method": "Customer_settings",
+  "params": {
+    "${escapeStringForJson(param)}": ${value}
+  }
+}''';
+    return ApiManager.instance.makeApiCall(
+      callName: 'UpdateCustomerSettings',
+      apiUrl: '${baseUrl}/api/rpc/oneway/${deviceId}',
+      callType: ApiCallType.POST,
       headers: {
         'X-Authorization': 'Bearer ${token}',
         'Content-Type': 'application/json',

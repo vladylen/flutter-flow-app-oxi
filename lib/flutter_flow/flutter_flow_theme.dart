@@ -189,122 +189,107 @@ class ThemeTypography extends Typography {
 
   final FlutterFlowTheme theme;
 
-  String get displayLargeFamily => 'GothamPRO Narrow';
-  bool get displayLargeIsCustom => true;
-  TextStyle get displayLarge => TextStyle(
-        fontFamily: 'GothamPRO Narrow',
-        color: theme.primaryText,
-        fontWeight: FontWeight.w600,
-        fontSize: 64.0,
-      );
-  String get displayMediumFamily => 'GothamPRO Narrow';
-  bool get displayMediumIsCustom => true;
-  TextStyle get displayMedium => TextStyle(
-        fontFamily: 'GothamPRO Narrow',
+  String get displayLargeFamily => 'Montserrat';
+  bool get displayLargeIsCustom => false;
+  TextStyle get displayLarge => GoogleFonts.montserrat(
         color: theme.primaryText,
         fontWeight: FontWeight.w600,
         fontSize: 44.0,
       );
-  String get displaySmallFamily => 'GothamPRO Narrow';
-  bool get displaySmallIsCustom => true;
-  TextStyle get displaySmall => TextStyle(
-        fontFamily: 'GothamPRO Narrow',
+  String get displayMediumFamily => 'Montserrat';
+  bool get displayMediumIsCustom => false;
+  TextStyle get displayMedium => GoogleFonts.montserrat(
         color: theme.primaryText,
         fontWeight: FontWeight.w600,
-        fontSize: 36.0,
+        fontSize: 34.0,
       );
-  String get headlineLargeFamily => 'GothamPRO Narrow';
-  bool get headlineLargeIsCustom => true;
-  TextStyle get headlineLarge => TextStyle(
-        fontFamily: 'GothamPRO Narrow',
-        color: theme.primaryText,
-        fontWeight: FontWeight.w600,
-        fontSize: 32.0,
-      );
-  String get headlineMediumFamily => 'GothamPRO Narrow';
-  bool get headlineMediumIsCustom => true;
-  TextStyle get headlineMedium => TextStyle(
-        fontFamily: 'GothamPRO Narrow',
+  String get displaySmallFamily => 'Montserrat';
+  bool get displaySmallIsCustom => false;
+  TextStyle get displaySmall => GoogleFonts.montserrat(
         color: theme.primaryText,
         fontWeight: FontWeight.w600,
         fontSize: 28.0,
       );
-  String get headlineSmallFamily => 'GothamPRO Narrow';
-  bool get headlineSmallIsCustom => true;
-  TextStyle get headlineSmall => TextStyle(
-        fontFamily: 'GothamPRO Narrow',
+  String get headlineLargeFamily => 'Montserrat';
+  bool get headlineLargeIsCustom => false;
+  TextStyle get headlineLarge => GoogleFonts.montserrat(
         color: theme.primaryText,
         fontWeight: FontWeight.w600,
-        fontSize: 24.0,
+        fontSize: 26.0,
       );
-  String get titleLargeFamily => 'GothamPRO Narrow';
-  bool get titleLargeIsCustom => true;
-  TextStyle get titleLarge => TextStyle(
-        fontFamily: 'GothamPRO Narrow',
+  String get headlineMediumFamily => 'Montserrat';
+  bool get headlineMediumIsCustom => false;
+  TextStyle get headlineMedium => GoogleFonts.montserrat(
+        color: theme.primaryText,
+        fontWeight: FontWeight.w600,
+        fontSize: 22.0,
+      );
+  String get headlineSmallFamily => 'Montserrat';
+  bool get headlineSmallIsCustom => false;
+  TextStyle get headlineSmall => GoogleFonts.montserrat(
         color: theme.primaryText,
         fontWeight: FontWeight.w600,
         fontSize: 20.0,
       );
-  String get titleMediumFamily => 'GothamPRO Narrow';
-  bool get titleMediumIsCustom => true;
-  TextStyle get titleMedium => TextStyle(
-        fontFamily: 'GothamPRO Narrow',
+  String get titleLargeFamily => 'Montserrat';
+  bool get titleLargeIsCustom => false;
+  TextStyle get titleLarge => GoogleFonts.montserrat(
         color: theme.primaryText,
         fontWeight: FontWeight.w600,
         fontSize: 18.0,
       );
-  String get titleSmallFamily => 'GothamPRO Narrow';
-  bool get titleSmallIsCustom => true;
-  TextStyle get titleSmall => TextStyle(
-        fontFamily: 'GothamPRO Narrow',
+  String get titleMediumFamily => 'Montserrat';
+  bool get titleMediumIsCustom => false;
+  TextStyle get titleMedium => GoogleFonts.montserrat(
         color: theme.primaryText,
         fontWeight: FontWeight.w600,
         fontSize: 16.0,
       );
-  String get labelLargeFamily => 'GothamPRO Narrow';
-  bool get labelLargeIsCustom => true;
-  TextStyle get labelLarge => TextStyle(
-        fontFamily: 'GothamPRO Narrow',
-        color: theme.secondaryText,
-        fontWeight: FontWeight.normal,
-        fontSize: 16.0,
+  String get titleSmallFamily => 'Montserrat';
+  bool get titleSmallIsCustom => false;
+  TextStyle get titleSmall => GoogleFonts.montserrat(
+        color: theme.primaryText,
+        fontWeight: FontWeight.w600,
+        fontSize: 14.0,
       );
-  String get labelMediumFamily => 'GothamPRO Narrow';
-  bool get labelMediumIsCustom => true;
-  TextStyle get labelMedium => TextStyle(
-        fontFamily: 'GothamPRO Narrow',
+  String get labelLargeFamily => 'Montserrat';
+  bool get labelLargeIsCustom => false;
+  TextStyle get labelLarge => GoogleFonts.montserrat(
         color: theme.secondaryText,
         fontWeight: FontWeight.normal,
         fontSize: 14.0,
       );
-  String get labelSmallFamily => 'GothamPRO Narrow';
-  bool get labelSmallIsCustom => true;
-  TextStyle get labelSmall => TextStyle(
-        fontFamily: 'GothamPRO Narrow',
+  String get labelMediumFamily => 'Montserrat';
+  bool get labelMediumIsCustom => false;
+  TextStyle get labelMedium => GoogleFonts.montserrat(
         color: theme.secondaryText,
         fontWeight: FontWeight.normal,
-        fontSize: 12.0,
+        fontSize: 13.0,
       );
-  String get bodyLargeFamily => 'GothamPRO Narrow';
-  bool get bodyLargeIsCustom => true;
-  TextStyle get bodyLarge => TextStyle(
-        fontFamily: 'GothamPRO Narrow',
-        color: theme.primaryText,
+  String get labelSmallFamily => 'Montserrat';
+  bool get labelSmallIsCustom => false;
+  TextStyle get labelSmall => GoogleFonts.montserrat(
+        color: theme.secondaryText,
         fontWeight: FontWeight.normal,
-        fontSize: 16.0,
+        fontSize: 11.0,
       );
-  String get bodyMediumFamily => 'GothamPRO Narrow';
-  bool get bodyMediumIsCustom => true;
-  TextStyle get bodyMedium => TextStyle(
-        fontFamily: 'GothamPRO Narrow',
+  String get bodyLargeFamily => 'Montserrat';
+  bool get bodyLargeIsCustom => false;
+  TextStyle get bodyLarge => GoogleFonts.montserrat(
         color: theme.primaryText,
         fontWeight: FontWeight.normal,
         fontSize: 14.0,
       );
-  String get bodySmallFamily => 'GothamPRO Narrow';
-  bool get bodySmallIsCustom => true;
-  TextStyle get bodySmall => TextStyle(
-        fontFamily: 'GothamPRO Narrow',
+  String get bodyMediumFamily => 'Montserrat';
+  bool get bodyMediumIsCustom => false;
+  TextStyle get bodyMedium => GoogleFonts.montserrat(
+        color: theme.primaryText,
+        fontWeight: FontWeight.normal,
+        fontSize: 13.0,
+      );
+  String get bodySmallFamily => 'Montserrat';
+  bool get bodySmallIsCustom => false;
+  TextStyle get bodySmall => GoogleFonts.montserrat(
         color: theme.primaryText,
         fontWeight: FontWeight.normal,
         fontSize: 12.0,

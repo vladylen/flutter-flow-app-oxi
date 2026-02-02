@@ -1,3 +1,1 @@
 NSFaceIDUsageDescription = "Salli kirjautuminen sormenjäljellä tai kasvotunnuksella nopeaa tilille pääsyä varten.";
-NSLocationWhenInUseUsageDescription = "Sijaintitietojen käyttöoikeus vaaditaan Wi-Fi-verkon nimen tunnistamiseksi laitteen asennusprosessin aikana.";
-MulticastNetworkingEntitlement = "OXI-ohjaimen kanssa kommunikointiin asennuksen aikana vaaditaan paikallisverkon käyttöoikeus. Tämä sallii sovelluksen lähettää Wi-Fi-tunnistetiedot suoraan laitteeseen.";

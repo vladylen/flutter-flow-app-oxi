@@ -10,9 +10,6 @@ import 'package:flutter/material.dart';
 // Begin custom action code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
-import '/custom_code/actions/index.dart';
-import '/flutter_flow/custom_functions.dart';
-
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 
@@ -75,7 +72,7 @@ Future<List<DeviceDetailStruct>> fetchAllPartnerDevices(
             int safeCreatedTime = d['createdTime'] ?? 0;
             int safeVersion = d['version'] ?? 0;
 
-            // --- 2. СТВОРЕННЯ ID (Тип: id / IdStruct) ---
+            // --- 2. СТВОРЕННЯ ID ---
             var rawIdObject = d['id'];
             String innerIdVal = "";
             String innerTypeVal = "DEVICE";
@@ -87,25 +84,43 @@ Future<List<DeviceDetailStruct>> fetchAllPartnerDevices(
               innerIdVal = rawIdObject.toString();
             }
 
-            // Тут використовуємо createIdStruct (для поля id)
             final idObject =
                 createIdStruct(id: innerIdVal, entityType: innerTypeVal);
 
-            // --- 3. СТВОРЕННЯ OWNER ID (Тип: EntityId / EntityIdStruct) ---
+            // --- 3. СТВОРЕННЯ OWNER ID ---
             var rawOwnerId = d['ownerId'];
-
-            // Змінили тип змінної на EntityIdStruct
             EntityIdStruct? ownerIdStruct;
 
             if (rawOwnerId != null && rawOwnerId is Map) {
-              // Використовуємо createEntityIdStruct (для поля ownerId)
               ownerIdStruct = createEntityIdStruct(
                   id: rawOwnerId['id'].toString(),
                   entityType:
                       rawOwnerId['entityType']?.toString() ?? "CUSTOMER");
             }
 
-            // --- 4. ЗБИРАЄМО ВСЕ РАЗОМ ---
+            // --- 4. НОВЕ: СТВОРЕННЯ TENANT ID ---
+            var rawTenantId = d['tenantId'];
+            EntityIdStruct? tenantIdStruct;
+
+            if (rawTenantId != null && rawTenantId is Map) {
+              tenantIdStruct = createEntityIdStruct(
+                  id: rawTenantId['id'].toString(),
+                  entityType:
+                      rawTenantId['entityType']?.toString() ?? "TENANT");
+            }
+
+            // --- 5. НОВЕ: СТВОРЕННЯ DEVICE PROFILE ID ---
+            var rawProfileId = d['deviceProfileId'];
+            EntityIdStruct? deviceProfileIdStruct;
+
+            if (rawProfileId != null && rawProfileId is Map) {
+              deviceProfileIdStruct = createEntityIdStruct(
+                  id: rawProfileId['id'].toString(),
+                  entityType: rawProfileId['entityType']?.toString() ??
+                      "DEVICE_PROFILE");
+            }
+
+            // --- 6. ЗБИРАЄМО ВСЕ РАЗОМ ---
             final newDevice = createDeviceDetailStruct(
               name: safeName,
               type: safeType,
@@ -114,9 +129,11 @@ Future<List<DeviceDetailStruct>> fetchAllPartnerDevices(
               version: safeVersion,
               label: safeLabel,
               ownerName: safeOwner,
-
               id: idObject,
-              ownerId: ownerIdStruct, // Тепер типи співпадають!
+              ownerId: ownerIdStruct,
+              // Додаємо нові поля сюди:
+              tenantId: tenantIdStruct,
+              deviceProfileId: deviceProfileIdStruct,
             );
 
             resultDevices.add(newDevice);

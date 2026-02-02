@@ -1,3 +1,1 @@
 NSFaceIDUsageDescription = "Tillad login via fingeraftryk eller Face ID for hurtig adgang til kontoen.";
-NSLocationWhenInUseUsageDescription = "Adgang til placering er påkrævet for at registrere navnet på dit Wi-Fi-netværk under enhedens opsætning.";
-MulticastNetworkingEntitlement = "Der kræves tilladelse til at få adgang til det lokale netværk for at kommunikere med din OXI-controller under opsætningen. Dette giver appen mulighed for at sende Wi-Fi-legitimationsoplysninger direkte til enheden.";

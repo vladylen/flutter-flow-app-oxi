@@ -1,3 +1,1 @@
 NSFaceIDUsageDescription = "Za hiter dostop do računa omogočite prijavo s prstnim odtisom ali Face ID.";
-NSLocationWhenInUseUsageDescription = "Dostop do lokacije je potreben za zaznavanje imena vašega omrežja Wi-Fi med postopkom nastavitve naprave.";
-MulticastNetworkingEntitlement = "Za komunikacijo z vašim krmilnikom OXI med nastavitvijo je potrebno dovoljenje za dostop do lokalnega omrežja. To aplikaciji omogoča, da poverilnice za Wi-Fi pošlje neposredno v napravo.";

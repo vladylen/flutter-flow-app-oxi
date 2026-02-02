@@ -1,3 +1,7 @@
 NSFaceIDUsageDescription = "Allow login via fingerprint or Face ID for quick account access.";
-NSLocationWhenInUseUsageDescription = "Location access is required to detect your Wi-Fi network name during the device setup process.";
-MulticastNetworkingEntitlement = "Permission to access the local network is required to communicate with your OXI controller during the setup. This allows the app to send Wi-Fi credentials directly to the device.";
+NSPhotoLibraryUsageDescription = "We need access to your photo library to allow you to upload a profile picture or device photos.";
+NSBluetoothAlwaysUsageDescription = "App needs Bluetooth access to scan for, connect to, and configure your OXI controller.";
+NSLocationWhenInUseUsageDescription = "Location access is required to read the current Wi-Fi network name (SSID) for SmartConfig setup. Please enable Precise Location.";
+NSLocalNetworkUsageDescription = "Permission to access the local network is required to communicate with your OXI controller during the setup. This allows the app to send Wi-Fi credentials directly to the device.";
+NSCameraUsageDescription = "We need camera access to scan device QR codes for setup.";
+NSLocationAlwaysAndWhenInUseUsageDescription = "Location access is required to detect Wi-Fi network name (SSID) for SmartConfig setup. Please enable Precise Location.";

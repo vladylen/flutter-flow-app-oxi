@@ -1,3 +1,1 @@
 NSFaceIDUsageDescription = "Povolte přihlášení pomocí otisku prstu nebo Face ID pro rychlý přístup k účtu.";
-NSLocationWhenInUseUsageDescription = "Pro detekci názvu vaší sítě Wi-Fi během procesu nastavení zařízení je vyžadován přístup k poloze.";
-MulticastNetworkingEntitlement = "Pro komunikaci s vaším ovladačem OXI během nastavení je vyžadováno oprávnění k přístupu k místní síti. To umožňuje aplikaci odesílat přihlašovací údaje Wi-Fi přímo do zařízení.";

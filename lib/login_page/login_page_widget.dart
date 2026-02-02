@@ -239,12 +239,12 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                 0.0, 15.0, 0.0, 10.0),
                             child: Text(
                               FFLocalizations.of(context).getText(
-                                'tr81khqh' /* RC OXI */,
+                                'tr81khqh' /* OXI RC */,
                               ),
                               style: FlutterFlowTheme.of(context)
                                   .displaySmall
                                   .override(
-                                    font: GoogleFonts.plusJakartaSans(
+                                    font: GoogleFonts.montserrat(
                                       fontWeight: FontWeight.w600,
                                       fontStyle: FlutterFlowTheme.of(context)
                                           .displaySmall
@@ -330,11 +330,21 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                       labelStyle: FlutterFlowTheme.of(context)
                                           .titleMedium
                                           .override(
-                                            fontFamily: 'GothamPRO Narrow',
+                                            font: GoogleFonts.montserrat(
+                                              fontWeight: FontWeight.w500,
+                                              fontStyle:
+                                                  FlutterFlowTheme.of(context)
+                                                      .titleMedium
+                                                      .fontStyle,
+                                            ),
                                             color: Colors.white,
                                             fontSize: 18.0,
                                             letterSpacing: 0.0,
                                             fontWeight: FontWeight.w500,
+                                            fontStyle:
+                                                FlutterFlowTheme.of(context)
+                                                    .titleMedium
+                                                    .fontStyle,
                                           ),
                                       unselectedLabelStyle: TextStyle(),
                                       indicatorColor:
@@ -397,9 +407,30 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                                           context)
                                                       .headlineSmall
                                                       .override(
-                                                        fontFamily:
-                                                            'GothamPRO Narrow',
+                                                        font: GoogleFonts
+                                                            .montserrat(
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .headlineSmall
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .headlineSmall
+                                                                  .fontStyle,
+                                                        ),
                                                         letterSpacing: 0.0,
+                                                        fontWeight:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .headlineSmall
+                                                                .fontWeight,
+                                                        fontStyle:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .headlineSmall
+                                                                .fontStyle,
                                                       ),
                                                 ),
                                                 Padding(
@@ -416,10 +447,31 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                                             context)
                                                         .labelSmall
                                                         .override(
-                                                          fontFamily:
-                                                              'GothamPRO Narrow',
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelSmall
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelSmall
+                                                                    .fontStyle,
+                                                          ),
                                                           fontSize: 14.0,
                                                           letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .labelSmall
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .labelSmall
+                                                                  .fontStyle,
                                                         ),
                                                   ),
                                                 ),
@@ -452,10 +504,27 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                                                     context)
                                                                 .labelMedium
                                                                 .override(
-                                                                  fontFamily:
-                                                                      'GothamPRO Narrow',
+                                                                  font: GoogleFonts
+                                                                      .montserrat(
+                                                                    fontWeight: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .labelMedium
+                                                                        .fontWeight,
+                                                                    fontStyle: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .labelMedium
+                                                                        .fontStyle,
+                                                                  ),
                                                                   letterSpacing:
                                                                       0.0,
+                                                                  fontWeight: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelMedium
+                                                                      .fontWeight,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelMedium
+                                                                      .fontStyle,
                                                                 ),
                                                         enabledBorder:
                                                             OutlineInputBorder(
@@ -520,15 +589,34 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                                                     0.0,
                                                                     15.0),
                                                       ),
-                                                      style: FlutterFlowTheme
-                                                              .of(context)
-                                                          .bodyMedium
-                                                          .override(
-                                                            fontFamily:
-                                                                'GothamPRO Narrow',
-                                                            fontSize: 16.0,
-                                                            letterSpacing: 0.0,
-                                                          ),
+                                                      style:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .bodyMedium
+                                                              .override(
+                                                                font: GoogleFonts
+                                                                    .montserrat(
+                                                                  fontWeight: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontWeight,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontStyle,
+                                                                ),
+                                                                fontSize: 16.0,
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                              ),
                                                       keyboardType:
                                                           TextInputType
                                                               .emailAddress,
@@ -567,10 +655,27 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                                                     context)
                                                                 .labelMedium
                                                                 .override(
-                                                                  fontFamily:
-                                                                      'GothamPRO Narrow',
+                                                                  font: GoogleFonts
+                                                                      .montserrat(
+                                                                    fontWeight: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .labelMedium
+                                                                        .fontWeight,
+                                                                    fontStyle: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .labelMedium
+                                                                        .fontStyle,
+                                                                  ),
                                                                   letterSpacing:
                                                                       0.0,
+                                                                  fontWeight: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelMedium
+                                                                      .fontWeight,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelMedium
+                                                                      .fontStyle,
                                                                 ),
                                                         enabledBorder:
                                                             OutlineInputBorder(
@@ -635,15 +740,34 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                                                     0.0,
                                                                     15.0),
                                                       ),
-                                                      style: FlutterFlowTheme
-                                                              .of(context)
-                                                          .bodyMedium
-                                                          .override(
-                                                            fontFamily:
-                                                                'GothamPRO Narrow',
-                                                            fontSize: 16.0,
-                                                            letterSpacing: 0.0,
-                                                          ),
+                                                      style:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .bodyMedium
+                                                              .override(
+                                                                font: GoogleFonts
+                                                                    .montserrat(
+                                                                  fontWeight: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontWeight,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontStyle,
+                                                                ),
+                                                                fontSize: 16.0,
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                              ),
                                                       validator: _model
                                                           .nameInputTextControllerValidator
                                                           .asValidator(context),
@@ -679,10 +803,27 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                                                     context)
                                                                 .labelMedium
                                                                 .override(
-                                                                  fontFamily:
-                                                                      'GothamPRO Narrow',
+                                                                  font: GoogleFonts
+                                                                      .montserrat(
+                                                                    fontWeight: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .labelMedium
+                                                                        .fontWeight,
+                                                                    fontStyle: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .labelMedium
+                                                                        .fontStyle,
+                                                                  ),
                                                                   letterSpacing:
                                                                       0.0,
+                                                                  fontWeight: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelMedium
+                                                                      .fontWeight,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelMedium
+                                                                      .fontStyle,
                                                                 ),
                                                         enabledBorder:
                                                             OutlineInputBorder(
@@ -747,15 +888,34 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                                                     0.0,
                                                                     15.0),
                                                       ),
-                                                      style: FlutterFlowTheme
-                                                              .of(context)
-                                                          .bodyMedium
-                                                          .override(
-                                                            fontFamily:
-                                                                'GothamPRO Narrow',
-                                                            fontSize: 16.0,
-                                                            letterSpacing: 0.0,
-                                                          ),
+                                                      style:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .bodyMedium
+                                                              .override(
+                                                                font: GoogleFonts
+                                                                    .montserrat(
+                                                                  fontWeight: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontWeight,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontStyle,
+                                                                ),
+                                                                fontSize: 16.0,
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                              ),
                                                       validator: _model
                                                           .lastnameInputTextControllerValidator
                                                           .asValidator(context),
@@ -792,10 +952,27 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                                                     context)
                                                                 .labelMedium
                                                                 .override(
-                                                                  fontFamily:
-                                                                      'GothamPRO Narrow',
+                                                                  font: GoogleFonts
+                                                                      .montserrat(
+                                                                    fontWeight: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .labelMedium
+                                                                        .fontWeight,
+                                                                    fontStyle: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .labelMedium
+                                                                        .fontStyle,
+                                                                  ),
                                                                   letterSpacing:
                                                                       0.0,
+                                                                  fontWeight: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelMedium
+                                                                      .fontWeight,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelMedium
+                                                                      .fontStyle,
                                                                 ),
                                                         enabledBorder:
                                                             OutlineInputBorder(
@@ -860,13 +1037,12 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                                                     0.0,
                                                                     15.0),
                                                         suffixIcon: InkWell(
-                                                          onTap: () =>
-                                                              safeSetState(
-                                                            () => _model
+                                                          onTap: () async {
+                                                            safeSetState(() => _model
                                                                     .passwordInputRegVisibility =
                                                                 !_model
-                                                                    .passwordInputRegVisibility,
-                                                          ),
+                                                                    .passwordInputRegVisibility);
+                                                          },
                                                           focusNode: FocusNode(
                                                               skipTraversal:
                                                                   true),
@@ -882,15 +1058,34 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                                           ),
                                                         ),
                                                       ),
-                                                      style: FlutterFlowTheme
-                                                              .of(context)
-                                                          .bodyMedium
-                                                          .override(
-                                                            fontFamily:
-                                                                'GothamPRO Narrow',
-                                                            fontSize: 16.0,
-                                                            letterSpacing: 0.0,
-                                                          ),
+                                                      style:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .bodyMedium
+                                                              .override(
+                                                                font: GoogleFonts
+                                                                    .montserrat(
+                                                                  fontWeight: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontWeight,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontStyle,
+                                                                ),
+                                                                fontSize: 16.0,
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                              ),
                                                       validator: _model
                                                           .passwordInputRegTextControllerValidator
                                                           .asValidator(context),
@@ -927,10 +1122,27 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                                                     context)
                                                                 .labelMedium
                                                                 .override(
-                                                                  fontFamily:
-                                                                      'GothamPRO Narrow',
+                                                                  font: GoogleFonts
+                                                                      .montserrat(
+                                                                    fontWeight: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .labelMedium
+                                                                        .fontWeight,
+                                                                    fontStyle: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .labelMedium
+                                                                        .fontStyle,
+                                                                  ),
                                                                   letterSpacing:
                                                                       0.0,
+                                                                  fontWeight: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelMedium
+                                                                      .fontWeight,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelMedium
+                                                                      .fontStyle,
                                                                 ),
                                                         enabledBorder:
                                                             OutlineInputBorder(
@@ -995,13 +1207,12 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                                                     0.0,
                                                                     15.0),
                                                         suffixIcon: InkWell(
-                                                          onTap: () =>
-                                                              safeSetState(
-                                                            () => _model
+                                                          onTap: () async {
+                                                            safeSetState(() => _model
                                                                     .passwordInputRegConfVisibility =
                                                                 !_model
-                                                                    .passwordInputRegConfVisibility,
-                                                          ),
+                                                                    .passwordInputRegConfVisibility);
+                                                          },
                                                           focusNode: FocusNode(
                                                               skipTraversal:
                                                                   true),
@@ -1017,15 +1228,34 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                                           ),
                                                         ),
                                                       ),
-                                                      style: FlutterFlowTheme
-                                                              .of(context)
-                                                          .bodyMedium
-                                                          .override(
-                                                            fontFamily:
-                                                                'GothamPRO Narrow',
-                                                            fontSize: 16.0,
-                                                            letterSpacing: 0.0,
-                                                          ),
+                                                      style:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .bodyMedium
+                                                              .override(
+                                                                font: GoogleFonts
+                                                                    .montserrat(
+                                                                  fontWeight: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontWeight,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontStyle,
+                                                                ),
+                                                                fontSize: 16.0,
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontWeight,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMedium
+                                                                    .fontStyle,
+                                                              ),
                                                       validator: _model
                                                           .passwordInputRegConfTextControllerValidator
                                                           .asValidator(context),
@@ -1182,8 +1412,16 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                                                     context)
                                                                 .titleSmall
                                                                 .override(
-                                                                  fontFamily:
-                                                                      'GothamPRO Narrow',
+                                                                  font: GoogleFonts
+                                                                      .montserrat(
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w600,
+                                                                    fontStyle: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .titleSmall
+                                                                        .fontStyle,
+                                                                  ),
                                                                   color: Colors
                                                                       .black,
                                                                   fontSize:
@@ -1192,7 +1430,11 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                                                       0.0,
                                                                   fontWeight:
                                                                       FontWeight
-                                                                          .normal,
+                                                                          .w600,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .titleSmall
+                                                                      .fontStyle,
                                                                 ),
                                                         elevation: 3.0,
                                                         borderSide: BorderSide(
@@ -1264,9 +1506,30 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                                           context)
                                                       .headlineSmall
                                                       .override(
-                                                        fontFamily:
-                                                            'GothamPRO Narrow',
+                                                        font: GoogleFonts
+                                                            .montserrat(
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .headlineSmall
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .headlineSmall
+                                                                  .fontStyle,
+                                                        ),
                                                         letterSpacing: 0.0,
+                                                        fontWeight:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .headlineSmall
+                                                                .fontWeight,
+                                                        fontStyle:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .headlineSmall
+                                                                .fontStyle,
                                                       ),
                                                 ),
                                                 Padding(
@@ -1283,10 +1546,31 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                                             context)
                                                         .labelSmall
                                                         .override(
-                                                          fontFamily:
-                                                              'GothamPRO Narrow',
+                                                          font: GoogleFonts
+                                                              .montserrat(
+                                                            fontWeight:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelSmall
+                                                                    .fontWeight,
+                                                            fontStyle:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelSmall
+                                                                    .fontStyle,
+                                                          ),
                                                           fontSize: 14.0,
                                                           letterSpacing: 0.0,
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .labelSmall
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .labelSmall
+                                                                  .fontStyle,
                                                         ),
                                                   ),
                                                 ),
@@ -1301,7 +1585,7 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                                           .emailAddressTextController,
                                                       focusNode: _model
                                                           .emailAddressFocusNode,
-                                                      autofocus: true,
+                                                      autofocus: false,
                                                       autofillHints: [
                                                         AutofillHints.email
                                                       ],
@@ -1319,12 +1603,29 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                                                     context)
                                                                 .labelMedium
                                                                 .override(
-                                                                  fontFamily:
-                                                                      'GothamPRO Narrow',
+                                                                  font: GoogleFonts
+                                                                      .montserrat(
+                                                                    fontWeight: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .labelMedium
+                                                                        .fontWeight,
+                                                                    fontStyle: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .labelMedium
+                                                                        .fontStyle,
+                                                                  ),
                                                                   fontSize:
                                                                       16.0,
                                                                   letterSpacing:
                                                                       0.0,
+                                                                  fontWeight: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelMedium
+                                                                      .fontWeight,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelMedium
+                                                                      .fontStyle,
                                                                 ),
                                                         enabledBorder:
                                                             OutlineInputBorder(
@@ -1389,14 +1690,33 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                                                     0.0,
                                                                     24.0),
                                                       ),
-                                                      style: FlutterFlowTheme
-                                                              .of(context)
-                                                          .bodyMedium
-                                                          .override(
-                                                            fontFamily:
-                                                                'GothamPRO Narrow',
-                                                            letterSpacing: 0.0,
-                                                          ),
+                                                      style:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .bodyLarge
+                                                              .override(
+                                                                font: GoogleFonts
+                                                                    .montserrat(
+                                                                  fontWeight: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyLarge
+                                                                      .fontWeight,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyLarge
+                                                                      .fontStyle,
+                                                                ),
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyLarge
+                                                                    .fontWeight,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyLarge
+                                                                    .fontStyle,
+                                                              ),
                                                       keyboardType:
                                                           TextInputType
                                                               .emailAddress,
@@ -1417,7 +1737,7 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                                           .passwordInputTextController,
                                                       focusNode: _model
                                                           .passwordInputFocusNode,
-                                                      autofocus: true,
+                                                      autofocus: false,
                                                       autofillHints: [
                                                         AutofillHints.password
                                                       ],
@@ -1436,12 +1756,29 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                                                     context)
                                                                 .labelMedium
                                                                 .override(
-                                                                  fontFamily:
-                                                                      'GothamPRO Narrow',
+                                                                  font: GoogleFonts
+                                                                      .montserrat(
+                                                                    fontWeight: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .labelMedium
+                                                                        .fontWeight,
+                                                                    fontStyle: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .labelMedium
+                                                                        .fontStyle,
+                                                                  ),
                                                                   fontSize:
                                                                       16.0,
                                                                   letterSpacing:
                                                                       0.0,
+                                                                  fontWeight: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelMedium
+                                                                      .fontWeight,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelMedium
+                                                                      .fontStyle,
                                                                 ),
                                                         enabledBorder:
                                                             OutlineInputBorder(
@@ -1506,13 +1843,12 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                                                     0.0,
                                                                     24.0),
                                                         suffixIcon: InkWell(
-                                                          onTap: () =>
-                                                              safeSetState(
-                                                            () => _model
+                                                          onTap: () async {
+                                                            safeSetState(() => _model
                                                                     .passwordInputVisibility =
                                                                 !_model
-                                                                    .passwordInputVisibility,
-                                                          ),
+                                                                    .passwordInputVisibility);
+                                                          },
                                                           focusNode: FocusNode(
                                                               skipTraversal:
                                                                   true),
@@ -1528,14 +1864,33 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                                           ),
                                                         ),
                                                       ),
-                                                      style: FlutterFlowTheme
-                                                              .of(context)
-                                                          .bodyMedium
-                                                          .override(
-                                                            fontFamily:
-                                                                'GothamPRO Narrow',
-                                                            letterSpacing: 0.0,
-                                                          ),
+                                                      style:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .bodyLarge
+                                                              .override(
+                                                                font: GoogleFonts
+                                                                    .montserrat(
+                                                                  fontWeight: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyLarge
+                                                                      .fontWeight,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyLarge
+                                                                      .fontStyle,
+                                                                ),
+                                                                letterSpacing:
+                                                                    0.0,
+                                                                fontWeight: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyLarge
+                                                                    .fontWeight,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyLarge
+                                                                    .fontStyle,
+                                                              ),
                                                       validator: _model
                                                           .passwordInputTextControllerValidator
                                                           .asValidator(context),
@@ -1644,10 +1999,8 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                                             SnackBar(
                                                               content: Text(
                                                                 'Wrong username or  password',
-                                                                style:
-                                                                    TextStyle(
-                                                                  fontFamily:
-                                                                      'GothamPRO Narrow',
+                                                                style: GoogleFonts
+                                                                    .montserrat(
                                                                   color: FlutterFlowTheme.of(
                                                                           context)
                                                                       .primaryText,
@@ -1699,17 +2052,28 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                                                     context)
                                                                 .titleSmall
                                                                 .override(
-                                                                  fontFamily:
-                                                                      'GothamPRO Narrow',
-                                                                  color: Colors
-                                                                      .black,
-                                                                  fontSize:
-                                                                      16.0,
+                                                                  font: GoogleFonts
+                                                                      .montserrat(
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w500,
+                                                                    fontStyle: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .titleSmall
+                                                                        .fontStyle,
+                                                                  ),
+                                                                  color: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .primaryText,
                                                                   letterSpacing:
                                                                       0.0,
                                                                   fontWeight:
                                                                       FontWeight
-                                                                          .normal,
+                                                                          .w500,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .titleSmall
+                                                                      .fontStyle,
                                                                 ),
                                                         elevation: 3.0,
                                                         borderSide: BorderSide(
@@ -1725,7 +2089,8 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                                   ),
                                                 ),
                                                 if (FFAppState()
-                                                    .isBiometricsEnabled)
+                                                        .isBiometricsEnabled &&
+                                                    (isiOS || isAndroid))
                                                   Align(
                                                     alignment:
                                                         AlignmentDirectional(
@@ -1750,8 +2115,16 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                                                 .of(context)
                                                             .labelMedium
                                                             .override(
-                                                              fontFamily:
-                                                                  'GothamPRO Narrow',
+                                                              font: GoogleFonts
+                                                                  .montserrat(
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .normal,
+                                                                fontStyle: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMedium
+                                                                    .fontStyle,
+                                                              ),
                                                               color: Color(
                                                                   0xFF57636C),
                                                               fontSize: 14.0,
@@ -1760,104 +2133,192 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                                               fontWeight:
                                                                   FontWeight
                                                                       .normal,
+                                                              fontStyle:
+                                                                  FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelMedium
+                                                                      .fontStyle,
                                                             ),
                                                       ),
                                                     ),
                                                   ),
-                                                Align(
-                                                  alignment:
-                                                      AlignmentDirectional(
-                                                          0.0, 0.0),
-                                                  child: Wrap(
-                                                    spacing: 16.0,
-                                                    runSpacing: 0.0,
+                                                if (FFAppState()
+                                                        .isBiometricsEnabled &&
+                                                    (isiOS || isAndroid))
+                                                  Align(
                                                     alignment:
-                                                        WrapAlignment.center,
-                                                    crossAxisAlignment:
-                                                        WrapCrossAlignment
-                                                            .center,
-                                                    direction: Axis.horizontal,
-                                                    runAlignment:
-                                                        WrapAlignment.center,
-                                                    verticalDirection:
-                                                        VerticalDirection.down,
-                                                    clipBehavior: Clip.none,
-                                                    children: [
-                                                      if (FFAppState()
-                                                          .isBiometricsEnabled)
-                                                        Align(
-                                                          alignment:
-                                                              AlignmentDirectional(
-                                                                  0.0, 0.0),
-                                                          child:
-                                                              FlutterFlowIconButton(
-                                                            borderRadius: 20.0,
-                                                            buttonSize: 55.0,
-                                                            icon: Icon(
-                                                              Icons.fingerprint,
-                                                              size: 40.0,
-                                                            ),
-                                                            onPressed:
-                                                                () async {
-                                                              var _shouldSetState =
-                                                                  false;
-                                                              final _localAuth =
-                                                                  LocalAuthentication();
-                                                              bool
-                                                                  _isBiometricSupported =
-                                                                  await _localAuth
-                                                                      .isDeviceSupported();
+                                                        AlignmentDirectional(
+                                                            0.0, 0.0),
+                                                    child:
+                                                        FlutterFlowIconButton(
+                                                      borderRadius: 20.0,
+                                                      buttonSize: 55.0,
+                                                      icon: Icon(
+                                                        Icons.fingerprint,
+                                                        size: 40.0,
+                                                      ),
+                                                      onPressed: () async {
+                                                        var _shouldSetState =
+                                                            false;
+                                                        final _localAuth =
+                                                            LocalAuthentication();
+                                                        bool
+                                                            _isBiometricSupported =
+                                                            await _localAuth
+                                                                .isDeviceSupported();
 
-                                                              if (_isBiometricSupported) {
-                                                                try {
-                                                                  _model.bioResult =
-                                                                      await _localAuth
-                                                                          .authenticate(
-                                                                              localizedReason: FFLocalizations.of(context).getText(
-                                                                    'yyawpdrd' /* To log in to your account */,
-                                                                  ));
-                                                                } on PlatformException {
-                                                                  _model.bioResult =
-                                                                      false;
-                                                                }
-                                                                safeSetState(
-                                                                    () {});
-                                                              }
+                                                        if (_isBiometricSupported) {
+                                                          try {
+                                                            _model.bioResult =
+                                                                await _localAuth
+                                                                    .authenticate(
+                                                                        localizedReason:
+                                                                            FFLocalizations.of(context).getText(
+                                                              'yyawpdrd' /* To log in to your account */,
+                                                            ));
+                                                          } on PlatformException {
+                                                            _model.bioResult =
+                                                                false;
+                                                          }
+                                                          safeSetState(() {});
+                                                        }
 
-                                                              _shouldSetState =
-                                                                  true;
-                                                              if (_model
-                                                                  .bioResult) {
-                                                                safeSetState(
-                                                                    () {
-                                                                  _model.passwordInputTextController
-                                                                          ?.text =
-                                                                      FFAppState()
-                                                                          .savedPassword;
-                                                                });
-                                                                safeSetState(
-                                                                    () {
-                                                                  _model.emailAddressTextController
-                                                                          ?.text =
-                                                                      FFAppState()
-                                                                          .savedEmail;
-                                                                });
-                                                              } else {
-                                                                if (_shouldSetState)
-                                                                  safeSetState(
-                                                                      () {});
-                                                                return;
-                                                              }
+                                                        _shouldSetState = true;
+                                                        if (_model.bioResult) {
+                                                          _model.passwordInputTextController
+                                                                  ?.text =
+                                                              FFAppState()
+                                                                  .savedPassword;
 
-                                                              if (_shouldSetState)
-                                                                safeSetState(
-                                                                    () {});
-                                                            },
-                                                          ),
-                                                        ),
-                                                    ],
+                                                          _model.emailAddressTextController
+                                                                  ?.text =
+                                                              FFAppState()
+                                                                  .savedEmail;
+
+                                                          _model.apiResultmxu1 =
+                                                              await ThingsBoardGroup
+                                                                  .loginCall
+                                                                  .call(
+                                                            username:
+                                                                FFAppState()
+                                                                    .savedEmail,
+                                                            password: FFAppState()
+                                                                .savedPassword,
+                                                          );
+
+                                                          _shouldSetState =
+                                                              true;
+                                                          if ((_model
+                                                                  .apiResultmxu1
+                                                                  ?.succeeded ??
+                                                              true)) {
+                                                            FFAppState()
+                                                                    .userToken =
+                                                                getJsonField(
+                                                              (_model.apiResultmxu1
+                                                                      ?.jsonBody ??
+                                                                  ''),
+                                                              r'''$.token''',
+                                                            ).toString();
+                                                            FFAppState()
+                                                                    .isBiometricsEnabled =
+                                                                true;
+                                                            FFAppState()
+                                                                    .savedEmail =
+                                                                _model
+                                                                    .emailAddressTextController
+                                                                    .text;
+                                                            FFAppState()
+                                                                    .savedPassword =
+                                                                _model
+                                                                    .passwordInputTextController
+                                                                    .text;
+                                                            safeSetState(() {});
+                                                            _model.userInfoResultBio =
+                                                                await ThingsBoardGroup
+                                                                    .getUserInfoCall
+                                                                    .call(
+                                                              token: FFAppState()
+                                                                  .userToken,
+                                                            );
+
+                                                            _shouldSetState =
+                                                                true;
+                                                            FFAppState()
+                                                                    .customerId =
+                                                                ThingsBoardGroup
+                                                                    .getUserInfoCall
+                                                                    .myCustomerId(
+                                                              (_model.userInfoResultBio
+                                                                      ?.jsonBody ??
+                                                                  ''),
+                                                            )!;
+                                                            FFAppState()
+                                                                    .userID =
+                                                                getJsonField(
+                                                              (_model.userInfoResultBio
+                                                                      ?.jsonBody ??
+                                                                  ''),
+                                                              r'''$.id.id''',
+                                                            ).toString();
+                                                            FFAppState()
+                                                                    .Authority =
+                                                                ThingsBoardGroup
+                                                                    .getUserInfoCall
+                                                                    .authority(
+                                                              (_model.userInfoResultBio
+                                                                      ?.jsonBody ??
+                                                                  ''),
+                                                            )!;
+                                                            safeSetState(() {});
+
+                                                            context.goNamed(
+                                                                DeviceListWidget
+                                                                    .routeName);
+
+                                                            if (_shouldSetState)
+                                                              safeSetState(
+                                                                  () {});
+                                                            return;
+                                                          } else {
+                                                            ScaffoldMessenger
+                                                                    .of(context)
+                                                                .showSnackBar(
+                                                              SnackBar(
+                                                                content: Text(
+                                                                  'Wrong username or  password',
+                                                                  style: GoogleFonts
+                                                                      .montserrat(
+                                                                    color: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .primaryText,
+                                                                  ),
+                                                                ),
+                                                                duration: Duration(
+                                                                    milliseconds:
+                                                                        4000),
+                                                                backgroundColor:
+                                                                    FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .tertiary,
+                                                              ),
+                                                            );
+                                                            if (_shouldSetState)
+                                                              safeSetState(
+                                                                  () {});
+                                                            return;
+                                                          }
+                                                        } else {
+                                                          if (_shouldSetState)
+                                                            safeSetState(() {});
+                                                          return;
+                                                        }
+
+                                                        if (_shouldSetState)
+                                                          safeSetState(() {});
+                                                      },
+                                                    ),
                                                   ),
-                                                ),
                                                 Align(
                                                   alignment:
                                                       AlignmentDirectional(
@@ -1865,7 +2326,7 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                                   child: Padding(
                                                     padding:
                                                         EdgeInsetsDirectional
-                                                            .fromSTEB(0.0, 10.0,
+                                                            .fromSTEB(0.0, 0.0,
                                                                 0.0, 16.0),
                                                     child: FFButtonWidget(
                                                       onPressed: () async {
@@ -1931,8 +2392,16 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                                                     context)
                                                                 .bodyMedium
                                                                 .override(
-                                                                  fontFamily:
-                                                                      'GothamPRO Narrow',
+                                                                  font: GoogleFonts
+                                                                      .montserrat(
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w500,
+                                                                    fontStyle: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodyMedium
+                                                                        .fontStyle,
+                                                                  ),
                                                                   color: Color(
                                                                       0xFF101213),
                                                                   fontSize:
@@ -1942,6 +2411,10 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                                                   fontWeight:
                                                                       FontWeight
                                                                           .w500,
+                                                                  fontStyle: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMedium
+                                                                      .fontStyle,
                                                                 ),
                                                         elevation: 0.0,
                                                         borderSide: BorderSide(
