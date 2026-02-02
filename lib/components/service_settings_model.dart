@@ -11,6 +11,8 @@ class ServiceSettingsModel extends FlutterFlowModel<ServiceSettingsWidget> {
 
   int? mixTargetTemp = 0;
 
+  int? mixHyst;
+
   ///  State fields for stateful widgets in this component.
 
   // State field(s) for EQUIPMENT widget.
@@ -155,6 +157,10 @@ class ServiceSettingsModel extends FlutterFlowModel<ServiceSettingsWidget> {
   String? Function(BuildContext, String?)? valveIntervalTextControllerValidator;
   // Stores action output result for [Custom Action - updateJsonPath] action in valveInterval widget.
   dynamic updatedJson125;
+  // Stores action output result for [Custom Action - updateJsonPath] action in IconButton widget.
+  dynamic updatedJson129;
+  // Stores action output result for [Custom Action - updateJsonPath] action in IconButton widget.
+  dynamic updatedJson128;
   // State field(s) for valveHysteresis widget.
   FocusNode? valveHysteresisFocusNode;
   TextEditingController? valveHysteresisTextController;

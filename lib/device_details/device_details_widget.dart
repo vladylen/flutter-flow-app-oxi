@@ -7396,6 +7396,13 @@ class _DeviceDetailsWidgetState extends State<DeviceDetailsWidget>
                                   deviceId: widget.deviceId!,
                                   token: FFAppState().userToken,
                                   isLoading: true,
+                                  mastermixHyst: valueOrDefault<int>(
+                                    functions.stringToInt(getJsonField(
+                                      FFAppState().masterConfigJson,
+                                      r'''$.equipment.mixing_valve.s_mixer_hyst''',
+                                    ).toString()),
+                                    0,
+                                  ),
                                 ),
                               ),
                             ),

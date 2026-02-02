@@ -1,8 +1,10 @@
 import '/flutter_flow/flutter_flow_drop_down.dart';
+import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/form_field_controller.dart';
 import '/custom_code/actions/index.dart' as actions;
+import '/flutter_flow/custom_functions.dart' as functions;
 import 'package:easy_debounce/easy_debounce.dart';
 import 'package:expandable/expandable.dart';
 import 'package:flutter/material.dart';
@@ -19,11 +21,13 @@ class ServiceSettingsWidget extends StatefulWidget {
     required this.deviceId,
     required this.token,
     required this.isLoading,
+    this.mastermixHyst,
   });
 
   final String? deviceId;
   final String? token;
   final bool? isLoading;
+  final int? mastermixHyst;
 
   @override
   State<ServiceSettingsWidget> createState() => _ServiceSettingsWidgetState();
@@ -46,6 +50,7 @@ class _ServiceSettingsWidgetState extends State<ServiceSettingsWidget> {
     // On component load action.
     SchedulerBinding.instance.addPostFrameCallback((_) async {
       _model.configJson = null;
+      _model.mixHyst = widget.mastermixHyst;
       safeSetState(() {});
       _model.configJson = FFAppState().masterConfigJson;
       safeSetState(() {});
@@ -354,11 +359,6 @@ class _ServiceSettingsWidgetState extends State<ServiceSettingsWidget> {
           _model.configJson,
           r'''$.equipment.mixing_valve.s_mixer_interval''',
         ).toString();
-
-        _model.valveHysteresisTextController?.text = getJsonField(
-          _model.configJson,
-          r'''$.equipment.mixing_valve.s_mixer_hyst''',
-        ).toString();
       });
     });
 
@@ -427,13 +427,10 @@ class _ServiceSettingsWidgetState extends State<ServiceSettingsWidget> {
     ).toString());
     _model.valveIntervalFocusNode ??= FocusNode();
     _model.valveIntervalFocusNode!.addListener(() => safeSetState(() {}));
-    _model.valveHysteresisTextController ??= TextEditingController(
-        text: getJsonField(
-      _model.configJson,
-      r'''$.equipment.mixing_valve.s_mixer_hyst''',
-    ).toString());
+    _model.valveHysteresisTextController ??=
+        TextEditingController(text: ((widget.mastermixHyst!) / 10).toString());
     _model.valveHysteresisFocusNode ??= FocusNode();
-    _model.valveHysteresisFocusNode!.addListener(() => safeSetState(() {}));
+
     _model.operatingmodeExpandableController =
         ExpandableController(initialExpanded: false);
     _model.minTempTextController ??= TextEditingController(
@@ -4870,7 +4867,7 @@ class _ServiceSettingsWidgetState extends State<ServiceSettingsWidget> {
                               mainAxisSize: MainAxisSize.max,
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Flexible(
+                                Expanded(
                                   child: Text(
                                     FFLocalizations.of(context).getText(
                                       'zf21o05g' /* Hysteresis */,
@@ -4896,6 +4893,97 @@ class _ServiceSettingsWidgetState extends State<ServiceSettingsWidget> {
                                     overflow: TextOverflow.ellipsis,
                                   ),
                                 ),
+                                Column(
+                                  mainAxisSize: MainAxisSize.max,
+                                  children: [
+                                    FlutterFlowIconButton(
+                                      borderRadius: 8.0,
+                                      buttonSize: 35.0,
+                                      disabledIconColor:
+                                          FlutterFlowTheme.of(context)
+                                              .primaryBackground,
+                                      icon: Icon(
+                                        Icons.add,
+                                        color: FlutterFlowTheme.of(context)
+                                            .primaryText,
+                                        size: 18.0,
+                                      ),
+                                      onPressed: (_model.mixHyst! > 99)
+                                          ? null
+                                          : () async {
+                                              if (_model.mixHyst! < 100) {
+                                                _model.mixHyst =
+                                                    _model.mixHyst! + 5;
+                                                safeSetState(() {});
+                                                safeSetState(() {
+                                                  _model
+                                                      .valveHysteresisTextController
+                                                      ?.text = ((_model
+                                                              .mixHyst!) /
+                                                          10)
+                                                      .toString();
+                                                });
+                                                _model.updatedJson129 =
+                                                    await actions
+                                                        .updateJsonPath(
+                                                  _model.configJson!,
+                                                  'equipment.mixing_valve.s_mixer_hyst',
+                                                  functions.intToString(
+                                                      _model.mixHyst),
+                                                );
+                                                _model.configJson =
+                                                    _model.updatedJson129;
+                                                safeSetState(() {});
+                                              }
+
+                                              safeSetState(() {});
+                                            },
+                                    ),
+                                    FlutterFlowIconButton(
+                                      borderRadius: 8.0,
+                                      buttonSize: 35.0,
+                                      disabledIconColor:
+                                          FlutterFlowTheme.of(context)
+                                              .primaryBackground,
+                                      icon: Icon(
+                                        Icons.remove_sharp,
+                                        color: FlutterFlowTheme.of(context)
+                                            .primaryText,
+                                        size: 18.0,
+                                      ),
+                                      onPressed: (_model.mixHyst! < 6)
+                                          ? null
+                                          : () async {
+                                              if (_model.mixHyst! > 5) {
+                                                _model.mixHyst =
+                                                    _model.mixHyst! + -5;
+                                                safeSetState(() {});
+                                                safeSetState(() {
+                                                  _model
+                                                      .valveHysteresisTextController
+                                                      ?.text = ((_model
+                                                              .mixHyst!) /
+                                                          10)
+                                                      .toString();
+                                                });
+                                                _model.updatedJson128 =
+                                                    await actions
+                                                        .updateJsonPath(
+                                                  _model.configJson!,
+                                                  'equipment.mixing_valve.s_mixer_hyst',
+                                                  functions.intToString(
+                                                      _model.mixHyst),
+                                                );
+                                                _model.configJson =
+                                                    _model.updatedJson128;
+                                                safeSetState(() {});
+                                              }
+
+                                              safeSetState(() {});
+                                            },
+                                    ),
+                                  ],
+                                ),
                                 Align(
                                   alignment: AlignmentDirectional(1.0, 0.0),
                                   child: Container(
@@ -4908,14 +4996,14 @@ class _ServiceSettingsWidgetState extends State<ServiceSettingsWidget> {
                                           _model.valveHysteresisFocusNode,
                                       onChanged: (_) => EasyDebounce.debounce(
                                         '_model.valveHysteresisTextController',
-                                        Duration(milliseconds: 50),
+                                        Duration(milliseconds: 2000),
                                         () async {
                                           _model.updatedJson126 =
                                               await actions.updateJsonPath(
                                             _model.configJson!,
                                             'equipment.mixing_valve.s_mixer_hyst',
-                                            _model.valveHysteresisTextController
-                                                .text,
+                                            functions
+                                                .intToString(_model.mixHyst),
                                           );
                                           _model.configJson =
                                               _model.updatedJson126;
@@ -4926,6 +5014,7 @@ class _ServiceSettingsWidgetState extends State<ServiceSettingsWidget> {
                                       ),
                                       autofocus: false,
                                       enabled: true,
+                                      readOnly: true,
                                       obscureText: false,
                                       decoration: InputDecoration(
                                         isDense: true,
@@ -5043,7 +5132,7 @@ class _ServiceSettingsWidgetState extends State<ServiceSettingsWidget> {
                                       keyboardType: TextInputType.number,
                                       cursorColor: FlutterFlowTheme.of(context)
                                           .primaryText,
-                                      enableInteractiveSelection: true,
+                                      enableInteractiveSelection: false,
                                       validator: _model
                                           .valveHysteresisTextControllerValidator
                                           .asValidator(context),
